@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistical Decision Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference tool a researcher keeps open while analysing
+   IDEA a planning office's ruled decision sheet: questions down the left, the verdict in the margin
+   PICTURE the live route of answered questions ending in the chosen method, beside the verdict sheet
+   COLOUR stone ground, black ink, brick red for the route and verdict, white panels; night stone-black
+   TYPE Schibsted Grotesk 800 for titles, Schibsted Grotesk for text, monospace only for Stata code
+   LAYOUT laptop: questions left, verdict sheet right (sticky), full method table below; phone: title, route, question, verdict, table */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111111,#f2efe9);--soft:light-dark(#55504a,#b9b2a8);--rule:light-dark(#cfcac3,#3a3631);--brick:light-dark(#c8371e,#ef6a4f);--brickbg:light-dark(#f7e3de,#3a1f19);--code:light-dark(#f4f2ee,#15130f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+p{margin:0 0 10px}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:0}
+.head p{color:var(--soft);max-width:62ch;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:var(--panel)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,.opt:focus-visible,.stop:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.route{display:flex;overflow-x:auto;padding:26px 2px 10px;margin:0;list-style:none}
+.route li{position:relative;flex:1 1 0;min-width:150px;max-width:260px}
+.route li::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;background:var(--brick)}
+.route li:first-child::before{left:12px}
+.route li:last-child::before{right:auto;width:12px}
+.stop{position:relative;display:block;width:100%;padding:0 18px 4px 0;background:none;border:0;border-radius:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.stop:hover{background:none}
+.stop .dot{position:relative;display:block;width:28px;height:28px;border-radius:50%;background:var(--panel);border:5px solid var(--brick);margin-bottom:10px}
+.stop small{display:block;font-size:13px;color:var(--soft)}
+.stop b{display:block;font-size:16px;line-height:1.25;font-weight:600}
+.stop:hover b{text-decoration:underline}
+.stop.now .dot{background:var(--bg)}
+.stop.now b{color:var(--brick)}
+.stop.end .dot{background:var(--brick);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--brick)}
+.stop.end b{font-size:19px;font-weight:800;color:var(--brick)}
+@media(max-width:600px){.route{flex-direction:column;padding-top:16px}.route li{max-width:none;min-width:0;flex:none;padding-left:0}.route li::before{left:11px;right:auto;top:0;bottom:0;width:6px;height:auto}.route li:first-child::before{left:11px;top:14px}.route li:last-child::before{width:6px;bottom:auto;height:14px}.stop{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:0 0 12px}.stop .dot{grid-row:span 2;margin:0}}
+.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:20px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.sheet{position:sticky;top:16px;align-self:start}}
+.ask{background:var(--panel);border-radius:8px;padding:clamp(18px,2.4vw,28px);border:1px solid var(--rule)}
+.ask .step{font-size:14px;color:var(--soft);margin-bottom:4px}
+.ask h2{font-size:clamp(22px,2.4vw,28px)}
+.ask .help{color:var(--soft);font-size:15px;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;text-align:left;width:100%;padding:14px 16px;border:1.5px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.on{border-color:var(--brick);background:var(--brickbg)}
+.opt .k{grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.on .k{background:var(--brick);border-color:var(--brick);color:#fff}
+.opt b{font-weight:600;font-size:16px;line-height:1.3}
+.opt span{color:var(--soft);font-size:14px;line-height:1.35}
+.cands{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.cands p{font-size:14px;color:var(--soft);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet{background:var(--panel);border-radius:8px;border:1px solid var(--rule);overflow:hidden}
+.sheet .top{background:var(--brick);color:#fff;padding:18px clamp(18px,2.4vw,28px)}
+.sheet .top small{font-size:14px;opacity:.9}
+.sheet .top h2{color:#fff;font-size:clamp(26px,3vw,34px);margin:2px 0 6px;line-height:1.08}
+.sheet .top p{margin:0;font-size:16px}
+.sheet .empty{padding:28px;color:var(--soft)}
+.rows{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);margin:0}
+.rows dt,.rows dd{margin:0;padding:12px clamp(14px,2vw,22px);border-top:1px solid var(--rule)}
+.rows dt{font-size:14px;font-weight:700;color:var(--soft)}
+.rows dd{font-size:15px}
+@media(max-width:520px){.rows{grid-template-columns:minmax(0,1fr)}.rows dd{border-top:0;padding-top:0}}
+.codebox{position:relative}
+pre{margin:0;background:var(--code);border:1px solid var(--rule);border-radius:0 0 6px 6px;padding:12px 14px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--code);border:1px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0;padding:4px 6px 4px 14px;font-size:13px;color:var(--soft)}
+.copy{min-height:36px;font-size:13px;padding:2px 12px;background:var(--panel)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);background:var(--brick);color:#fff;z-index:5}
+.bar b{font-size:16px;line-height:1.2}
+.bar button{border-color:#fff;color:#fff;min-height:40px}
+.bar button:hover{background:rgba(255,255,255,.15)}
+@media(max-width:899px){.bar.show{display:flex}body.hasbar{padding-bottom:64px}}
+.note{font-size:13px;color:var(--soft)}
+.tablehead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.tablehead p{color:var(--soft);margin:0;max-width:60ch}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink);width:min(320px,100%)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule);font-size:14.5px}
+th{font-size:13px;color:var(--soft);font-weight:700;border-bottom:2px solid var(--ink)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--brickbg)}
+td.nm{font-weight:700}
+td code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.count{font-size:14px;color:var(--soft);margin-top:10px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400}}
+@media(prefers-reduced-motion:no-preference){.sheet .top{transition:background .25s}.flash{animation:fl .5s ease-out}@keyframes fl{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}}
+.embedded #top h1,.embedded #top>div>p{display:none}.embedded #top{padding-top:16px}
+</style>
+</head>
+<body>
+<script>try{if(window.self!==window.top)document.body.classList.add("embedded")}catch(e){}</script>
+<header class="band head wrap" id="top">
+  <div>
+    <h1>Statistical Decision Guide</h1>
+    <p>Answer two to four questions about your aim, outcome and data. The guide names the method, its effect measure, what to check first and the Stata code, with a pointer to the handbook chapter.</p>
+  </div>
+  <div class="btns">
+    <button id="restart" type="button">Start again</button>
+    <a class="btn" href="#all-methods">Browse all methods</a>
+  </div>
+</header>
+
+<main class="band wrap" style="padding-top:8px">
+  <ol class="route" id="route" aria-label="Your answers so far"></ol>
+  <div class="tool">
+    <section class="ask" id="ask" aria-live="polite"></section>
+    <section class="sheet" id="sheet" aria-live="polite"></section>
+  </div>
+</main>
+
+<div class="bar" id="bar" role="status"><b id="barname"></b><button type="button" id="barbtn">See the sheet</button></div>
+
+<section class="band wrap" id="all-methods">
+  <div class="tablehead">
+    <div>
+      <h2>All methods</h2>
+      <p>Every method the guide can reach. Click a row to open its sheet and see the questions that lead to it.</p>
+    </div>
+    <input type="search" id="q" placeholder="Search, e.g. odds, survival, ttest" aria-label="Search methods">
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Method</th><th>Use when</th><th>Effect measure</th><th>Stata</th><th>Handbook</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+
+<footer class="band wrap">
+  <p>Companion to the <a href="../handbook/index.html" target="_top">Researcher's Field Handbook</a>; "Ch" and card numbers point to it, "IV.1" to Part IV sections. † marks user-written Stata commands (install with <code>ssc install</code> or as noted). Stata 17 or later is assumed; commands that need a newer version say so. Variable names in the code are examples.</p>
+</footer>
+
+<script>
+{
+const M = {
+"welch-t-test":{n:"Welch t-test",g:"Compare groups",w:"Continuous outcome, two independent groups, roughly symmetric or 30+ per group.",m:"Difference in means (95% CI); Cohen's d",c:"Plot both groups; look for outliers. Welch does not need equal variances.",s:"ttest sbp, by(group) unequal\nesize twosample sbp, by(group)",a:"Small and very skewed, or an ordinal score: Mann–Whitney U.",p:"Testing normality first and switching tests on the result.",r:"Ch 9 · card 9.1"},
+"mann-whitney":{n:"Mann–Whitney U (rank-sum)",g:"Compare groups",w:"Two independent groups, skewed small samples or ordinal scores.",m:"P(X > Y); median difference (Hodges–Lehmann with cendif†)",c:"Compare the shapes of the two distributions before calling it a test of medians.",s:"ranksum los, by(group)\nranksum los, by(group) porder",a:"Large samples: the Welch t-test on means is usually fine and easier to explain.",p:"Reporting only a p-value with no effect size.",r:"Ch 9 · card 9.2"},
+"paired-t-test":{n:"Paired t-test",g:"Compare groups",w:"Same people measured twice, or matched pairs; continuous outcome.",m:"Mean of the paired differences (95% CI)",c:"Plot the differences; they, not the raw values, should be roughly symmetric.",s:"ttest sbp_after == sbp_before",a:"Skewed or ordinal differences: Wilcoxon signed-rank.",p:"Analysing paired data with an independent-groups test.",r:"Ch 9 · card 9.3"},
+"wilcoxon-signed-rank":{n:"Wilcoxon signed-rank",g:"Compare groups",w:"Paired measurements, skewed or ordinal differences.",m:"Median of the paired differences",c:"Differences should be roughly symmetric around their median.",s:"signrank score_after = score_before",a:"Symmetric differences: paired t-test.",p:"Using it for two independent groups.",r:"Ch 9"},
+"one-way-anova":{n:"One-way ANOVA",g:"Compare groups",w:"Continuous outcome, three or more independent groups.",m:"Group means; pairwise differences with adjusted CIs",c:"Spread by group; use robust SEs if variances differ.",s:"anova sbp group\npwcompare group, mcompare(tukey) effects\n* unequal variances:\nregress sbp i.group, vce(robust)",a:"Skewed small groups or ordinal scores: Kruskal–Wallis.",p:"Running many t-tests without adjusting for multiple comparisons.",r:"Ch 9 · card 9.4"},
+"kruskal-wallis":{n:"Kruskal–Wallis",g:"Compare groups",w:"Three or more independent groups, skewed or ordinal outcome.",m:"Median by group; pairwise follow-up with dunntest†",c:"Distribution shapes across groups.",s:"kwallis score, by(group)\ndunntest score, by(group) ma(holm)",a:"Roughly symmetric outcome: one-way ANOVA.",p:"Stopping at the overall p-value without saying which groups differ.",r:"Ch 9"},
+"chi-square":{n:"Chi-square test",g:"Compare groups",w:"Two categorical variables, independent groups, expected counts 5 or more.",m:"Risk difference, risk ratio or odds ratio (95% CI)",c:"Expected counts in each cell.",s:"tabulate exposure outcome, chi2 row expected\ncs outcome exposure",a:"Small expected counts: Fisher's exact test.",p:"Reporting chi-square and p without the size of the difference.",r:"Ch 9 · card 9.5"},
+"fisher-exact":{n:"Fisher's exact test",g:"Compare groups",w:"Small 2×2 or r×c tables where some expected counts are below 5.",m:"Odds ratio or risk difference (exact CI)",c:"Group sizes; the test is conservative.",s:"tabulate exposure outcome, exact row\ncs outcome exposure, exact",a:"Large expected counts: chi-square.",p:"Treating it as a fix for a study that is simply too small.",r:"Ch 9 · card 9.5"},
+"mcnemar":{n:"McNemar test",g:"Compare groups",w:"Paired binary outcome: before/after in the same people, or matched pairs.",m:"Difference in paired proportions; OR from discordant pairs",c:"Number of discordant pairs.",s:"mcc test_a test_b",a:"Matched sets larger than pairs: conditional logistic regression (clogit).",p:"Using a chi-square test that ignores the pairing.",r:"Ch 9 · card 9.6"},
+"epi-2x2":{n:"Epidemiological 2×2 tables",g:"Compare groups",w:"Risks or rates by exposure from a cohort, case-control or person-time study.",m:"Risk ratio, risk difference, odds ratio, rate ratio, attributable fraction",c:"Which measure your design can estimate (case-control gives OR only).",s:"cs ill exposed\ncc case exposed\nir deaths exposed pyears",a:"Need to adjust for confounders: regression (logistic, Poisson).",p:"Reporting a risk ratio from a case-control study.",r:"IV.2"},
+"pearson":{n:"Pearson correlation",g:"Compare groups",w:"Two continuous variables with a roughly linear relation and no strong outliers.",m:"r (95% CI)",c:"Draw the scatterplot first.",s:"scatter sbp bmi\npwcorr bmi sbp, sig obs",a:"Curved but monotonic, outliers or ordinal: Spearman. Need the size of change: linear regression.",p:"Reading correlation as agreement between two methods.",r:"Ch 9 · card 9.7"},
+"spearman":{n:"Spearman rank correlation",g:"Compare groups",w:"Monotonic but non-linear relation, outliers, or ordinal variables.",m:"ρ (rho)",c:"Scatterplot; ties in the data.",s:"spearman bmi sbp",a:"Linear relation without outliers: Pearson.",p:"Reporting ρ without a plot.",r:"Ch 9 · card 9.7"},
+"kaplan-meier":{n:"Kaplan–Meier and log-rank test",g:"Time-to-event",w:"Describe and compare survival curves between groups, no adjustment.",m:"Survival probability at time t; median survival",c:"Censoring pattern; numbers at risk under the plot.",s:"stset time, failure(died) id(id)\nsts graph, by(group) risktable\nsts test group\nsts list, at(1 3 5) by(group)",a:"Need to adjust or estimate a hazard ratio: Cox regression.",p:"Treating people lost to follow-up as event-free to the end.",r:"Ch 10 · card 10.8"},
+"linear-regression":{n:"Linear regression",g:"Regression",w:"Continuous outcome, independent observations, adjustment needed.",m:"Difference in mean outcome per unit or category (β, 95% CI)",c:"Linearity (splines), residuals, influential points.",s:"regress sbp bmi age i.female, vce(robust)\nrvfplot, yline(0)\nmargins, at(bmi=(20(5)40))",a:"Clustered data: mixed model. Survey data: svy: regress.",p:"Adding variables because they are significant rather than because the DAG says so.",r:"Ch 10 · card 10.1"},
+"mixed-model":{n:"Linear mixed model",g:"Regression",w:"Continuous outcome measured repeatedly, or people nested in clusters.",m:"Conditional mean difference (β); ICC",c:"Random-effects structure; enough clusters.",s:"mixed sbp i.visit##i.group || id:\nestat icc\nmargins visit#group",a:"Want a population-average effect: GEE.",p:"Ignoring clustering, which makes CIs too narrow.",r:"Ch 10 · card 10.10"},
+"panel-fixed-effects":{n:"Panel fixed-effects regression",g:"Regression",w:"Repeated measures of the same units; you want within-unit change only.",m:"Within-unit effect (β)",c:"Enough within-unit variation in the exposure; time-varying confounders.",s:"xtset id wave\nxtreg y x i.wave, fe vce(cluster id)",a:"Exposure barely changes within units: mixed model with care.",p:"Expecting it to remove confounders that change over time.",r:"Ch 10 · card 10.9"},
+"survey-regression":{n:"Survey-weighted regression",g:"Regression",w:"Data from a complex survey with weights, strata and clusters.",m:"Design-based β or ratio (95% CI)",c:"Correct svyset; use subpop() for subgroups, never if.",s:"svyset psu [pweight=wt], strata(stratum)\nsvy: regress sbp bmi age i.female\nsvy, subpop(if age>=60): regress sbp bmi",a:"Binary outcome: svy: logistic or svy: poisson (prevalence ratio).",p:"Dropping out-of-subgroup rows before svy, which breaks the variance estimate.",r:"Ch 5 · Case study 1"},
+"logistic-regression":{n:"Logistic regression",g:"Regression",w:"Binary outcome, independent observations, odds ratio acceptable.",m:"Odds ratio; risk difference via margins",c:"Linearity in the logit; events per parameter; separation.",s:"logistic died age i.female i.diab\nmargins, dydx(diab)\nestat gof, group(10)",a:"Common outcome and you want a risk ratio: modified Poisson.",p:"Describing an odds ratio as a risk ratio when the outcome is common.",r:"Ch 10 · card 10.2"},
+"modified-poisson":{n:"Modified Poisson regression",g:"Regression",w:"Binary outcome that is common (over about 10%) and you want a risk or prevalence ratio.",m:"Risk ratio or prevalence ratio (robust 95% CI)",c:"Use robust SEs; check that predicted risks stay below 1 if you predict.",s:"poisson diabetes i.incq age i.female, vce(robust) irr\n* alternative:\nglm diabetes i.incq age i.female, family(binomial) link(log) eform",a:"Log-binomial if it converges; logistic plus margins for adjusted risks.",p:"Forgetting vce(robust), which gives CIs that are too wide.",r:"Ch 10 · card 10.2 · Case study 1"},
+"mixed-logistic":{n:"Mixed-effects logistic regression",g:"Regression",w:"Binary outcome with clustering (patients in hospitals, repeated visits); subject-specific effect.",m:"Conditional odds ratio; ICC",c:"Number of clusters; convergence.",s:"melogit readmit age i.female || hospital:, or\nestat icc",a:"Population-average effect wanted: GEE.",p:"Comparing conditional and marginal ORs as if they were the same.",r:"Ch 10 · card 10.10"},
+"gee":{n:"GEE (population-average model)",g:"Regression",w:"Correlated binary or count outcome; you want the average effect across the population.",m:"Marginal odds ratio or rate ratio",c:"Working correlation; at least about 30–40 clusters.",s:"xtset id visit\nxtgee y x, family(binomial) link(logit) corr(exchangeable) vce(robust) eform",a:"Few clusters: mixed model or small-sample corrections.",p:"Using GEE with very few clusters.",r:"Ch 10 · card 10.11"},
+"survey-logistic":{n:"Survey logistic or Poisson regression",g:"Regression",w:"Binary outcome from a complex survey.",m:"Odds ratio, or prevalence ratio with svy: poisson",c:"svyset; subpop() for subgroups.",s:"svy: logistic diabetes i.incq age i.female\nsvy: poisson diabetes i.incq age i.female, irr",a:"Not a survey: ordinary logistic or modified Poisson.",p:"Leaving out the weights so prevalence is not representative.",r:"Ch 5 · Case study 1"},
+"poisson":{n:"Poisson regression",g:"Regression",w:"Count or rate outcome, variance close to the mean.",m:"Incidence rate ratio (IRR)",c:"Overdispersion; include exposure time as exposure() or offset.",s:"poisson events x, exposure(pyears) irr vce(robust)\nestat gof",a:"Variance much larger than the mean: negative binomial (or keep robust SEs).",p:"Modelling counts without person-time when follow-up differs.",r:"Ch 10 · card 10.5"},
+"negative-binomial":{n:"Negative binomial regression",g:"Regression",w:"Overdispersed counts (variance well above the mean).",m:"Incidence rate ratio (IRR)",c:"Excess zeros; compare with Poisson + robust SEs.",s:"nbreg visits x, exposure(pyears) irr",a:"Clustered counts: mepoisson or xtpoisson.",p:"Choosing zero-inflated models without a real two-process reason.",r:"Ch 10 · card 10.6"},
+"poisson-fixed-effects":{n:"Poisson fixed-effects (panel)",g:"Regression",w:"Counts or skewed spending followed over time in the same units.",m:"Within-unit rate ratio",c:"Within-unit variation in exposure.",s:"xtset hh_id wave\nxtpoisson oop i.insured i.wave, fe vce(robust) irr",a:"No repeated measures: Poisson or GLM.",p:"Dropping units with all-zero outcomes without saying so (Stata does this automatically).",r:"Ch 10 · card 10.9"},
+"ordinal-logistic":{n:"Ordinal logistic regression",g:"Regression",w:"Ordered categories (for example, poor/fair/good/very good).",m:"Proportional odds ratio",c:"Proportional odds assumption (brant in SPost13†).",s:"ologit srh i.x age, or\nbrant",a:"Assumption fails: generalised ordered logit (gologit2†) or multinomial.",p:"Collapsing to binary and losing information.",r:"Ch 10 · card 10.4"},
+"multinomial-logistic":{n:"Multinomial logistic regression",g:"Regression",w:"Three or more unordered categories (for example, type of care used).",m:"Relative risk ratio vs a base category; predicted probabilities",c:"Enough cases in every category.",s:"mlogit care i.x age, rrr baseoutcome(1)\nmargins x",a:"Categories are ordered: ordinal logistic.",p:"Reporting only RRRs, which are hard to read; show predicted probabilities.",r:"Ch 10 · card 10.3"},
+"cox":{n:"Cox proportional hazards regression",g:"Time-to-event",w:"Time-to-event outcome with censoring; adjustment needed.",m:"Hazard ratio (95% CI)",c:"Proportional hazards (Schoenfeld test, log-log plot).",s:"stset time, failure(event) id(id)\nstcox i.treat age i.female\nestat phtest, detail\nstcurve, survival at1(treat=0) at2(treat=1)",a:"Competing events: Fine–Gray. Hazards not proportional: time-varying effect or RMST.",p:"Reading the hazard ratio as a risk ratio over the whole follow-up.",r:"Ch 10 · card 10.8"},
+"cox-time-varying":{n:"Cox model with a time-varying effect",g:"Time-to-event",w:"The proportional hazards test fails: the effect changes over follow-up.",m:"Hazard ratio as a function of time; or restricted mean survival time (strmst2†)",c:"Plot the scaled Schoenfeld residuals to see the shape.",s:"stcox treat age, tvc(treat) texp(ln(_t))\nestat phtest, plot(treat)",a:"Report survival difference at fixed times, or RMST.",p:"Reporting one average HR when the curves cross.",r:"Ch 10 · card 10.8 · Ch 13"},
+"fine-gray":{n:"Competing-risks regression (Fine–Gray)",g:"Time-to-event",w:"Another event (such as death) stops the event of interest from happening.",m:"Subdistribution hazard ratio; cumulative incidence",c:"Which question you ask: risk (Fine–Gray) or cause (cause-specific Cox).",s:"stset time, failure(status==1) id(id)\nstcrreg i.treat age, compete(status==2)\nstcurve, cif at1(treat=0) at2(treat=1)",a:"Aetiology question: cause-specific Cox model.",p:"Using 1 − Kaplan–Meier as the risk when competing events exist; it overstates risk.",r:"Ch 10 · card 10.8"},
+"gamma-glm":{n:"GLM with gamma family and log link",g:"Regression",w:"Costs or other positive, right-skewed outcomes with few zeros.",m:"Ratio of means; difference in mean cost via margins",c:"Link and family (Park test, modified Park).",s:"glm cost i.treat age, family(gamma) link(log) eform\nmargins treat",a:"Many zeros: two-part model.",p:"Log-transforming costs and reporting geometric means to budget holders.",r:"Ch 10 · card 10.7"},
+"two-part-model":{n:"Two-part model",g:"Economic",w:"Costs or use with many zeros: part 1 any use, part 2 amount if used.",m:"Difference in mean cost (both parts combined)",c:"Model for each part; survey weights if any.",s:"ssc install twopm\ntwopm cost i.treat age, firstpart(logit) secondpart(glm, family(gamma) link(log))\nmargins, dydx(treat)",a:"Few zeros: gamma GLM alone.",p:"Dropping the zeros and modelling only users.",r:"Ch 10 · card 10.7 · Case study 2"},
+"aipw":{n:"Doubly robust estimation (AIPW)",g:"Causal",w:"Binary treatment, all key confounders measured; average effect in everyone (ATE).",m:"Average treatment effect (risk or mean difference)",c:"Overlap of propensity scores; balance after weighting.",s:"teffects aipw (sbp age i.female bmi) (statin age i.female bmi)\nteffects overlap\ntebalance summarize\n* then: evalue†",a:"Effect in the treated only: matching or IPW with atet.",p:"Choosing confounders from p-values instead of the DAG.",r:"Ch 10 · card 10.12 · Ch 11"},
+"ps-matching":{n:"Propensity-score matching (ATT)",g:"Causal",w:"Binary treatment; you want the effect in those who were treated.",m:"Average treatment effect on the treated (ATT)",c:"Balance (standardised differences under 0.1); how many treated are matched.",s:"teffects psmatch (outcome) (treat age i.female bmi), atet\ntebalance summarize",a:"Effect in everyone: AIPW or IPW.",p:"Reporting results without showing balance.",r:"Ch 10 · card 10.12 · Ch 11"},
+"stteffects":{n:"Treatment effects for survival outcomes",g:"Causal",w:"Binary treatment, time-to-event outcome, measured confounding.",m:"Difference in mean survival time (ATE)",c:"Overlap; censoring model.",s:"stset time, failure(event)\nstteffects ipw (treat age i.female) (age i.female)",a:"Hazard ratio wanted: weighted Cox model with robust SEs.",p:"Adjusting for variables measured after treatment start.",r:"Ch 11"},
+"diff-in-diff":{n:"Difference-in-differences",g:"Causal",w:"A policy or programme starts at a known time in some groups; others act as comparison.",m:"Average effect on the treated (ATT)",c:"Parallel pre-trends; no other change at the same time.",s:"didregress (y x1) (treated), group(region) time(year)\nestat trendplots\nestat ptrends\n* staggered start (Stata 18): hdidregress",a:"No comparison group: interrupted time series.",p:"Two-way fixed effects with staggered timing, which can give biased results.",r:"Ch 10 · card 10.13"},
+"interrupted-time-series":{n:"Interrupted time series",g:"Causal",w:"One series observed many times before and after an intervention.",m:"Change in level and in slope",c:"At least about 8 points each side; autocorrelation; seasonality.",s:"ssc install itsa\ntsset month\nitsa rate, single trperiod(`=tm(2020m4)') lag(1) posttrend figure",a:"A comparison series exists: add it (multiple-group itsa) or use DiD.",p:"Ignoring other events that happened at the same time.",r:"Ch 10 · card 10.15"},
+"instrumental-variables":{n:"Instrumental variables (2SLS)",g:"Causal",w:"Unmeasured confounding, but a variable shifts treatment without affecting the outcome directly.",m:"Local average treatment effect",c:"Instrument strength (first-stage F); exclusion restriction argued, not tested.",s:"ivregress 2sls y covs (x = z), vce(robust)\nestat firststage\nestat endogenous",a:"Weak instrument: look for a better design.",p:"Using a weak instrument; bias can be worse than ordinary regression.",r:"Ch 10 · card 10.14"},
+"regression-discontinuity":{n:"Regression discontinuity",g:"Causal",w:"Treatment is given when a score passes a cut-off (for example, an age or a test value).",m:"Effect at the cut-off",c:"No bunching at the cut-off; bandwidth choice.",s:"ssc install rdrobust\nrdrobust y score, c(0)\nrdplot y score, c(0)",a:"No sharp cut-off: other causal designs.",p:"Generalising the effect far from the cut-off.",r:"Beyond the handbook: Angrist and Pischke, Mostly Harmless Econometrics, ch 6"},
+"mediation":{n:"Causal mediation analysis",g:"Causal",w:"You want to know how much of an effect works through a mediator.",m:"Natural direct and indirect effects; proportion mediated",c:"No unmeasured exposure–mediator or mediator–outcome confounding.",s:"mediate (sbp age i.female) (bmi age i.female) (lowinc)\nestat proportion",a:"Only the total effect matters: do not adjust for the mediator.",p:"Adjusting for a mediator and calling the result the total effect.",r:"Ch 6 · Ch 11 (Stata 18)"},
+"marginal-structural-model":{n:"Marginal structural model (time-varying treatment)",g:"Causal",w:"Treatment changes over time and is affected by earlier confounders (target trial emulation).",m:"Effect of a sustained treatment strategy",c:"Weight distribution; positivity at every time point.",s:"* outline, long format with id and t\nlogit treat L.x age i.t\npredict pd\nlogit treat age i.t\npredict pn\n* build cumulative stabilised weights sw by id\nglm y treat_cum age i.t [pw=sw], family(binomial) vce(cluster id)",a:"Treatment fixed at baseline: AIPW or matching.",p:"Adjusting for time-varying confounders by ordinary regression.",r:"Ch 4 · Ch 11 · Hernán and Robins, What If, Part III"},
+"pmsampsize":{n:"Sample size for a prediction model",g:"Prediction",w:"Before developing a clinical prediction model.",m:"Minimum sample size and number of events",c:"Expected C-statistic or R², outcome prevalence, number of parameters.",s:"ssc install pmsampsize\npmsampsize, type(b) cstatistic(0.75) parameters(20) prevalence(0.15)",a:"",p:"Using \"10 events per variable\".",r:"Ch 5"},
+"lasso-prediction":{n:"Penalised logistic regression (LASSO)",g:"Prediction",w:"Develop a risk model from tabular data, modest sample size.",m:"C-statistic, calibration slope, net benefit",c:"Leakage (only predictors available at prediction time); internal validation.",s:"lasso logit readmit $preds if dev, selection(cv) rseed(1)\nlassocoef\nlassogof, over(dev) postselection",a:"Large data with strong non-linearity: gradient boosting.",p:"Selecting predictors with univariable p-values.",r:"Ch 10 · card 10.17 · Case study 3"},
+"gradient-boosting":{n:"Gradient boosting (machine learning)",g:"Prediction",w:"Large data, many predictors, complex interactions.",m:"C-statistic, calibration slope, net benefit",c:"Calibration (often too extreme); overfitting; fairness by subgroup.",s:"* Stata 19; see help h2oml\nh2o init\n_h2oframe put, into(train)\n_h2oframe change train\nh2oml gbbinclass readmit $preds, cv(5) h2orseed(19)",a:"Modest data: penalised regression is usually as good and easier to explain.",p:"Reporting only accuracy or AUC without calibration.",r:"Ch 10 · card 10.17 · IV.4"},
+"model-validation":{n:"Validation of a prediction model",g:"Prediction",w:"Test an existing model in new data (temporal or external).",m:"C-statistic, calibration slope, calibration-in-the-large",c:"Same outcome definition and predictor timing as in development.",s:"* lp = linear predictor from the model, phat = predicted risk\nlogit readmit lp\nlogit readmit, offset(lp)\nroctab readmit phat\npmcalplot phat readmit, ci",a:"Poor calibration: recalibrate the intercept or slope.",p:"Validating only discrimination.",r:"Case study 3 · Ch 13"},
+"decision-curve":{n:"Decision curve analysis",g:"Prediction",w:"Decide whether using a model helps decisions compared with treating all or none.",m:"Net benefit across risk thresholds",c:"A sensible range of thresholds agreed with clinicians.",s:"dca readmit phat, xstop(0.5)",a:"",p:"Showing net benefit at thresholds no clinician would use.",r:"Case study 3"},
+"diagnostic-accuracy":{n:"Diagnostic accuracy (sensitivity and specificity)",g:"Diagnostic",w:"A binary test compared with a reference standard.",m:"Sensitivity, specificity, predictive values (95% CI)",c:"Reference standard quality; spectrum of patients; verification bias.",s:"roctab disease test_pos, detail\ndiagt disease test_pos",a:"Continuous test score: ROC analysis.",p:"Quoting predictive values without the prevalence they depend on.",r:"Ch 17 (STARD)"},
+"roc-analysis":{n:"ROC analysis",g:"Diagnostic",w:"A continuous test score; choose or compare cut-offs.",m:"Area under the curve (95% CI); sensitivity and specificity at cut-offs",c:"Pre-specify how the cut-off will be chosen.",s:"roctab disease score, graph\nroctab disease score, detail\nroccomp disease score1 score2, graph summary",a:"",p:"Choosing the 'best' cut-off in the same data and reporting optimistic accuracy.",r:"Ch 17 (STARD)"},
+"kappa":{n:"Cohen's kappa",g:"Diagnostic",w:"Agreement between two raters using categories.",m:"κ (kappa); weighted κ for ordered categories",c:"Prevalence of each category (kappa depends on it).",s:"kap rater1 rater2\nkap rater1 rater2, wgt(w)",a:"Continuous measurements: Bland–Altman.",p:"Reporting percent agreement only.",r:"Ch 7"},
+"bland-altman":{n:"Bland–Altman limits of agreement",g:"Diagnostic",w:"Agreement between two methods measuring the same continuous quantity.",m:"Mean difference (bias) and 95% limits of agreement",c:"Whether the difference changes with the size of the measurement.",s:"gen diff = m1 - m2\ngen avg = (m1 + m2)/2\nsummarize diff\ndisplay r(mean)-1.96*r(sd) \" to \" r(mean)+1.96*r(sd)\nscatter diff avg, yline(0)",a:"",p:"Using correlation to claim agreement.",r:"Ch 7"},
+"meta-analysis":{n:"Random-effects meta-analysis",g:"Synthesis",w:"Pool effect estimates from several studies.",m:"Pooled effect (95% CI), I², prediction interval",c:"Heterogeneity; small-study effects; risk of bias of each study.",s:"meta esize n1 mean1 sd1 n2 mean2 sd2, esize(hedgesg) studylabel(study)\nmeta summarize, random(reml) predinterval\nmeta forestplot\nmeta funnelplot",a:"Few, very different studies: narrative synthesis.",p:"Pooling studies that answer different questions.",r:"Ch 2 · IV.3"},
+"trial-cea":{n:"Trial-based cost-effectiveness",g:"Economic",w:"Patient-level costs and QALYs from one trial or cohort.",m:"ICER, incremental net monetary benefit, CEAC",c:"Correlation between costs and effects; missing costs.",s:"program define icer, rclass\n  sureg (cost treat) (qaly treat)\n  return scalar dc = _b[cost:treat]\n  return scalar de = _b[qaly:treat]\nend\nbootstrap dc=r(dc) de=r(de), reps(2000) seed(1): icer",a:"Long-term outcomes beyond the trial: Markov model.",p:"Reporting a negative ICER instead of saying an option dominates.",r:"IV.1"},
+"markov-model":{n:"Markov cohort model with PSA",g:"Economic",w:"Long-term costs and QALYs from a decision model.",m:"ICER, CEAC, EVPI",c:"Transition probabilities, cycle length, time horizon, discounting.",s:"mata:\nP = J(3,3,0)\nP[1,.] = (0.85, 0.10, 0.05)\nP[2,.] = (0, 0.80, 0.20)\nP[3,.] = (0, 0, 1)\ns = (1, 0, 0)\nfor (t=1; t<=20; t++) s = s*P\ns\nend",a:"",p:"Running too few probabilistic simulations.",r:"IV.1 · Case study 2"},
+"power-two-means":{n:"Power: two means",g:"Sample size",w:"Plan a comparison of a continuous outcome between two groups.",m:"Sample size per group",c:"MCID and SD from good sources.",s:"power twomeans 140 135, sd(15) power(0.8)",a:"",p:"Picking the effect size to fit the budget.",r:"Ch 5"},
+"power-two-proportions":{n:"Power: two proportions",g:"Sample size",w:"Plan a comparison of a binary outcome between two groups.",m:"Sample size per group",c:"Control-group risk; smallest important difference.",s:"power twoproportions 0.15 0.10, power(0.8)",a:"",p:"Forgetting to inflate for loss to follow-up.",r:"Ch 5"},
+"power-logrank":{n:"Power: time-to-event (log-rank)",g:"Sample size",w:"Plan a survival comparison.",m:"Number of events (and people)",c:"Hazard ratio to detect; accrual and follow-up.",s:"power logrank, hratio(0.75) power(0.8)",a:"",p:"Planning people, not events.",r:"Ch 5"},
+"precision-prevalence":{n:"Sample size for estimating a prevalence",g:"Sample size",w:"Estimate a proportion with a given margin of error.",m:"Sample size for the target precision",c:"Expected prevalence; design effect for cluster samples.",s:"* n = z² p(1-p) / d² × design effect\ndisplay ceil(1.96^2*0.10*0.90/0.02^2*1.5)",a:"",p:"Ignoring the design effect in cluster surveys.",r:"Ch 5"}
+};
+
+const T = {
+aim:{h:"Aim",q:"What do you want to do?",x:"Name the aim first: the same data can need different methods for different aims.",o:[
+ ["Compare groups or look at a simple relationship","A test with no adjustment: two or more groups, before and after, two variables","compare"],
+ ["Estimate an association, adjusting for other variables","Regression: the outcome type decides the model","reg"],
+ ["Estimate a causal effect from observational data","Confounding, policies, natural experiments, mediation","causal"],
+ ["Predict an outcome for individuals","Develop, validate or judge a risk model","pred"],
+ ["Assess a diagnostic test or agreement","Sensitivity and specificity, ROC, kappa, Bland–Altman","diag"],
+ ["Combine results from several studies","Meta-analysis","=meta-analysis"],
+ ["Compare costs and health outcomes","Economic evaluation","econ"],
+ ["Plan the sample size","Power or precision before data collection","power"]]},
+compare:{h:"Outcome",q:"What kind of outcome or relationship?",x:"Continuous = a measurement such as blood pressure. Categorical = groups such as yes/no.",o:[
+ ["A continuous measurement compared between groups","Blood pressure, length of stay, a score","cont"],
+ ["A yes/no or categorical outcome","Diabetes yes/no, test positive/negative","cat"],
+ ["Two continuous variables","How BMI and blood pressure move together","corr"],
+ ["Time until an event","Survival curves by group","=kaplan-meier"]]},
+cont:{h:"Groups",q:"How many groups, and are they independent?",x:"Paired = the same people measured twice, or matched pairs.",o:[
+ ["Two independent groups","Treated vs control, men vs women","cont2"],
+ ["Two paired measurements","Before and after in the same people","paired"],
+ ["Three or more independent groups","Income quintiles, regions","cont3"],
+ ["Repeated measures or clustered people","Several visits per person, patients within clinics","=mixed-model"]]},
+cont2:{h:"Distribution",q:"What does the outcome look like?",x:"Plot it. With 30 or more per group, the t-test is robust to moderate skew.",o:[
+ ["Roughly symmetric, or 30+ per group","","=welch-t-test"],
+ ["Skewed with small groups, or an ordinal score","","=mann-whitney"]]},
+paired:{h:"Differences",q:"What do the paired differences look like?",x:"Look at the differences, not the raw values.",o:[
+ ["Roughly symmetric","","=paired-t-test"],
+ ["Skewed, or an ordinal score","","=wilcoxon-signed-rank"]]},
+cont3:{h:"Distribution",q:"What does the outcome look like in each group?",x:"",o:[
+ ["Roughly symmetric","","=one-way-anova"],
+ ["Skewed with small groups, or an ordinal score","","=kruskal-wallis"]]},
+cat:{h:"Design",q:"How were the groups formed?",x:"Expected count = row total × column total ÷ grand total.",o:[
+ ["Independent groups, all expected counts 5 or more","","=chi-square"],
+ ["Independent groups, some expected counts below 5","","=fisher-exact"],
+ ["Paired: before/after or matched pairs","","=mcnemar"],
+ ["Risks or rates by exposure in a cohort or case-control study","Risk ratio, odds ratio, rate ratio","=epi-2x2"]]},
+corr:{h:"Shape",q:"What does the scatterplot show?",x:"Always draw it before choosing.",o:[
+ ["A straight-line pattern, no strong outliers","","=pearson"],
+ ["Curved but always rising or falling, outliers, or ordinal data","","=spearman"],
+ ["Two methods measuring the same thing","Agreement, not correlation","=bland-altman"]]},
+reg:{h:"Outcome",q:"What type of outcome?",x:"The outcome type chooses the model family.",o:[
+ ["Continuous","Blood pressure, HbA1c, a score","regcont"],
+ ["Binary (yes/no)","Diabetes, readmission, death by a fixed time","regbin"],
+ ["Count or rate","Number of visits, events per person-year","regcount"],
+ ["Ordered categories","Self-rated health: poor to very good","=ordinal-logistic"],
+ ["Unordered categories (3 or more)","Type of care used","=multinomial-logistic"],
+ ["Time to an event, with censoring","Time to death, relapse, readmission","regtte"],
+ ["Cost or another positive, skewed amount","Health spending, length of stay","regcost"]]},
+regcont:{h:"Data",q:"How are the observations structured?",x:"Clustered or repeated data need models that allow for correlation.",o:[
+ ["Independent observations","One record per person, simple random sample","=linear-regression"],
+ ["Repeated measures or clusters","Visits within people, people within clinics","=mixed-model"],
+ ["Panel data; you want within-unit change only","The same people or households over several waves","=panel-fixed-effects"],
+ ["Complex survey with weights, strata, clusters","DHS, NHANES, national household surveys","=survey-regression"]]},
+regbin:{h:"Measure and data",q:"Which effect measure, and how are the data structured?",x:"When more than about 10% have the outcome, odds ratios overstate risk ratios.",o:[
+ ["Odds ratio is fine; independent observations","Rare outcome, or case-control data","=logistic-regression"],
+ ["Risk or prevalence ratio; common outcome","Cohort or cross-sectional data","=modified-poisson"],
+ ["Clustered; effect within a cluster","Patients in hospitals","=mixed-logistic"],
+ ["Clustered; average effect in the population","Repeated visits, community trials","=gee"],
+ ["Complex survey","Weights, strata and PSUs","=survey-logistic"]]},
+regcount:{h:"Variance",q:"How do the counts behave?",x:"Compare the mean and the variance of the outcome.",o:[
+ ["Variance close to the mean","","=poisson"],
+ ["Variance much larger than the mean","","=negative-binomial"],
+ ["Same units followed over several waves","","=poisson-fixed-effects"]]},
+regtte:{h:"Events",q:"What is the situation?",x:"Censoring = follow-up ends before the event is seen.",o:[
+ ["One type of event; hazards roughly proportional","","=cox"],
+ ["The effect seems to change over follow-up","The PH test fails or the curves cross","=cox-time-varying"],
+ ["Another event can prevent the event of interest","Death before readmission","=fine-gray"],
+ ["Only describe and compare curves","No adjustment","=kaplan-meier"]]},
+regcost:{h:"Zeros",q:"How many zeros?",x:"",o:[
+ ["Few or no zeros","","=gamma-glm"],
+ ["Many zeros (many people use nothing)","","=two-part-model"]]},
+causal:{h:"Design",q:"Which situation fits your data best?",x:"Draw the DAG first (Ch 3). Every design rests on assumptions you must argue.",o:[
+ ["All important confounders are measured; binary treatment","Propensity scores, weighting, matching","ps"],
+ ["A policy started at a known time, with a comparison group","","=diff-in-diff"],
+ ["One series before and after an intervention, no comparison group","","=interrupted-time-series"],
+ ["A variable shifts treatment but cannot affect the outcome directly","Distance to a facility, prescriber preference","=instrumental-variables"],
+ ["Treatment is given when a score passes a cut-off","","=regression-discontinuity"],
+ ["How much of the effect works through a mediator?","","=mediation"],
+ ["Treatment changes over time, affected by earlier confounders","Target trial emulation with time-varying treatment","=marginal-structural-model"]]},
+ps:{h:"Estimand",q:"Which effect do you want?",x:"State the estimand before choosing the estimator.",o:[
+ ["Average effect in everyone (ATE)","Doubly robust: outcome model plus treatment model","=aipw"],
+ ["Average effect in those treated (ATT)","","=ps-matching"],
+ ["Time-to-event outcome","","=stteffects"]]},
+pred:{h:"Stage",q:"Which stage of the prediction work?",x:"Report with TRIPOD+AI and appraise with PROBAST+AI (Ch 17).",o:[
+ ["Plan the sample size","","=pmsampsize"],
+ ["Develop a model: tabular data, modest size","","=lasso-prediction"],
+ ["Develop a flexible model: large data, many predictors","","=gradient-boosting"],
+ ["Validate an existing model in new data","","=model-validation"],
+ ["Decide whether using the model helps","","=decision-curve"]]},
+diag:{h:"Question",q:"What are you assessing?",x:"",o:[
+ ["A yes/no test against a reference standard","","=diagnostic-accuracy"],
+ ["A continuous score; choose or compare cut-offs","","=roc-analysis"],
+ ["Agreement between two raters (categories)","","=kappa"],
+ ["Agreement between two measurement methods (continuous)","","=bland-altman"]]},
+econ:{h:"Data",q:"Where do the costs and outcomes come from?",x:"Report with CHEERS 2022 (Ch 17).",o:[
+ ["Patient-level costs and QALYs from a trial or cohort","","=trial-cea"],
+ ["A decision model over a long time horizon","","=markov-model"],
+ ["Analysing costs with many zeros","","=two-part-model"]]},
+power:{h:"Design",q:"What will the study estimate?",x:"Base assumptions on the MCID and good prior data (Ch 5).",o:[
+ ["A difference between two means","","=power-two-means"],
+ ["A difference between two proportions","","=power-two-proportions"],
+ ["A difference in survival","","=power-logrank"],
+ ["A prevalence with a given precision","","=precision-prevalence"],
+ ["A prediction model","","=pmsampsize"]]}
+};
+
+const LINKS = {"IV.3": "handbook/part-iv/iv-3-hta.html", "Case study 1": "handbook/part-iv/case-study-1.html", "Case study 3": "handbook/part-iv/case-study-3.html", "IV.2": "handbook/part-iv/iv-2-epidemiological-measures.html", "Case study 2": "handbook/part-iv/case-study-2.html", "IV.4": "handbook/part-iv/iv-4-predictive-analytics.html", "IV.1": "handbook/part-iv/iv-1-health-economics.html", "Ch 10": "handbook/part-iii/ch10-regression-advanced-methods.html", "Ch 12": "handbook/part-iii/ch12-missing-data-outliers.html", "Ch 9": "handbook/part-iii/ch09-statistical-tests.html", "Ch 11": "handbook/part-iii/ch11-confounding-causal-inference.html", "Ch 14": "handbook/part-iii/ch14-sensitivity-robustness.html", "Ch 13": "handbook/part-iii/ch13-diagnostics-validation.html", "Ch 1": "handbook/part-i/ch01-research-questions.html", "Ch 2": "handbook/part-i/ch02-literature-review.html", "Ch 4": "handbook/part-i/ch04-study-design.html", "Ch 3": "handbook/part-i/ch03-frameworks-hypotheses.html", "Ch 5": "handbook/part-ii/ch05-population-sampling.html", "Ch 6": "handbook/part-ii/ch06-variables.html", "Ch 8": "handbook/part-ii/ch08-cleaning-exploration.html", "Ch 7": "handbook/part-ii/ch07-data-collection-management.html", "Ch 15": "handbook/part-v/ch15-interpreting-results.html", "Ch 16": "handbook/part-v/ch16-discussion-limitations.html", "Ch 18": "handbook/part-v/ch18-reproducibility-ethics.html", "Ch 17": "handbook/part-v/ch17-writing-reporting.html"};
+const linkRefs = t => esc(t).replace(/(Case study \d|IV\.\d|Ch \d{1,2})(?!\d)/g, m => LINKS[m] ? `<a href="../${LINKS[m]}" target="_top">${m}</a>` : m);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let path = [], method = null, group = "All";
+
+const reach = (node, seen = new Set()) => {
+  for (const o of T[node].o) {
+    if (o[2][0] === "=") seen.add(o[2].slice(1)); else reach(o[2], seen);
+  }
+  return seen;
+};
+const findPath = (id, node = "aim", acc = []) => {
+  for (let i = 0; i < T[node].o.length; i++) {
+    const t = T[node].o[i][2];
+    if (t === "=" + id) return [...acc, [node, i]];
+    if (t[0] !== "=") { const r = findPath(id, t, [...acc, [node, i]]); if (r) return r; }
+  }
+  return null;
+};
+const current = () => {
+  if (!path.length) return "aim";
+  const [n, i] = path[path.length - 1];
+  const t = T[n].o[i][2];
+  return t[0] === "=" ? null : t;
+};
+
+function setHash(id) {
+  try {
+    if (id) { if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); }
+    else history.replaceState(null, "", location.pathname + location.search);
+  } catch (e) {}
+}
+
+function renderRoute() {
+  const stops = path.map(([n, i], k) =>
+    `<li><button class="stop" type="button" data-back="${k}" title="Change this answer"><span class="dot"></span><small>${esc(T[n].h)}</small><b>${esc(T[n].o[i][0])}</b></button></li>`);
+  const cur = current();
+  if (cur) stops.push(`<li><button class="stop now" type="button" data-back="${path.length}"><span class="dot"></span><small>${esc(T[cur].h)}</small><b>Choose below</b></button></li>`);
+  else if (method) stops.push(`<li><button class="stop end" type="button" data-sheet="1"><span class="dot"></span><small>Method</small><b>${esc(M[method].n)}</b></button></li>`);
+  $("route").innerHTML = stops.join("");
+}
+
+function renderAsk() {
+  const cur = current();
+  const node = cur || path[path.length - 1][0];
+  const nd = T[node];
+  const chosen = cur ? -1 : path[path.length - 1][1];
+  const stepNo = cur ? path.length + 1 : path.length;
+  const cands = [...reach(node)];
+  $("ask").innerHTML =
+    `<div class="step">Question ${stepNo}</div><h2>${esc(nd.q)}</h2>` +
+    (nd.x ? `<p class="help">${esc(nd.x)}</p>` : "") +
+    `<div class="opts">` + nd.o.map((o, i) =>
+      `<button class="opt${i === chosen ? " on" : ""}" type="button" data-opt="${i}"><span class="k">${String.fromCharCode(65 + i)}</span><b>${esc(o[0])}</b><span>${esc(o[1] || (o[2][0] === "=" ? M[o[2].slice(1)].n : "Next question"))}</span></button>`).join("") +
+    `</div>` +
+    (cands.length > 1 ? `<div class="cands"><p>Methods reachable from here (${cands.length})</p><div class="chips">` +
+      cands.map(id => `<button class="chip${id === method ? " on" : ""}" type="button" data-m="${id}">${esc(M[id].n)}</button>`).join("") + `</div></div>` : "");
+}
+
+function renderSheet() {
+  const s = $("sheet");
+  if (!method) {
+    const n = reach(current()).size;
+    s.innerHTML = `<div class="top"><small>Your method</small><h2>Not chosen yet</h2><p>${n} possible method${n === 1 ? "" : "s"} from here. Answer the question on the left.</p></div><div class="empty">The sheet will show the effect measure, the checks to run first, Stata code you can copy, the alternative if assumptions fail, the most common mistake and where to read more.</div>`;
+    return;
+  }
+  const d = M[method];
+  const rows = [
+    ["Use when", esc(d.w)],
+    ["Effect measure", esc(d.m)],
+    ["Check first", esc(d.c)],
+    ["Stata", `<div class="codebox"><div class="codebar"><span>Stata do-file lines</span><button class="copy" type="button" id="copy">Copy</button></div><pre id="code">${esc(d.s)}</pre></div>`],
+    d.a ? ["If it does not fit", esc(d.a)] : null,
+    ["Common mistake", esc(d.p)],
+    ["In the handbook", linkRefs(d.r)]
+  ].filter(Boolean);
+  s.innerHTML = `<div class="top flash"><small>${esc(d.g)}</small><h2>${esc(d.n)}</h2></div><dl class="rows">` +
+    rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("") + `</dl>`;
+}
+
+function renderBar() {
+  $("barname").textContent = method ? M[method].n : "";
+  $("bar").classList.toggle("show", !!method && !sheetSeen);
+  document.body.classList.toggle("hasbar", !!method);
+}
+let sheetSeen = false;
+const io = new IntersectionObserver(es => { sheetSeen = es[0].isIntersecting; renderBar(); });
+io.observe($("sheet"));
+function render() { renderRoute(); renderAsk(); renderSheet(); renderTable(); renderBar(); }
+
+function choose(i) {
+  const cur = current();
+  const node = cur || path[path.length - 1][0];
+  if (!cur) path.pop();
+  path.push([node, i]);
+  const t = T[node].o[i][2];
+  method = t[0] === "=" ? t.slice(1) : null;
+  setHash(method);
+  render();
+}
+
+function openMethod(id, scroll) {
+  if (!M[id]) return;
+  path = findPath(id) || [];
+  method = id;
+  setHash(id);
+  render();
+  if (scroll) $("route").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+
+const groups = ["All", ...new Set(Object.values(M).map(d => d.g))];
+function renderTable() {
+  const q = $("q").value.trim().toLowerCase();
+  $("filters").innerHTML = groups.map(g => `<button class="chip${g === group ? " on" : ""}" type="button" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  const ids = Object.keys(M).filter(id => {
+    const d = M[id];
+    if (group !== "All" && d.g !== group) return false;
+    return !q || (d.n + " " + d.w + " " + d.m + " " + d.s + " " + d.g).toLowerCase().includes(q);
+  });
+  $("tb").innerHTML = ids.map(id => {
+    const d = M[id];
+    return `<tr data-m="${id}" tabindex="0"${id === method ? ' style="background:var(--brickbg)"' : ""}><td class="nm" data-l="Method">${esc(d.n)}</td><td data-l="Use when">${esc(d.w)}</td><td data-l="Effect measure">${esc(d.m)}</td><td data-l="Stata"><code>${esc(d.s.split("\n").find(l => l && l[0] !== "*") || "")}</code></td><td data-l="Handbook">${esc(d.r)}</td></tr>`;
+  }).join("") || `<tr><td colspan="5">No method matches. Try a shorter word, or choose All.</td></tr>`;
+  $("count").textContent = `${ids.length} of ${Object.keys(M).length} methods shown`;
+}
+
+$("ask").addEventListener("click", e => {
+  const o = e.target.closest("[data-opt]");
+  if (o) return choose(+o.dataset.opt);
+  const c = e.target.closest("[data-m]");
+  if (c) openMethod(c.dataset.m, false);
+});
+$("route").addEventListener("click", e => {
+  const b = e.target.closest("[data-back]");
+  if (b) { path = path.slice(0, +b.dataset.back); method = null; setHash(null); render(); }
+  if (e.target.closest("[data-sheet]")) $("sheet").scrollIntoView({block: "nearest"});
+});
+$("sheet").addEventListener("click", async e => {
+  if (e.target.id !== "copy") return;
+  const btn = e.target;
+  try { await navigator.clipboard.writeText(M[method].s); btn.textContent = "Copied"; }
+  catch (err) { btn.textContent = "Select and copy"; }
+  setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+});
+$("filters").addEventListener("click", e => {
+  const g = e.target.closest("[data-g]");
+  if (g) { group = g.dataset.g; renderTable(); }
+});
+$("q").addEventListener("input", renderTable);
+$("tb").addEventListener("click", e => { const r = e.target.closest("tr[data-m]"); if (r) openMethod(r.dataset.m, true); });
+$("tb").addEventListener("keydown", e => { if (e.key === "Enter") { const r = e.target.closest("tr[data-m]"); if (r) openMethod(r.dataset.m, true); } });
+$("barbtn").addEventListener("click", () => $("sheet").scrollIntoView({block: "start"}));
+$("restart").addEventListener("click", () => { path = []; method = null; setHash(null); render(); $("ask").querySelector(".opt")?.focus(); });
+
+const fromHash = () => {
+  const h = location.hash.slice(1);
+  if (h === "all-methods" || h === "top") return false;
+  if (h && M[h]) { openMethod(h, false); return true; }
+  return false;
+};
+window.addEventListener("hashchange", fromHash);
+if (!fromHash()) { path = findPath("modified-poisson"); method = "modified-poisson"; render(); }
+}
+</script>
+</body>
+</html>

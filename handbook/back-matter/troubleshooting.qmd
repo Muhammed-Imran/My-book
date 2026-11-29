@@ -1,0 +1,66 @@
+---
+title: "Common mistakes and troubleshooting"
+---
+
+Each chapter has its own Common mistakes table. This table starts from the other end: **what you see** (a Stata message, a strange result, a reviewer comment) and works back to the likely cause and the fix. Commands marked † are user-written.
+
+## Question, design and data
+
+| What you see | Likely cause | How to check | Fix | Where |
+| --- | --- | --- | --- | --- |
+| Reviewers say the question is unclear | No stated estimand; aims (describe, predict, explain) mixed together | Can you write the question in PICO form and name its aim in one sentence? | Rewrite with the estimand template | [Ch 1](../part-i/ch01-research-questions.qmd) |
+| Very wide confidence intervals | Sample size based on an optimistic effect or too few events | Compare the assumed effect with the observed one | Report the precision honestly; do not run post hoc power | [Ch 5](../part-ii/ch05-population-sampling.qmd), 15 |
+| The sample size drops sharply in a model | Listwise deletion of missing values | `misstable summarize`; compare `e(N)` with the total | Report the flow; use multiple imputation if MAR is plausible | [Ch 8](../part-ii/ch08-cleaning-exploration.qmd), 12 |
+| Impossible values (age 250, negative costs) | Entry errors or missing codes such as 999 | `summarize, detail`; `codebook` | `mvdecode`; correct in code and log each change | [Ch 8](../part-ii/ch08-cleaning-exploration.qmd) |
+| More rows than expected after a merge | Wrong key or a many-to-many merge | `duplicates report id`; read the `merge` report | Use `1:1` or `m:1` with `assert()`; never `merge m:m` | [Ch 7](../part-ii/ch07-data-collection-management.qmd), 8 |
+| Survey standard errors look too small | Survey design not declared, or subgroups made with `if` | Compare results with and without `svy` | `svyset`; use `svy, subpop()` for subgroups | [Ch 5](../part-ii/ch05-population-sampling.qmd) |
+| Results change every time you run the code | No seed for imputation, bootstrap, cross-validation or random splits | Run the do-file twice | `set seed` once in the master do-file | [Ch 18](../part-v/ch18-reproducibility-ethics.qmd) |
+| Results cannot be generalised | The sampling frame leaves out key groups | Compare the sample with the target population | Weight if possible; state the limits clearly | [Ch 5](../part-ii/ch05-population-sampling.qmd), 16 |
+
+## Stata messages and model problems
+
+| What you see | Likely cause | How to check | Fix | Where |
+| --- | --- | --- | --- | --- |
+| “convergence not achieved” | Sparse cells, separation, log-binomial at the boundary, or too complex random effects | Cross-tabulate; read the iteration log | Simplify; collapse categories; use modified Poisson instead of log-binomial | [Ch 10](../part-iii/ch10-regression-advanced-methods.qmd), 13 |
+| “note: x omitted because of collinearity” | Perfectly collinear variables or a full set of dummies | `correlate`; check how categories are coded | Drop the redundant variable; use factor-variable notation (`i.`) | [Ch 10](../part-iii/ch10-regression-advanced-methods.qmd) |
+| Huge odds ratio with a huge CI | Complete or quasi-complete separation | `tabulate x y` shows a zero cell | Collapse categories; penalised (Firth) logistic regression with `firthlogit`† | [Ch 10](../part-iii/ch10-regression-advanced-methods.qmd), 13 |
+| Very high VIF | Collinearity among covariates | `estat vif` after `regress` | Acceptable among confounders only; combine or drop if it involves the exposure | [Ch 13](../part-iii/ch13-diagnostics-validation.qmd) |
+| Funnel-shaped residual plot | Non-constant variance | `rvfplot`; `estat hettest` | `vce(robust)`; transform; or a GLM | [Ch 13](../part-iii/ch13-diagnostics-validation.qmd) |
+| Curved residual pattern | Non-linear relationship | `rvfplot`; add a spline and compare | `mkspline` or fractional polynomials (`fp`) | [Ch 13](../part-iii/ch13-diagnostics-validation.qmd) |
+| Count variance much larger than the mean | Overdispersion | Compare mean and variance | Robust SEs, or `nbreg` | 10.5–10.6 |
+| Proportional hazards test rejects | Effect changes over time | `estat phtest, detail`; `stphplot` | Time-varying effect (`tvc()`), stratify, or report restricted mean survival time | 10.8, [Ch 13](../part-iii/ch13-diagnostics-validation.qmd) |
+| Mixed model will not converge | Too many random effects or too few clusters | Iteration log; count clusters | Simplify random effects; rescale variables | 10.10 |
+| Cluster-robust SEs with fewer than about 30 clusters | SEs are biased downward | Count clusters | Wild cluster bootstrap with `boottest`†, or small-sample corrections | 10.9, 10.11 |
+
+## Causal analysis and missing data
+
+| What you see | Likely cause | How to check | Fix | Where |
+| --- | --- | --- | --- | --- |
+| Adding one covariate changes the effect a lot | A mediator or collider was adjusted for | Check the DAG | Remove it from the adjustment set; report the total effect | [Ch 3](../part-i/ch03-frameworks-hypotheses.qmd), 11 |
+| Extreme propensity-score weights | Poor overlap (positivity problem) | Plot the propensity score by group; look at the largest weights | Restrict to the overlap region; stabilised or overlap weights; trimming as sensitivity | [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd) |
+| Covariates still unbalanced after matching or weighting | Propensity model misspecified | `tebalance summarize` (SMD above 0.1) | Add splines or interactions; try another method | [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd) |
+| Treated group looks unusually healthy | Immortal time bias: time zero not aligned with treatment start | Compare eligibility, treatment start and start of follow-up | Emulate a target trial; landmark or clone–censor–weight | [Ch 4](../part-i/ch04-study-design.qmd), 11 |
+| Pre-period trends differ in a DiD | Parallel trends assumption fails | `estat trendplots`, `estat ptrends` after `didregress` | Different comparison group or design; state the limitation | 10.13 |
+| Instrument barely predicts the exposure | Weak instrument | First-stage F with `estat firststage` | Find a stronger instrument; use weak-IV-robust inference | 10.14 |
+| Effect “significant” in one subgroup only | Comparing p-values instead of testing interaction | Formal interaction test | Report the interaction test and effects in each subgroup | [Ch 14](../part-iii/ch14-sensitivity-robustness.qmd) |
+| Imputed results differ greatly from complete-case results | Missingness related to the outcome, or a poor imputation model | Check that the imputation model includes the outcome and key predictors | Improve the model; add an MNAR (delta-adjustment) sensitivity analysis | [Ch 12](../part-iii/ch12-missing-data-outliers.qmd) |
+
+## Prediction and economic evaluation
+
+| What you see | Likely cause | How to check | Fix | Where |
+| --- | --- | --- | --- | --- |
+| C-statistic suspiciously high (above 0.95) | Data leakage: a predictor measured after the outcome, or a proxy of it | Check when each predictor becomes available | Remove leaking predictors; time-stamp all predictors | 10.17, [IV.4](../part-iv/iv-4-predictive-analytics.qmd) |
+| Good discrimination but poor calibration at validation | Overfitting, or a change in baseline risk | Calibration slope below 1; calibration-in-the-large not 0 | Penalise during development; recalibrate intercept or slope | Case study 3 |
+| Model works worse in one group | Under-representation or a biased outcome label | C-statistic and calibration by subgroup | Report it; improve data; reconsider the target label | [IV.4](../part-iv/iv-4-predictive-analytics.qmd) |
+| Negative ICER | One option dominates (cheaper and better, or dearer and worse) | Plot the result on the cost-effectiveness plane | Do not report a negative ICER; say “dominant” or “dominated”; use net monetary benefit | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Jumpy CEAC or unstable EVPI | Too few probabilistic simulations | Rerun with more iterations and compare | Increase iterations until results are stable | [IV.1](../part-iv/iv-1-health-economics.qmd), Case study 2 |
+| Costs from different years | No inflation adjustment | Check the price year of each cost | Convert to one price year with a stated index | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+
+## Writing and reporting
+
+| What you see | Likely cause | How to check | Fix | Where |
+| --- | --- | --- | --- | --- |
+| Numbers in the abstract differ from the tables | Numbers copied by hand | Cross-check every number | Export tables from code (`etable`, `collect`, `putdocx`) | [Ch 15](../part-v/ch15-interpreting-results.qmd), 17 |
+| Reviewer objects to causal language | Words not matched to the design | Read every verb in the results and conclusions | Use “associated with”, or justify the causal framework explicitly | [Ch 16](../part-v/ch16-discussion-limitations.qmd) |
+| “No effect” claimed from p > 0.05 | Absence of evidence read as evidence of absence | Is the MCID inside the CI? | Report the CI; say “inconclusive” when it includes important effects | [Ch 15](../part-v/ch15-interpreting-results.qmd) |
+| Journal returns the paper for missing items | No reporting checklist used | Compare the paper with the guideline | Complete the checklist before submission | [Ch 17](../part-v/ch17-writing-reporting.qmd) |

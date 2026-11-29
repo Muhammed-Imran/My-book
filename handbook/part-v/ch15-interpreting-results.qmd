@@ -1,0 +1,121 @@
+---
+title: "Chapter 15. Interpreting and presenting results"
+---
+
+## A. Objective
+
+State what was found in terms of size, precision and practical meaning — so a reader can judge whether the effect is real, how large it might be, and whether it matters for patients, practice or policy.
+
+## B. Step-by-step workflow
+
+1. **Return to the question and estimand.** Present the primary result first, exactly as specified in the SAP.
+2. **Report the effect size with its 95% confidence interval and the exact p-value** (e.g. p = 0.03; p < 0.001).
+3. **Give absolute and relative measures together** (risk difference and risk ratio; number needed to treat; cases per 1,000).
+4. **Compare the whole confidence interval with the smallest important effect** (MCID or decision threshold), not only with zero (Decision 1).
+5. **Translate into meaningful units**: mmHg, days in hospital, cases prevented, cost per QALY.
+6. **Present secondary, subgroup and sensitivity results** clearly labelled, all of them, in pre-specified order.
+7. **Choose tables and figures** that show the key result at a glance (Decision 3).
+8. **Check numbers** against the analysis output, and report with sensible precision (Decision 4).
+
+## C. Researcher's checklist
+
+- [ ] Primary result reported first, as pre-specified
+- [ ] Every main estimate has an effect size and 95% CI
+- [ ] Absolute and relative measures both reported where relevant
+- [ ] The CI is interpreted against the smallest important effect
+- [ ] No result described as “no effect” just because p > 0.05
+- [ ] Odds ratios not described as risk ratios
+- [ ] Sensitivity, subgroup and exploratory results labelled as such
+- [ ] Numbers in text, tables and abstract match the output
+- [ ] Precision of numbers is appropriate (not over-precise)
+
+## D. Decision-making framework
+
+**Decision 1: What does the confidence interval tell me?** Read the whole interval against two reference points: no effect (0 for differences, 1 for ratios) and the minimal clinically important difference (MCID). Think of the CI as the range of effect sizes reasonably compatible with the data ([Greenland et al., 2016](https://doi.org/10.1007/s10654-016-0149-3); [Cumming, 2014](https://doi.org/10.1177/0956797613504966)).
+
+![**Read each interval against two lines: no difference and the MCID.** Hypothetical data · 5 trials, MCID −5 mmHg.](../../images/fig-25-ci-vs-mcid.png){fig-alt="Read each interval against two lines: no difference and the MCID" .lightbox}
+
+C is “significant” but too small to matter. E is a useful negative result: its interval excludes the MCID, so an important effect is unlikely. D tells you almost nothing.
+
+| Pattern | Plain-language conclusion |
+| --- | --- |
+| A: CI entirely beyond the MCID | A clinically important effect is likely |
+| B: CI excludes no effect but includes values smaller than the MCID | An effect is likely; whether it is important is uncertain |
+| C: CI excludes no effect but lies entirely below the MCID | An effect is likely but too small to matter |
+| D: CI includes both no effect and the MCID | Inconclusive — the study cannot tell (often too small) |
+| E: CI includes no effect and excludes the MCID | An important effect is unlikely |
+
+Only pattern E supports “no important effect”. Pattern D does not — absence of evidence is not evidence of absence ([Altman and Bland, 1995](https://doi.org/10.1136/bmj.311.7003.485)).
+
+**Decision 2: How should p-values be read?** ([Wasserstein and Lazar, 2016](https://doi.org/10.1080/00031305.2016.1154108); [Amrhein et al., 2019](https://doi.org/10.1038/d41586-019-00857-9))
+
+| Common belief | Correct reading |
+| --- | --- |
+| p is the probability the null hypothesis is true | p is the probability of data this extreme or more, if the null hypothesis and all model assumptions were true |
+| p > 0.05 means no effect | It means the data are compatible with no effect — and possibly with important effects; look at the CI |
+| p < 0.05 means the effect is important | Statistical significance says nothing about size; large studies make tiny effects significant |
+| Two studies conflict if one is significant and the other is not | Compare their estimates and CIs; they may agree |
+| “A trend towards significance” | Avoid; report the estimate and CI |
+
+**Decision 3: Table or figure?**
+
+| What to show | Best format |
+| --- | --- |
+| Participant characteristics | Table 1 (by exposure or arm) |
+| Main and adjusted estimates | Results table: estimate, 95% CI, p; crude and adjusted columns |
+| Effects across subgroups or studies | Forest plot |
+| Survival over time | Kaplan–Meier or cumulative incidence curves with numbers at risk |
+| Prediction model performance | Calibration plot and decision curve |
+| Change over time / ITS | Line plot with the intervention date and fitted segments |
+| Cost-effectiveness uncertainty | CE-plane scatter and CEAC |
+| Participant flow | Flow diagram (CONSORT, STROBE, PRISMA) |
+
+**Decision 4: How precisely should numbers be reported?**
+
+| Quantity | Rule | Example |
+| --- | --- | --- |
+| p-values | Exact, 2 significant digits; < 0.001 for smaller | p = 0.03; p = 0.27; p < 0.001 |
+| Ratios (OR, RR, HR) | 2 decimals | 1.42 (1.05 to 1.92) |
+| Percentages | Whole numbers or 1 decimal, with the denominator | 90/500 (18.0%) |
+| Means and SDs | One more decimal than the raw data | 132.4 (18.7) mmHg |
+| Confidence intervals | Use “to” rather than a dash when values can be negative | −5.2 (−8.7 to −1.7) |
+| Spread | Never “mean ± SD” without saying it is SD (or SE) | Mean (SD) |
+
+The SAMPL guidelines give fuller rules for statistical reporting ([Lang and Altman, 2015](https://doi.org/10.1016/j.ijnurstu.2014.09.006)).
+
+**Decision 5: How do I keep the framing honest?** A relative risk reduction of 25% can mean risk falling from 4% to 3% — an absolute reduction of 1 percentage point and an NNT of 100. Report both. Avoid “spin”: claims in the abstract or conclusions stronger than the results support ([Boutron and Ravaud, 2018](https://doi.org/10.1073/pnas.1710755115)).
+
+## E. Practical examples
+
+**Rewriting results statements**
+
+| Weak statement | Better statement |
+| --- | --- |
+| “The intervention significantly reduced blood pressure (p = 0.004).” | “Systolic BP fell by 5.2 mmHg more with the intervention (95% CI 1.7 to 8.7; p = 0.004); the upper part of the interval exceeds the 5 mmHg MCID.” |
+| “There was no association between income and diabetes in women (p = 0.12).” | “In women, the prevalence ratio was 1.31 (0.93 to 1.85); the data are compatible with no difference and with a substantial one. The interaction test did not suggest a difference from men (p = 0.31).” |
+| “Patients were 1.6 times more likely to be readmitted (OR 1.60).” | “The odds of readmission were 1.60 times higher (95% CI 1.25 to 2.05); predicted risk was 17.8% vs 11.9%, a difference of 5.9 percentage points.” |
+| “The programme is cost-effective.” | “The ICER was about $6,440 per QALY; the probability of cost-effectiveness was 33% at $5,000 and 70% at $10,000 per QALY.” |
+
+**Main results table (shell)**
+
+| Outcome | Exposed n/N (%) | Unexposed n/N (%) | Crude effect (95% CI) | Adjusted effect (95% CI) | Absolute difference (95% CI) |
+| --- | --- | --- | --- | --- | --- |
+| Primary outcome |  |  |  |  |  |
+| Secondary outcome 1 |  |  |  |  |  |
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Reporting statistical significance without effect sizes | Readers cannot judge size or importance | “Significant (p < 0.05)” with no estimate | Effect size + 95% CI + exact p |
+| Confusing statistical and clinical significance | Trivial effects promoted; important ones dismissed | Conclusions depend only on p | Compare the CI with the MCID |
+| “No effect” from a non-significant result | Misreads absence of evidence | p > 0.05 in a small study | Describe the CI; pattern D vs E |
+| Misinterpreting odds ratios as risk ratios | Exaggerates effects of common outcomes | “Times more likely” with ORs | Say “odds”; add predicted risks |
+| Over-precise numbers | False impression of certainty | HR 1.4237 | Round sensibly |
+| Selective or out-of-order reporting | Hides the primary result; invites bias | Secondary results headline the abstract | Primary first; report all pre-specified results |
+
+## G. Deliverables before moving to Chapter 16
+
+- Final results tables and figures, each with a clear title, units, n and footnotes
+- Results text with effect sizes, CIs and exact p-values
+- A one-paragraph plain-language summary of the main finding and its uncertainty

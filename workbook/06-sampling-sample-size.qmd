@@ -1,0 +1,53 @@
+---
+title: "6. Sampling and sample size (Ch 5)"
+---
+
+**From target population to analysed sample**
+
+| Level | Definition in my study | Expected number |
+| --- | --- | --- |
+| Target population (who the results should apply to) |  |  |
+| Source population or sampling frame |  |  |
+| Eligible (inclusion and exclusion criteria applied) |  |  |
+| Sampled or invited |  |  |
+| Participated or with data |  |  |
+| Analysed (after missing data and exclusions) |  |  |
+
+**Sampling method**: \[ \] census  \[ \] simple random  \[ \] stratified  \[ \] cluster / multistage  \[ \] consecutive  \[ \] convenience  \[ \] registry or routine data
+
+| If a complex survey | Entry |
+| --- | --- |
+| Weight variable |  |
+| Strata variable |  |
+| Primary sampling unit (PSU) variable |  |
+| Stata `svyset` line |  |
+
+**Sample size or precision calculation** (fill the block that fits)
+
+| Input | Value | Source of the value |
+| --- | --- | --- |
+| Type of calculation (two means, two proportions, survival, prevalence precision, prediction model) |  |  |
+| Primary outcome |  |  |
+| Minimal clinically important difference or target precision |  |  |
+| SD, control-group risk or expected prevalence |  |  |
+| α (two-sided) | 0.05 |  |
+| Power | 0.80 or 0.90 |  |
+| Design effect (cluster samples) |  |  |
+| Expected loss to follow-up or missing data (%) |  |  |
+| **Required sample size (after inflation)** |  |  |
+| Stata command used |  |  |
+
+For prediction models use `pmsampsize`† (expected C-statistic or R², prevalence, number of candidate parameters), not “10 events per variable”.
+
+**Feasibility**
+
+| Question | Answer |
+| --- | --- |
+| Expected number available per month or in the dataset |  |
+| Time needed to reach the required sample |  |
+| Plan if recruitment is slower than expected |  |
+
+- [ ] Target and source populations defined
+- [ ] Survey design variables identified (if any)
+- [ ] Sample size calculation documented with sources for every input
+- [ ] Feasibility checked

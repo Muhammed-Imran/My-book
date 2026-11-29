@@ -1,0 +1,89 @@
+---
+title: "IV.2 Epidemiological measures and standardisation"
+---
+
+## A. Objective
+
+Choose the right measure of disease frequency, association and public-health impact for your design, and make fair comparisons between populations with different age (or other) structures.
+
+## B. Step-by-step workflow
+
+1. **Match the frequency measure to the design**: prevalence (cross-sectional), risk (fixed follow-up cohort), rate (person-time cohort).
+2. **Choose the association measure** the design supports ([Chapter 4](../part-i/ch04-study-design.qmd): cohort → RR or HR; case-control → OR; cross-sectional → prevalence ratio).
+3. **Report absolute and relative measures together.**
+4. **Standardise** when comparing populations or periods with different age structures.
+5. **Estimate impact measures** (attributable fraction, number needed to treat) only for exposures with a plausible causal effect, using adjusted estimates and the correct formula.
+6. **Account for the survey design** when estimating prevalence from complex surveys.
+
+## C. Researcher's checklist
+
+- [ ] Prevalence, risk and rate are not mixed up in wording
+- [ ] Denominators and time periods are explicit
+- [ ] Absolute and relative measures both reported
+- [ ] Age-standardised rates use a named standard population
+- [ ] Population attributable fractions use the formula valid for adjusted estimates
+- [ ] Survey prevalence uses weights, strata and PSUs
+
+## D. Decision-making framework
+
+**Decision 1: Which measure?**
+
+| Measure | Formula | Design | Interpretation |
+| --- | --- | --- | --- |
+| Prevalence | Existing cases ÷ population at a point in time | Cross-sectional | Burden at one time |
+| Risk (cumulative incidence) | New cases ÷ people at risk at start, over a set period | Cohort with complete follow-up | Probability of disease over the period |
+| Incidence rate | New cases ÷ person-time at risk | Cohort with varying follow-up | Speed of new cases |
+| Risk difference (RD) | R₁ − R₀ | Cohort, trial | Absolute excess risk |
+| Risk ratio (RR) / rate ratio | R₁ ÷ R₀ | Cohort, trial | Relative risk |
+| Odds ratio (OR) | \[R₁/(1−R₁)\] ÷ \[R₀/(1−R₀)\] | Case-control (also logistic models) | Approximates RR only when outcome is rare |
+| Prevalence ratio | P₁ ÷ P₀ | Cross-sectional | Relative burden (not risk) |
+| Number needed to treat (NNT) | 1 ÷ | RD |  |
+| Attributable fraction in the exposed | (RR − 1) ÷ RR | Cohort | Share of exposed cases due to exposure |
+| Population attributable fraction (PAF) | p\_c × (RR − 1) ÷ RR, where p\_c = proportion of **cases** exposed | Any, with adjusted RR | Share of all cases that would not occur without exposure, if causal |
+
+Levin's formula, p(RR − 1) ÷ \[1 + p(RR − 1)\] with p = exposure prevalence in the population, is valid only with an unconfounded (crude) RR. With an adjusted RR, use the case-based (Miettinen) formula above, or model-based standardisation ([Rockhill et al., 1998](https://doi.org/10.2105/AJPH.88.1.15)).
+
+**Decision 2: Direct or indirect standardisation?**
+
+| Method | How | Needs | Output | Use when |
+| --- | --- | --- | --- | --- |
+| Direct | Apply each population's age-specific rates to one standard population | Age-specific rates in each study population | Age-standardised rate; comparable across populations | Rates are stable in each age group (larger populations) |
+| Indirect | Apply standard age-specific rates to each study population's age structure | Age structure and total cases in the study population | Standardised mortality/morbidity ratio (SMR = observed ÷ expected) | Small populations or unstable age-specific rates |
+
+Use a named standard, e.g. the WHO World Standard Population (Ahmad et al., 2001), and the same standard in all comparisons. Indirectly standardised SMRs should not be compared with each other, only with the standard population.
+
+## E. Practical examples
+
+**Hypothetical: why standardise?** District A has a crude diabetes prevalence of 12% and District B 9%. District A's population is much older. After direct age standardisation to the WHO standard, the rates are 8.9% and 9.2%: the crude difference was due to age, not to a higher age-specific risk.
+
+**Stata commands for epidemiological measures**
+
+```stata
+cs diabetes lowinc                   // risk (prevalence) ratio and difference, 2x2
+cc case exposed                      // case-control odds ratio
+ir events exposed pyears             // incidence rate ratio and difference
+stptime, by(exposed) per(1000)       // rates per 1,000 person-years after stset
+dstdize cases pop agegrp, by(district) using("who_std.dta")   // direct standardisation
+svy: proportion diabetes, over(district)                     // survey-weighted prevalence
+* Model-based adjusted prevalence ratio from survey data (modified Poisson)
+svy: glm diabetes i.lowinc age_s* i.female, family(poisson) link(log) eform
+margins lowinc                        // adjusted prevalence in each group
+```
+
+## F. Common mistakes
+
+| Mistake | Why it is problematic | Correct approach |
+| --- | --- | --- |
+| Calling prevalence “incidence” or “risk” | Prevalence reflects incidence and duration | Use precise terms; choose design accordingly |
+| Comparing crude rates across populations with different ages | Confounding by age | Direct or indirect standardisation |
+| Levin's PAF with an adjusted RR | Biased PAF | Case-based (Miettinen) formula or model-based methods |
+| Odds ratios from common outcomes reported as risk ratios | Exaggerates effects | Prevalence or risk ratios via modified Poisson |
+| Ignoring survey design | Wrong standard errors and biased prevalence | `svyset` and `svy:` |
+| Summing PAFs across risk factors to more than 100% | PAFs overlap | Joint PAF from a single model |
+
+## G. Deliverables
+
+- Table of frequency measures with denominators and 95% CIs
+- Crude and standardised rates, with the standard population named
+- Absolute and relative association measures
+- Impact measures (PAF, NNT) with the formula used

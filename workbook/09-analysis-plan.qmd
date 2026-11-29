@@ -1,0 +1,163 @@
+---
+title: "9. Statistical Analysis Plan template (Ch 9–14)"
+---
+
+Write the SAP **before** you see outcome data, sign and date it, and store it where the date can be proven (registry, repository or email to the team). The structure follows published guidance on SAP content ([Gamble et al., 2017](https://doi.org/10.1001/jama.2017.18556)), adapted for observational, prediction and economic studies. Use the [Statistical Decision Guide](../decision-guide.qmd) to choose each method.
+
+## 9.1 Administrative information
+
+| Item | Entry |
+| --- | --- |
+| Study title and registration ID |  |
+| SAP version and date |  |
+| Protocol version it refers to |  |
+| Authors of the SAP |  |
+| Data accessed before this SAP? (what, by whom) |  |
+
+**Version history**
+
+| Version | Date | Changes | Reason | Before or after seeing outcome data? |
+| --- | --- | --- | --- | --- |
+| 1.0 |  | First version |  |  |
+|  |  |  |  |  |
+
+## 9.2 Objectives and estimands
+
+| Objective | Estimand (population, contrast, outcome, time, summary measure) | Primary or secondary |
+| --- | --- | --- |
+|  |  | Primary |
+|  |  |  |
+|  |  |  |
+
+## 9.3 Study design and population
+
+| Item | Plan |
+| --- | --- |
+| Design (section 5) |  |
+| Eligibility criteria |  |
+| Analysis sample definition (complete case, imputed, per-protocol…) |  |
+| Sample size and its justification (section 6) |  |
+| Survey design or clustering to account for |  |
+
+## 9.4 Variables
+
+| Item | Plan |
+| --- | --- |
+| Primary outcome: definition, measurement, timing |  |
+| Secondary outcomes |  |
+| Exposure or intervention: definition and categories |  |
+| Adjustment set (from the DAG, section 4) and how each variable is modelled (splines, categories) |  |
+| Effect modifiers to be examined |  |
+| Predictors (prediction studies): list and coding |  |
+
+## 9.5 Descriptive analysis
+
+| Item | Plan |
+| --- | --- |
+| Table 1: variables and summaries (mean/SD, median/IQR, n/%) |  |
+| Stratified by |  |
+| Participant flow diagram |  |
+| Missing data description |  |
+
+## 9.6 Primary analysis
+
+| Item | Plan |
+| --- | --- |
+| Method (e.g. modified Poisson regression) and why it fits the outcome and data |  |
+| Effect measure reported, with 95% CI |  |
+| Absolute measures reported alongside relative ones |  |
+| Handling of clustering, weights or repeated measures |  |
+| Stata command |  |
+| What result would answer the question (MCID or decision threshold) |  |
+
+## 9.7 Secondary and exploratory analyses
+
+| Analysis | Method | Effect measure | Labelled as |
+| --- | --- | --- | --- |
+|  |  |  | Secondary |
+|  |  |  | Exploratory |
+
+## 9.8 Assumptions and diagnostics
+
+| Assumption | How it will be checked | What will be done if it fails |
+| --- | --- | --- |
+| Linearity of continuous covariates | *Restricted cubic splines; compare fit* |  |
+| Model-specific (proportional hazards, overdispersion, proportional odds…) |  |  |
+| Positivity and balance (causal methods) | *Propensity score overlap plot; SMD < 0.1* |  |
+| Influential observations |  |  |
+
+## 9.9 Missing data
+
+| Item | Plan |
+| --- | --- |
+| Expected amount and pattern |  |
+| Assumed mechanism (MCAR, MAR, MNAR) and reasoning |  |
+| Primary approach (e.g. multiple imputation by chained equations) |  |
+| Imputation model: variables included (outcome, auxiliaries), number of imputations, seed |  |
+| Sensitivity analysis for MNAR (e.g. delta adjustment) |  |
+
+## 9.10 Subgroups and effect modification
+
+| Subgroup | Rationale (prior evidence) | Scale (additive, multiplicative) | Test |
+| --- | --- | --- | --- |
+|  |  |  | *Interaction term, not separate p-values* |
+|  |  |  |  |
+
+## 9.11 Sensitivity analyses
+
+| Sensitivity analysis | Assumption it tests | Planned method |
+| --- | --- | --- |
+| Unmeasured confounding | No unmeasured confounding | *E-value; quantitative bias analysis* |
+| Alternative outcome definition |  |  |
+| Alternative exposure definition |  |  |
+| Complete-case analysis | MAR |  |
+|  |  |  |
+
+## 9.12 Multiplicity
+
+| Item | Plan |
+| --- | --- |
+| Number of primary comparisons |  |
+| Correction method, or why none is needed |  |
+
+## 9.13 Prediction models (if applicable; report with TRIPOD+AI)
+
+| Item | Plan |
+| --- | --- |
+| Candidate predictors and how chosen (not univariable p-values) |  |
+| Modelling method (e.g. LASSO logistic) and tuning |  |
+| Internal validation (bootstrap or cross-validation; all steps repeated) |  |
+| External or temporal validation data |  |
+| Performance measures: discrimination, calibration (slope, CITL, plot), net benefit |  |
+| Fairness: performance by subgroup |  |
+
+## 9.14 Economic evaluation (if applicable; report with CHEERS 2022)
+
+| Item | Plan |
+| --- | --- |
+| Perspective, time horizon, discount rates |  |
+| Costs included and price year |  |
+| Health outcome (QALY, DALY, other) and valuation |  |
+| Model type (trial-based, Markov, other) |  |
+| Willingness-to-pay threshold(s) |  |
+| Uncertainty: deterministic (OWSA), probabilistic (PSA, iterations), CEAC, EVPI |  |
+
+## 9.15 Software and reproducibility
+
+| Item | Plan |
+| --- | --- |
+| Software and version (e.g. Stata 18) |  |
+| User-written packages and versions |  |
+| Random seed(s) |  |
+| Master do-file and code repository |  |
+
+## 9.16 Sign-off
+
+| Name | Role | Signature | Date |
+| --- | --- | --- | --- |
+|  | Lead statistician or analyst |  |  |
+|  | Principal investigator |  |  |
+
+- [ ] SAP complete, signed and dated before outcome data were analysed
+- [ ] Stored where the date can be proven
+- [ ] Changes after this point go to the deviation log (section 12)

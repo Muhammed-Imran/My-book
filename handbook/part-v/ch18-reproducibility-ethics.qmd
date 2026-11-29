@@ -1,0 +1,172 @@
+---
+title: "Chapter 18. Reproducibility, transparency and ethics"
+---
+
+## A. Objective
+
+Make your study **ethical**, **transparent** and **reproducible**: participants are protected, the plan is public before the results are known, and another analyst can rerun your code on your data and get the same numbers.
+
+## B. Step-by-step workflow
+
+1. **Get ethics approval** (or a documented exemption) before collecting or accessing data.
+2. **Register the study** and, for trials, publish the protocol; time-stamp the SAP before analysis (Decision 1).
+3. **Set up the project folder**: raw data (read-only), derived data, code, outputs, logs, documents.
+4. **Write a master do-file** that runs everything from raw data to final tables.
+5. **Fix the software environment**: `version`, seeds, a list of user-written packages and their versions.
+6. **Protect data**: de-identify, store securely, follow the data-use agreement and privacy law.
+7. **Log deviations** from the protocol or SAP as they happen, with dates and reasons.
+8. **Rerun from scratch** before submission; check every number in the paper against the output.
+9. **Share** data (or access instructions), code and materials at publication (Decision 2).
+10. **Correct the record** if you find an error after publication (Decision 5).
+
+## C. Researcher's checklist
+
+- [ ] Ethics approval or exemption obtained; reference number recorded
+- [ ] Consent obtained, or waiver justified and approved
+- [ ] Study registered before enrolment (trials) or before analysis (observational, reviews)
+- [ ] SAP dated and stored before data access or unblinding
+- [ ] Raw data never edited; all changes made in code
+- [ ] Master do-file reruns the whole analysis without manual steps
+- [ ] `version` and seeds set; package versions recorded
+- [ ] Deviation log complete and reported in the paper
+- [ ] Data-sharing statement written; code deposited with a persistent identifier (DOI)
+- [ ] Conflicts of interest and funding declared
+
+## D. Decision-making framework
+
+![**Every step leaves a record that lets others check the work.** Reproducible workflow · 6 steps and their records.](../../images/fig-27-reproducible-workflow.png){fig-alt="Every step leaves a record that lets others check the work" .lightbox}
+
+Step 5 is the real test: if one run of the master do-file does not reproduce every number in the paper, the work is not yet reproducible.
+
+**Decision 1: Where do I register, and when?**
+
+| Study type | Where | When |
+| --- | --- | --- |
+| Clinical trial | [ClinicalTrials.gov](https://clinicaltrials.gov) or a WHO primary registry (searchable via the [WHO ICTRP](https://trialsearch.who.int)) | Before the first participant is enrolled (ICMJE requirement) |
+| Systematic review | [PROSPERO](https://www.crd.york.ac.uk/prospero/) (health outcomes) | Before screening or data extraction starts |
+| Observational study or secondary data analysis | [OSF Registries](https://osf.io/registries), ClinicalTrials.gov, or a time-stamped SAP in a repository | Before you look at outcome data |
+| Prediction model or HTA model | OSF, or protocol in a journal or repository | Before model development |
+
+Registration does not stop you changing the plan. It makes changes **visible**: report every deviation with its reason.
+
+**Decision 2: How should I share data and code?** Aim for data that are **F**indable, **A**ccessible, **I**nteroperable and **R**eusable (the FAIR principles; [Wilkinson et al., 2016](https://doi.org/10.1038/sdata.2016.18)). ICMJE journals require a data-sharing statement for trials ([Taichman et al., 2017](https://doi.org/10.1056/NEJMe1705439)).
+
+| Situation | Sharing route | Example statement |
+| --- | --- | --- |
+| Fully anonymised, low risk, you own the data | Open repository with DOI (e.g. Zenodo, Dryad, OSF) | “The analysis data set and code are available at \[DOI\].” |
+| Identifiable or sensitive data | Controlled access through a data access committee or trusted research environment | “De-identified data are available to qualified researchers on approval by \[committee\]; contact \[email\].” |
+| Third-party data (survey agency, registry, claims) | Explain how others can apply to the owner | “Data are available from \[agency\] under licence; our code is at \[DOI\].” |
+| Any situation | **Always share code**, even when data cannot be shared | Code, codebook and synthetic example data in a repository |
+
+**Decision 3: Does my study need ethics review and consent?**
+
+| Question | If yes |
+| --- | --- |
+| Does it involve human participants, their identifiable data or their tissue? | Ethics review is needed (your committee decides whether it is exempt) |
+| Is individual consent possible? | Obtain written informed consent in plain language |
+| Is consent impracticable, is the risk minimal, and is privacy protected? | A committee may approve a **waiver of consent** (common for routine-data studies) |
+| Are participants vulnerable (children, people lacking capacity, people in prisons)? | Extra safeguards and justification are required |
+| Will data cross borders or be linked? | Check data-protection law (e.g. GDPR in Europe, HIPAA in the US) and data-use agreements |
+
+The principles come from the Declaration of Helsinki, revised in 2024 ([World Medical Association, 2025](https://doi.org/10.1001/jama.2024.21972)), and the CIOMS International Ethical Guidelines for Health-related Research Involving Humans (2016). Local law and your committee's rules always apply.
+
+**Decision 4: Is this a questionable research practice?**
+
+| Practice | What it is | Why it is a problem | Honest alternative |
+| --- | --- | --- | --- |
+| p-hacking | Trying analyses until p < 0.05 | Inflates false positives ([Simmons et al., 2011](https://doi.org/10.1177/0956797611417632)) | Pre-specify the primary analysis; report all analyses run |
+| HARKing | Presenting a post hoc hypothesis as if it were planned | Hides the exploratory nature ([Kerr, 1998](https://doi.org/10.1207/s15327957pspr0203_4)) | Label exploratory findings as exploratory |
+| Outcome switching | Changing the primary outcome after seeing the data | Biased reporting ([Chan et al., 2004](https://doi.org/10.1001/jama.291.20.2457)) | Report the registered outcome; explain any change |
+| Selective reporting | Publishing only favourable results | Distorts the evidence base | Report all pre-specified outcomes; publish null results |
+| Undeclared conflicts | Hiding financial or personal interests | Readers cannot judge bias | Declare all interests using the ICMJE form |
+
+These practices are the main reasons why many published findings fail to replicate ([Ioannidis, 2005](https://doi.org/10.1371/journal.pmed.0020124); [Munafò et al., 2017](https://doi.org/10.1038/s41562-016-0021)).
+
+**Decision 5: I found an error after publication. What now?** Tell your co-authors and the journal quickly. Follow the [COPE](https://publicationethics.org) guidance:
+
+| Size of error | Action |
+| --- | --- |
+| Does not change the conclusions (a typo, a mislabelled axis) | **Correction** (erratum) |
+| Changes some results but the main message stands | **Correction**, with a corrected table or figure |
+| Invalidates the findings (major coding error, data problem) | **Retraction**, ideally with a corrected replacement (“retract and replace”) |
+
+Self-reported honest errors are a sign of good science, not misconduct.
+
+## E. Practical examples
+
+**Project folder structure**
+
+```
+ses_diabetes/
+  data/raw/          read-only; never edited
+  data/derived/      created by code only
+  code/              01_import.do ... 04_tables.do
+  output/            tables, figures
+  logs/              one log per run
+  docs/              protocol, SAP, codebook, deviation log
+  master.do
+```
+
+**Master do-file (Stata)**
+
+```stata
+* master.do: runs the whole project from raw data to final tables
+version 18                      // results do not change with newer Stata
+clear all
+set more off
+set seed 20261129               // one seed, recorded in the SAP
+set sortseed 20261129           // stable order when sorting ties
+global root "C:/projects/ses_diabetes"
+cd "$root"
+log using "logs/master.log", replace text
+
+do "code/01_import.do"          // raw -> data/derived/raw.dta
+do "code/02_clean.do"           // derive variables, apply exclusions
+do "code/03_analysis.do"        // models from the SAP
+do "code/04_tables.do"          // export tables and figures
+
+log close
+```
+
+**Lock the analysis data set**
+
+```stata
+* at the end of 02_clean.do
+datasignature set, reset
+save "data/derived/analysis.dta", replace
+
+* at the start of 03_analysis.do
+use "data/derived/analysis.dta", clear
+datasignature confirm           // stops if the data have changed
+```
+
+Record user-written packages (for example `twopm`, `evalue`, `pmsampsize`) and their versions in a README, or keep copies in a project ado folder, because these packages can change over time.
+
+**Deviation log (example, hypothetical)**
+
+| Date | Planned (SAP) | What changed | Reason | Effect on results |
+| --- | --- | --- | --- | --- |
+| 12 Mar | Complete-case analysis as sensitivity | MI with 20 imputations made primary | Missing HbA1c 14%, higher than the 5% expected | Reported both; similar estimates |
+| 2 Apr | Income quintiles | Added income as a continuous spline | Reviewer request | Exploratory; reported in supplement |
+
+In the spirit of transparent workflows, see also [Sandve et al., 2013](https://doi.org/10.1371/journal.pcbi.1003285) for ten simple rules for reproducible computational research.
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Editing raw data by hand | Changes cannot be traced or repeated | Raw file date changed; no code for the edit | Keep raw data read-only; make every change in code |
+| No seed for MI, bootstrap or random splits | Results change each run | Rerun gives different numbers | `set seed` once, at the top of the master file |
+| Registering after seeing results | Registration loses its value | Registration date after data access | Register before data access; report honestly if late |
+| “Data available on request” with no plan | Requests often go unanswered | Vague statement, no contact or route | Name the route, owner and conditions |
+| Unreported deviations | Readers assume the plan was followed | Paper differs from the registration | Keep and publish a deviation log |
+| Assuming routine data need no ethics review | Breaches law and journal policy | No approval number in the paper | Ask your committee; document the exemption |
+
+## G. Deliverables (end of the research cycle)
+
+- Ethics approval or exemption letter; consent materials or waiver
+- Registration record and time-stamped protocol and SAP
+- Clean project folder with master do-file, logs and README
+- Deviation log
+- Data-sharing statement, code and materials deposited with a DOI
+- Declarations of funding and interests

@@ -1,0 +1,48 @@
+---
+title: "13. Final quality-assurance sign-off"
+---
+
+The four checkpoints from the handbook's back matter, linked to the workbook sections that prove each item. Ask someone outside the core team to check items 3 and 4 with you.
+
+## Checkpoint 1: before data
+
+- [ ] Question, aim type and estimand written (section 2)
+- [ ] Gap statement agreed (section 3)
+- [ ] DAG and adjustment set dated (section 4)
+- [ ] Design and target trial protocol complete (section 5)
+- [ ] Sample size documented (section 6)
+- [ ] Variable dictionary complete (section 7)
+- [ ] Ethics approval and registration in place (section 12)
+
+## Checkpoint 2: data lock
+
+- [ ] Participant flow counted at every step (section 8)
+- [ ] Cleaning log complete; raw data untouched (section 8)
+- [ ] Exploratory checklist done; missing data described (section 8)
+- [ ] Analysis file locked with `datasignature` (section 8)
+- [ ] SAP signed and dated before outcome analysis (section 9)
+
+## Checkpoint 3: before writing
+
+- [ ] Primary analysis as in the SAP; deviations logged (sections 9, 12)
+- [ ] Assumptions checked and saved (section 9.8)
+- [ ] Missing-data and sensitivity analyses done (sections 9.9, 9.11)
+- [ ] Results shells filled from code output (section 10)
+- [ ] One clean run of master.do reproduces every number (section 14)
+
+## Checkpoint 4: before submission
+
+- [ ] Reporting checklist complete with page numbers (section 11)
+- [ ] Numbers in abstract, text and tables match the output (section 11)
+- [ ] Limitations give direction and size of bias (section 11)
+- [ ] Declarations complete (section 12)
+- [ ] Code and data route deposited with a DOI (section 12)
+
+**Sign-off record**
+
+| Checkpoint | Checked by | Independent reviewer | Date | Open issues |
+| --- | --- | --- | --- | --- |
+| 1. Before data |  |  |  |  |
+| 2. Data lock |  |  |  |  |
+| 3. Before writing |  |  |  |  |
+| 4. Before submission |  |  |  |  |

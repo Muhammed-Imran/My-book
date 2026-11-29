@@ -1,0 +1,53 @@
+---
+title: "References: Part V"
+---
+
+Numbering continues from Part IV. All references are real, published works; links go to the DOI, PubMed or the publisher's page.
+
+## Interpretation and discussion (Chapters 15–16)
+
+153. Chalmers I, Glasziou P. Avoidable waste in the production and reporting of research evidence. *Lancet*. 2009;374(9683):86–89. [doi:10.1016/S0140-6736(09)60329-9](<https://doi.org/10.1016/S0140-6736(09)60329-9>)
+154. Greenland S, Senn SJ, Rothman KJ, Carlin JB, Poole C, Goodman SN, Altman DG. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31(4):337–350. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
+155. Cumming G. The new statistics: why and how. *Psychol Sci*. 2014;25(1):7–29. [doi:10.1177/0956797613504966](https://doi.org/10.1177/0956797613504966)
+156. Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485. [doi:10.1136/bmj.311.7003.485](https://doi.org/10.1136/bmj.311.7003.485)
+157. Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70(2):129–133. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108)
+158. Amrhein V, Greenland S, McShane B. Scientists rise up against statistical significance. *Nature*. 2019;567(7748):305–307. [doi:10.1038/d41586-019-00857-9](https://doi.org/10.1038/d41586-019-00857-9)
+159. Lang TA, Altman DG. Basic statistical reporting for articles published in biomedical journals: the SAMPL Guidelines. *Int J Nurs Stud*. 2015;52(1):5–9. [doi:10.1016/j.ijnurstu.2014.09.006](https://doi.org/10.1016/j.ijnurstu.2014.09.006)
+160. Boutron I, Ravaud P. Misrepresentation and distortion of research in biomedical literature. *Proc Natl Acad Sci USA*. 2018;115(11):2613–2619. [doi:10.1073/pnas.1710755115](https://doi.org/10.1073/pnas.1710755115)
+161. Docherty M, Smith R. The case for structuring the discussion of scientific papers. *BMJ*. 1999;318(7193):1224–1225. [doi:10.1136/bmj.318.7193.1224](https://doi.org/10.1136/bmj.318.7193.1224)
+162. Ioannidis JPA. Limitations are not properly acknowledged in the scientific literature. *J Clin Epidemiol*. 2007;60(4):324–329. [doi:10.1016/j.jclinepi.2006.09.011](https://doi.org/10.1016/j.jclinepi.2006.09.011)
+163. Lesko CR, Buchanan AL, Westreich D, Edwards JK, Hudgens MG, Cole SR. Generalizing study results: a potential outcomes perspective. *Epidemiology*. 2017;28(4):553–561. [doi:10.1097/EDE.0000000000000664](https://doi.org/10.1097/EDE.0000000000000664)
+
+## Reporting guidelines and publication (Chapter 17)
+
+164. von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. *Lancet*. 2007;370(9596):1453–1457. [doi:10.1016/S0140-6736(07)61602-X](<https://doi.org/10.1016/S0140-6736(07)61602-X>)
+165. Benchimol EI, Smeeth L, Guttmann A, et al. The REporting of studies Conducted using Observational Routinely-collected health Data (RECORD) statement. *PLoS Med*. 2015;12(10):e1001885. [doi:10.1371/journal.pmed.1001885](https://doi.org/10.1371/journal.pmed.1001885)
+166. Cashin AG, Hansford HJ, Hernán MA, et al. Transparent reporting of observational studies emulating a target trial: the TARGET statement. *BMJ*. 2025;390:e087179 (published at the same time in *JAMA*). [PubMed 40903028](https://pubmed.ncbi.nlm.nih.gov/40903028/)
+167. Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *BMJ*. 2025;389:e081123. [doi:10.1136/bmj-2024-081123](https://doi.org/10.1136/bmj-2024-081123)
+168. Chan AW, Boutron I, Hopewell S, et al. SPIRIT 2025 statement: updated guideline for protocols of randomised trials. *BMJ*. 2025;389:e081477. [doi:10.1136/bmj-2024-081477](https://doi.org/10.1136/bmj-2024-081477)
+169. Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ*. 2021;372:n71. [doi:10.1136/bmj.n71](https://doi.org/10.1136/bmj.n71)
+170. Bossuyt PM, Reitsma JB, Bruns DE, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. *BMJ*. 2015;351:h5527. [doi:10.1136/bmj.h5527](https://doi.org/10.1136/bmj.h5527)
+171. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ*. 2024;385:e078378. [doi:10.1136/bmj-2023-078378](https://doi.org/10.1136/bmj-2023-078378)
+172. Moons KGM, Damen JAA, Kaul T, et al. PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods. *BMJ*. 2025;388:e082505. [doi:10.1136/bmj-2024-082505](https://doi.org/10.1136/bmj-2024-082505)
+173. Husereau D, Drummond M, Augustovski F, et al. Consolidated Health Economic Evaluation Reporting Standards 2022 (CHEERS 2022) statement. *BMJ*. 2022;376:e067975. [doi:10.1136/bmj-2021-067975](https://doi.org/10.1136/bmj-2021-067975)
+174. Ogrinc G, Davies L, Goodman D, Batalden P, Davidoff F, Stevens D. SQUIRE 2.0 (Standards for QUality Improvement Reporting Excellence): revised publication guidelines from a detailed consensus process. *BMJ Qual Saf*. 2016;25(12):986–992. [doi:10.1136/bmjqs-2015-004411](https://doi.org/10.1136/bmjqs-2015-004411)
+175. Tong A, Sainsbury P, Craig J. Consolidated criteria for reporting qualitative research (COREQ): a 32-item checklist for interviews and focus groups. *Int J Qual Health Care*. 2007;19(6):349–357. [doi:10.1093/intqhc/mzm042](https://doi.org/10.1093/intqhc/mzm042)
+176. O'Brien BC, Harris IB, Beckman TJ, Reed DA, Cook DA. Standards for reporting qualitative research: a synthesis of recommendations. *Acad Med*. 2014;89(9):1245–1251. [doi:10.1097/ACM.0000000000000388](https://doi.org/10.1097/ACM.0000000000000388)
+177. Hoffmann TC, Glasziou PP, Boutron I, et al. Better reporting of interventions: template for intervention description and replication (TIDieR) checklist and guide. *BMJ*. 2014;348:g1687. [doi:10.1136/bmj.g1687](https://doi.org/10.1136/bmj.g1687)
+178. Grudniewicz A, Moher D, Cobey KD, et al. Predatory journals: no definition, no defence. *Nature*. 2019;576(7786):210–212. [doi:10.1038/d41586-019-03759-y](https://doi.org/10.1038/d41586-019-03759-y)
+179. International Committee of Medical Journal Editors. Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals. Updated January 2026. [icmje.org](https://www.icmje.org/recommendations/)
+180. EQUATOR Network. Library of health research reporting guidelines. [equator-network.org](https://www.equator-network.org)
+
+## Reproducibility, transparency and ethics (Chapter 18)
+
+181. Wilkinson MD, Dumontier M, Aalbersberg IJ, et al. The FAIR Guiding Principles for scientific data management and stewardship. *Sci Data*. 2016;3:160018. [doi:10.1038/sdata.2016.18](https://doi.org/10.1038/sdata.2016.18)
+182. Taichman DB, Sahni P, Pinborg A, et al. Data sharing statements for clinical trials: a requirement of the International Committee of Medical Journal Editors. *N Engl J Med*. 2017;376(23):2277–2279. [doi:10.1056/NEJMe1705439](https://doi.org/10.1056/NEJMe1705439)
+183. World Medical Association. Declaration of Helsinki: ethical principles for medical research involving human participants (2024 revision). *JAMA*. 2025;333(1):71–74. [doi:10.1001/jama.2024.21972](https://doi.org/10.1001/jama.2024.21972)
+184. Council for International Organizations of Medical Sciences (CIOMS). International Ethical Guidelines for Health-related Research Involving Humans. 4th ed. Geneva: CIOMS; 2016.
+185. Simmons JP, Nelson LD, Simonsohn U. False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychol Sci*. 2011;22(11):1359–1366. [doi:10.1177/0956797611417632](https://doi.org/10.1177/0956797611417632)
+186. Kerr NL. HARKing: hypothesizing after the results are known. *Pers Soc Psychol Rev*. 1998;2(3):196–217. [doi:10.1207/s15327957pspr0203\_4](https://doi.org/10.1207/s15327957pspr0203_4)
+187. Chan AW, Hróbjartsson A, Haahr MT, Gøtzsche PC, Altman DG. Empirical evidence for selective reporting of outcomes in randomized trials: comparison of protocols to published articles. *JAMA*. 2004;291(20):2457–2465. [doi:10.1001/jama.291.20.2457](https://doi.org/10.1001/jama.291.20.2457)
+188. Ioannidis JPA. Why most published research findings are false. *PLoS Med*. 2005;2(8):e124. [doi:10.1371/journal.pmed.0020124](https://doi.org/10.1371/journal.pmed.0020124)
+189. Munafò MR, Nosek BA, Bishop DVM, et al. A manifesto for reproducible science. *Nat Hum Behav*. 2017;1:0021. [doi:10.1038/s41562-016-0021](https://doi.org/10.1038/s41562-016-0021)
+190. Sandve GK, Nekrutenko A, Taylor J, Hovig E. Ten simple rules for reproducible computational research. *PLoS Comput Biol*. 2013;9(10):e1003285. [doi:10.1371/journal.pcbi.1003285](https://doi.org/10.1371/journal.pcbi.1003285)
+191. Committee on Publication Ethics (COPE). Guidance on corrections and retractions. [publicationethics.org](https://publicationethics.org)

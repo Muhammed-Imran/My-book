@@ -1,0 +1,80 @@
+---
+title: "Glossary"
+---
+
+Short, plain-language meanings. The chapter in the last column gives the full explanation.
+
+| Term | Meaning | Where |
+| --- | --- | --- |
+| Absolute risk reduction (ARR) | Risk in the control group minus risk in the treated group; the basis of the NNT | [Ch 15](../part-v/ch15-interpreting-results.qmd) |
+| ATE / ATT | Average treatment effect in the whole population / in those who were actually treated | [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd) |
+| Backdoor path | A non-causal path from exposure to outcome through a common cause; it must be blocked to estimate a causal effect | [Ch 3](../part-i/ch03-frameworks-hypotheses.qmd), 11 |
+| Calibration | Agreement between predicted and observed risks | 10.17, Case study 3 |
+| Calibration slope | Below 1 means predictions are too extreme (overfitting); above 1, too modest | Case study 3 |
+| Case-control study | Compares past exposure in people with the outcome (cases) and without it (controls) | [Ch 4](../part-i/ch04-study-design.qmd) |
+| CEAC | Cost-effectiveness acceptability curve: the probability that an option is cost-effective at each willingness-to-pay value | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Censoring | Follow-up ends before the event is seen (for example, loss to follow-up or end of study) | 10.8 |
+| C-statistic (AUC) | Probability that a random person with the outcome gets a higher predicted risk than one without it; 0.5 = chance, 1 = perfect | 10.17 |
+| Cohort study | Follows people with and without an exposure over time to compare outcomes | [Ch 4](../part-i/ch04-study-design.qmd) |
+| Collider | A variable caused by two others; adjusting for it creates a false association | [Ch 3](../part-i/ch03-frameworks-hypotheses.qmd), 11 |
+| Confidence interval (CI) | Range of effect sizes reasonably compatible with the data, given the model | [Ch 15](../part-v/ch15-interpreting-results.qmd) |
+| Confounder | A common cause of exposure and outcome that distorts their association | [Ch 3](../part-i/ch03-frameworks-hypotheses.qmd), 11 |
+| Cross-sectional study | Measures exposure and outcome at the same time; good for prevalence, weak for timing | [Ch 4](../part-i/ch04-study-design.qmd) |
+| DAG | Directed acyclic graph: a diagram of assumed causal relations used to choose adjustment variables | [Ch 3](../part-i/ch03-frameworks-hypotheses.qmd) |
+| Data leakage | Information about the outcome slips into the predictors, making performance look too good | 10.17, [IV.4](../part-iv/iv-4-predictive-analytics.qmd) |
+| Decision curve / net benefit | Shows whether using a model to make decisions does more good than harm across risk thresholds | Case study 3 |
+| Difference-in-differences (DiD) | Compares the change over time in a treated group with the change in a comparison group | 10.13 |
+| Discounting | Giving future costs and benefits less weight than present ones in economic evaluation | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Dominance | One option is both cheaper and more effective than another | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| E-value | Minimum strength of association an unmeasured confounder would need to explain away an effect | [Ch 14](../part-iii/ch14-sensitivity-robustness.qmd) |
+| Effect modification | The effect of an exposure differs across levels of another variable | [Ch 14](../part-iii/ch14-sensitivity-robustness.qmd) |
+| Estimand | The exact quantity a study aims to estimate: population, contrast, outcome, time and summary measure | [Ch 1](../part-i/ch01-research-questions.qmd), 11 |
+| EVPI | Expected value of perfect information: the most it is worth paying to remove all decision uncertainty | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Fixed effects | Models that use only within-unit changes, removing all stable differences between units | 10.9 |
+| GEE | Generalised estimating equations: population-average models for correlated data | 10.11 |
+| Generalisability | Whether results apply to populations other than the one studied | [Ch 16](../part-v/ch16-discussion-limitations.qmd) |
+| HARKing | Presenting a hypothesis made after seeing the results as if it was planned | [Ch 18](../part-v/ch18-reproducibility-ethics.qmd) |
+| Hazard ratio (HR) | Ratio of event rates at any moment between two groups | 10.8 |
+| Heterogeneity (I²) | Share of variation across studies due to real differences rather than chance | [IV.3](../part-iv/iv-3-hta.qmd) |
+| ICC | Intraclass correlation: how similar people in the same cluster are | 10.10 |
+| ICER | Incremental cost-effectiveness ratio: extra cost divided by extra health gain | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Immortal time bias | Bias from follow-up time during which, by design, the outcome could not occur in one group | [Ch 4](../part-i/ch04-study-design.qmd), 11 |
+| Incidence | New cases during a period, as a proportion (risk) or a rate | [IV.2](../part-iv/iv-2-epidemiological-measures.qmd) |
+| Instrumental variable | A variable that affects the exposure, affects the outcome only through the exposure, and shares no causes with it | 10.14 |
+| Intention-to-treat | Analysing everyone in the group they were randomised to, whatever they received | [Ch 4](../part-i/ch04-study-design.qmd) |
+| Interrupted time series | Compares the level and trend of a series before and after an intervention | 10.15 |
+| LASSO | Penalised regression that shrinks coefficients and can set some to zero; reduces overfitting | 10.17 |
+| Markov model | Decision model in which people move between health states over repeated cycles | [IV.1](../part-iv/iv-1-health-economics.qmd), Case study 2 |
+| MCAR / MAR / MNAR | Missing completely at random / missing at random (given observed data) / missing not at random | [Ch 12](../part-iii/ch12-missing-data-outliers.qmd) |
+| MCID | Minimal clinically important difference: the smallest change patients or clinicians would care about | [Ch 5](../part-ii/ch05-population-sampling.qmd), 15 |
+| Mediator | A variable on the causal path from exposure to outcome | [Ch 3](../part-i/ch03-frameworks-hypotheses.qmd), 6 |
+| Meta-analysis | Statistical pooling of results from several studies | [Ch 2](../part-i/ch02-literature-review.qmd), [IV.3](../part-iv/iv-3-hta.qmd) |
+| Mixed model | Regression with random effects for clusters or repeated measures | 10.10 |
+| Multiple imputation | Filling in missing values several times from a model and pooling the results with Rubin's rules | [Ch 12](../part-iii/ch12-missing-data-outliers.qmd) |
+| Net monetary benefit (NMB) | Health gain × willingness to pay − cost; positive means cost-effective | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| NNT | Number needed to treat to prevent one event: 1 / ARR | [Ch 15](../part-v/ch15-interpreting-results.qmd) |
+| Odds ratio (OR) | Ratio of odds; close to the risk ratio only when the outcome is rare | 10.2 |
+| Overdispersion | Count data vary more than a Poisson model assumes | 10.5–10.6 |
+| Overfitting | A model learns noise in the development data and performs worse on new data | 10.17 |
+| p-value | Probability of data at least this extreme if the null hypothesis and all model assumptions were true; not the probability that the hypothesis is true | [Ch 15](../part-v/ch15-interpreting-results.qmd) |
+| Population attributable fraction (PAF) | Share of cases in a population that would not occur if an exposure were removed (under causal assumptions) | [IV.2](../part-iv/iv-2-epidemiological-measures.qmd) |
+| PICO / PECO | Population, Intervention (or Exposure), Comparator, Outcome | [Ch 1](../part-i/ch01-research-questions.qmd) |
+| Positivity | Every type of person has some chance of receiving each treatment level | [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd) |
+| Power | Probability of detecting an effect of a given size if it exists | [Ch 5](../part-ii/ch05-population-sampling.qmd) |
+| Prevalence | Proportion of a population with a condition at a point in time | [IV.2](../part-iv/iv-2-epidemiological-measures.qmd) |
+| Propensity score | Probability of receiving the treatment given measured covariates | [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd), 10.12 |
+| PSA | Probabilistic sensitivity analysis: running a model many times with inputs drawn from distributions | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| QALY | Quality-adjusted life year: one year in full health | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Registration | Public, dated record of a study's plan before results are known | [Ch 18](../part-v/ch18-reproducibility-ethics.qmd) |
+| Reporting guideline | Checklist of what to report for a given design (for example, STROBE, CONSORT) | [Ch 17](../part-v/ch17-writing-reporting.qmd) |
+| Residual confounding | Confounding left after adjustment, from unmeasured or poorly measured confounders | [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd), 14 |
+| Risk difference / risk ratio | Difference / ratio of outcome risks between groups | 10.2, [Ch 15](../part-v/ch15-interpreting-results.qmd) |
+| SAP | Statistical analysis plan, written before analysis | [Ch 18](../part-v/ch18-reproducibility-ethics.qmd) |
+| Selection bias | Bias from how people enter or stay in the analysed sample | [Ch 5](../part-ii/ch05-population-sampling.qmd), 16 |
+| Sensitivity / specificity | Proportion of people with / without the condition correctly identified by a test | [Ch 17](../part-v/ch17-writing-reporting.qmd) |
+| Sensitivity analysis | Repeating the analysis under different assumptions to see if conclusions hold | [Ch 14](../part-iii/ch14-sensitivity-robustness.qmd) |
+| Standardisation | Adjusting rates so populations with different age structures can be compared | [IV.2](../part-iv/iv-2-epidemiological-measures.qmd) |
+| Survey weights | Weights that make a sample represent its target population | [Ch 5](../part-ii/ch05-population-sampling.qmd) |
+| Target trial emulation | Designing an observational analysis to mimic the protocol of a hypothetical randomised trial | [Ch 4](../part-i/ch04-study-design.qmd), 11 |
+| Type I / Type II error | False positive (rejecting a true null) / false negative (missing a real effect) | [Ch 5](../part-ii/ch05-population-sampling.qmd) |
+| Willingness-to-pay threshold | The value a decision maker places on one unit of health gain (for example, per QALY) | [IV.1](../part-iv/iv-1-health-economics.qmd) |

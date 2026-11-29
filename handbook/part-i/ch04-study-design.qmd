@@ -1,0 +1,106 @@
+---
+title: "Chapter 4. Selecting an appropriate study design"
+---
+
+## A. Objective
+
+Choose the design that answers your question with the least bias that your time, money, ethics and data allow — and be honest about what that design can and cannot prove.
+
+## B. Step-by-step workflow
+
+1. **Start from the question type** ([Chapter 1](ch01-research-questions.qmd)). Descriptive, association, causal, prediction, diagnostic and economic questions use different designs.
+2. **Ask: can I assign the exposure?** If yes and it is ethical and feasible, consider a randomised trial.
+3. **If not, specify the ideal trial anyway** (the “target trial”): eligibility, treatment strategies, assignment, start of follow-up, outcome, follow-up period and causal contrast. Then design the observational study to copy it ([Hernán and Robins, 2016](https://doi.org/10.1093/aje/kwv254)).
+4. **Check for natural experiments**: a policy change, a cut-off rule or a staggered rollout that assigns exposure “as if” at random. These allow quasi-experimental designs.
+5. **Fix time zero.** Eligibility, exposure assignment and start of follow-up should line up. Misalignment causes immortal time bias.
+6. **List threats to validity** (block D) and a plan for each.
+7. **Choose the reporting guideline** now, so you collect what it requires.
+8. **Draw the design diagram** (timeline of selection, exposure and outcome) for the protocol.
+
+## C. Researcher's checklist
+
+- [ ] Design is matched to question type using the decision tree
+- [ ] For causal questions, the target trial is written out (seven components)
+- [ ] Time zero is defined and aligns eligibility, exposure and follow-up start
+- [ ] Direction of time is clear: exposure measured before outcome (or limitation stated)
+- [ ] Main biases (selection, information, confounding) are listed with a plan for each
+- [ ] Comparator group is defined and is a realistic alternative
+- [ ] Reporting guideline is chosen (block D)
+- [ ] Design diagram is drawn
+
+## D. Decision-making framework
+
+**Decision 1: Which design family?** The decision tree below starts from the question type.
+
+![**The question type picks the design family; assignment decides the rest.** Study design decision tree · 4 question types, 3 decisions.](../../images/fig-04-design-tree.png){fig-alt="The question type picks the design family; assignment decides the rest" .lightbox}
+
+For causal questions, prefer the highest design on the left-hand chain that is ethical and feasible. Even when you end at a cohort, write the target trial first: it fixes time zero, the comparator and the effect you are estimating.
+
+**Decision 2: Comparing the main designs**
+
+| Design | Answers | Strengths | Main weaknesses | Typical effect measure | Reporting guideline |
+| --- | --- | --- | --- | --- | --- |
+| Cross-sectional survey | Prevalence; associations at one time | Fast, cheap, representative if sampled well | No temporal order; prevalent (not incident) cases | Prevalence, prevalence ratio, prevalence OR | STROBE |
+| Ecological | Group-level patterns | Uses routine aggregate data | Ecological fallacy | Correlation, rate ratio | STROBE (adapt) |
+| Case-control | Causes of rare outcomes | Efficient for rare diseases; many exposures | Recall and selection bias; no direct risk | Odds ratio | STROBE |
+| Prospective cohort | Incidence; causes; prognosis | Temporal order; many outcomes | Costly, slow, loss to follow-up | Risk ratio, rate ratio, hazard ratio | STROBE |
+| Retrospective cohort (routine data) | As above, using existing records | Large, fast, real-world | Data quality, missing confounders, coding errors | Risk ratio, hazard ratio | STROBE + RECORD |
+| Target trial emulation | Causal effect from observational data | Clear protocol; avoids immortal time bias | Still relies on no unmeasured confounding | Risk difference, risk ratio, hazard ratio | STROBE (+ TARGET guidance) |
+| Randomised controlled trial | Causal effect of intervention | Balances measured and unmeasured confounders | Cost; ethics; narrow populations | Risk difference, risk ratio, mean difference | CONSORT 2025; protocol SPIRIT 2025 |
+| Cluster or stepped-wedge trial | Effect of group-level intervention | Fits service and policy interventions | Needs many clusters; intracluster correlation | As RCT, with clustering | CONSORT extensions |
+| Interrupted time series | Effect of a policy at a known date | Uses routine data; strong quasi-experiment | Other events at same time; needs many time points | Change in level and slope | RECORD / STROBE |
+| Difference-in-differences | Effect of a policy with a comparison group | Removes stable group differences | Parallel trends assumption | DiD estimate | STROBE / RECORD |
+| Regression discontinuity | Effect at a cut-off rule | Close to randomisation near the cut-off | Effect only near the cut-off; needs many observations | Local effect at threshold | STROBE |
+| Diagnostic accuracy | How well a test classifies | Direct clinical relevance | Spectrum and verification bias | Sensitivity, specificity, AUC | STARD 2015 |
+| Prediction model development or validation | Individual risk | Supports decisions | Overfitting; poor transportability | C-statistic, calibration, net benefit | TRIPOD+AI; appraise with PROBAST+AI |
+| Economic evaluation (trial-based or model-based) | Value for money | Informs funding decisions | Depends on effect and cost inputs; uncertainty | ICER, net monetary benefit | CHEERS 2022 |
+| Systematic review | Summary of all evidence | Highest synthesis level | Only as good as included studies | Pooled effect | PRISMA 2020 |
+
+**Decision 3: Which threats matter most for my design?**
+
+| Threat | What it is | Designs most at risk | Prevention at design stage |
+| --- | --- | --- | --- |
+| Confounding | A common cause of exposure and outcome | All observational designs | DAG, measure confounders, restriction, matching, active comparator, new-user design |
+| Selection bias | Who enters or stays in the study depends on exposure and outcome | Case-control, cohorts with loss to follow-up, hospital samples | Population-based sampling, clear eligibility, retention plans |
+| Information bias | Exposure or outcome measured wrongly, differently by group | Case-control (recall), routine data (coding) | Validated tools, blinding of assessors, objective outcomes |
+| Reverse causation | Outcome causes exposure | Cross-sectional | Longitudinal design, lag exposure, exclude early events |
+| Immortal time bias | Follow-up time when the outcome could not occur is counted as exposed | Cohorts using routine data | Align time zero (target trial emulation) |
+| Low external validity | Results do not apply to other settings | Trials with narrow eligibility | Pragmatic design, broad eligibility, describe the population fully |
+
+A visual guide to how the three observational designs look in time is shown below.
+
+![**Observational designs differ in where they start and which way they look.** Design timelines · cross-sectional, cohort, case-control.](../../images/fig-05-design-timelines.png){fig-alt="Observational designs differ in where they start and which way they look" .lightbox}
+
+The starting point explains the effect measure: a cohort samples on exposure, so it can estimate risk directly (risk ratio); a case-control study samples on outcome, so it estimates the odds ratio; a cross-sectional study captures existing cases, so it estimates prevalence, not risk.
+
+## E. Practical examples
+
+| Case | Question type | Recommended design | Why | Alternative and trade-off |
+| --- | --- | --- | --- | --- |
+| SES and diabetes prevalence | Association (descriptive–analytic) | Cross-sectional analysis of a national household survey with complex sampling | Population-representative; prevalence is the target | Cohort would give incidence and temporal order, but costs years |
+| Healthcare expenditure determinants | Association | Cross-sectional or panel analysis of household expenditure surveys | Expenditure data are collected this way; panels allow fixed effects | Claims data give accuracy but miss uninsured people |
+| Cost-effectiveness of a hypertension programme | Economic evaluation | Model-based (Markov) evaluation using trial effect estimates | Captures long-term costs and QALYs beyond trial follow-up | Trial-based evaluation is more direct but short horizon |
+| Statins in adults 75+ | Causal | Target trial emulation in electronic health records, new-user active-comparator design | RCT evidence limited in this age group | Pragmatic RCT is stronger but costly and slow |
+| Hospital readmission | Prediction | Retrospective cohort from hospital records; temporal validation | Outcome common; predictors routinely recorded | Prospective validation is stronger before deployment |
+| Effect of a sugar tax on purchases | Causal (policy) | Interrupted time series with a control series, or DiD | Policy date known; routine sales data | Synthetic control if only one treated region |
+| AI chest X-ray reader | Diagnostic accuracy | Cross-sectional diagnostic accuracy study vs radiologist reference standard | Answers how well it classifies | Randomised impact study answers whether it improves outcomes |
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Causal claims from cross-sectional data | Strong associations look causal | State temporal limits; use causal language only with a causal design and assumptions |
+| Comparing users with non-users of a treatment | Easy to define | Use an active comparator and new users, so groups are similar at baseline |
+| Misaligned time zero (immortal time bias) | Exposure defined using future information | Start follow-up when eligibility is met and treatment is assigned |
+| Hospital-based controls in case-control studies | Convenient | Use population controls, or controls with conditions unrelated to the exposure |
+| Ignoring clustering in the design | Planned as individual-level study | Account for design effect in sample size and analysis |
+| Pre–post comparison without a control | Simple to analyse | Use ITS with many time points or add a comparison group (DiD) |
+| Developing and testing a prediction model on the same data | Data scarcity | Plan internal validation (bootstrap) and external or temporal validation |
+
+## G. Deliverables before moving to Part II
+
+- Design statement: design name, justification, and alternatives considered with trade-offs
+- Target trial specification table (causal questions) or prediction setup (prediction questions)
+- Design diagram (timeline)
+- Threats-to-validity table with mitigation plans
+- Named reporting guideline and its checklist saved in the project folder

@@ -1,0 +1,145 @@
+---
+title: "Chapter 6. Identifying, defining and operationalising variables"
+---
+
+## A. Objective
+
+Give every variable a clear role, a precise definition and a measurement rule — and decide, from reasoning rather than p-values, which variables belong in each model.
+
+## B. Step-by-step workflow
+
+1. **List candidate variables** from your framework, DAG ([Chapter 3](../part-i/ch03-frameworks-hypotheses.qmd)) and extraction matrix ([Chapter 2](../part-i/ch02-literature-review.qmd)).
+2. **Assign a role to each variable** for each aim. The same variable can have different roles in a causal model and a prediction model (block D, Decision 1).
+3. **For causal and association aims, use the DAG** to find the minimal adjustment set. Mark mediators, colliders and instruments as “do not adjust”.
+4. **For prediction aims, keep only predictors available at the moment of prediction**, chosen by clinical knowledge and the literature, and fix their number using the sample size ([Chapter 5](ch05-population-sampling.qmd)).
+5. **Write a conceptual definition** (what the variable means) and an **operational definition** (exactly how it is measured).
+6. **Choose the measurement scale and coding.** Keep continuous variables continuous; plan splines for non-linear effects.
+7. **Check data sources** for each variable: availability, timing (measured before or after exposure?) and quality.
+8. **Check for collinearity** among candidate variables once data exist ([Chapter 8](ch08-cleaning-exploration.qmd)).
+9. **Complete the variable dictionary** (operationalisation table, block E).
+
+## C. Researcher's checklist
+
+- [ ] Every variable has a role for each aim
+- [ ] Exposure and outcome are defined so the exposure is measured **before** the outcome
+- [ ] Confounders come from the DAG and literature, not from significance tests
+- [ ] No mediator, collider or descendant of the outcome is in the adjustment set for the total effect
+- [ ] Instruments are not used as covariates in the outcome model
+- [ ] Effect modifiers are pre-specified, with a reason, and limited in number
+- [ ] Time-varying variables affected by earlier exposure are flagged for special methods
+- [ ] Prediction models use only information available at the prediction moment (no leakage)
+- [ ] Continuous variables are not dichotomised without a strong reason
+- [ ] The variable dictionary is complete
+
+## D. Decision-making framework
+
+**Decision 1: What role does each variable play?**
+
+| Role | Definition | DAG pattern | In the model? (total effect) |
+| --- | --- | --- | --- |
+| Outcome (dependent variable) | What you measure as the result | Y | Left-hand side |
+| Exposure or intervention (main independent variable) | The factor whose effect or association you study | X → Y | Yes |
+| Confounder | A common cause of exposure and outcome | X ← C → Y | **Yes** |
+| Mediator | Lies on the causal path from exposure to outcome | X → M → Y | **No** (only in a planned mediation analysis) |
+| Collider | Caused by both exposure (or its causes) and outcome (or its causes) | X → K ← Y | **No**, and do not select the sample on it |
+| Effect modifier (moderator) | The effect of X on Y differs across its levels | Z changes the size of X → Y | Use interaction term or stratify; pre-specify |
+| Precision covariate | Predicts the outcome, unrelated to exposure | P → Y | Optional; improves precision (e.g. baseline value in an RCT) |
+| Instrumental variable | Affects exposure, affects outcome only through exposure, shares no cause with outcome | Z → X → Y | **No** as a covariate; used in IV analysis only |
+| Time-varying confounder | Changes over time, affects later exposure and outcome, and may itself be affected by earlier exposure | L(t) ↔ X(t) | Needs g-methods (e.g. marginal structural models) when affected by earlier exposure |
+| Predictor | Any variable that improves prediction | Not causal | Yes, if available at prediction time |
+
+“Moderator” and “effect modifier” are often used as synonyms. Strictly, effect modification concerns how one exposure's effect varies across groups, while interaction concerns the joint effect of two exposures ([VanderWeele, 2009](https://doi.org/10.1097/EDE.0b013e3181ba333c)).
+
+![**Five roles, five different adjustment decisions.** Variable roles · 5 small DAGs.](../../images/fig-08-variable-roles.png){fig-alt="Five roles, five different adjustment decisions" .lightbox}
+
+**Decision 2: How should I select variables? It depends on the aim.**
+
+| Aim | Recommended approach | Avoid |
+| --- | --- | --- |
+| Causal effect | DAG-based minimal adjustment set; if the DAG is uncertain, the disjunctive cause criterion — adjust for causes of exposure, outcome or both, excluding instruments, and add proxies for unmeasured common causes ([VanderWeele, 2019](https://doi.org/10.1007/s10654-019-00494-6)) | Stepwise selection; p-value screening; adjusting for all available variables |
+| Association (explanatory) | Theory and literature, drawn as a DAG | Interpreting every coefficient (Table 2 fallacy) |
+| Prediction | Pre-specified predictors from knowledge and literature; penalised regression (LASSO, ridge, elastic net) if many candidates; number limited by sample size | Univariable screening; stepwise selection without validation ([Heinze et al., 2018](https://doi.org/10.1002/bimj.201700067)) |
+| Descriptive | Variables that define the subgroups of interest | Adjusting at all, unless standardising (e.g. age-standardised rates) |
+
+**Decision 3: Adjust or not? Worked scenarios**
+
+| Scenario (exposure → outcome) | Variable | Role | Adjust? | Why |
+| --- | --- | --- | --- | --- |
+| Income → type 2 diabetes | Age, sex, education | Confounders | Yes | Common causes of income and diabetes |
+| Income → type 2 diabetes | BMI | Mediator | No (total effect) | Part of how income affects diabetes |
+| Income → type 2 diabetes | Hospital admission | Collider | No | Selecting hospital patients creates a false association |
+| Maternal smoking → infant mortality | Birth weight | Mediator and collider path | No | Adjusting creates the “birth weight paradox”, where smoking appears protective in low-birth-weight babies ([Hernández-Díaz et al., 2006](https://doi.org/10.1093/aje/kwj275)) |
+| Statin start → heart attack | Baseline LDL, prior cardiovascular disease, diabetes | Confounders | Yes | Drive prescribing and outcome |
+| Statin start → heart attack | LDL measured after starting | Mediator | No | Lowered by the statin itself |
+| Health insurance → healthcare expenditure | Health status before insurance | Confounder | Yes | Sicker people both buy insurance and spend more |
+| Health insurance → healthcare expenditure | Health status after insurance | Mediator | No (total effect) | Insurance may change health |
+| Treatment → survival (IV analysis) | Distance to specialist hospital | Instrument | No as covariate | Adjusting for an instrument increases bias from unmeasured confounding ([Myers et al., 2011](https://doi.org/10.1093/aje/kwr364)) |
+| Intervention → blood pressure (RCT) | Baseline blood pressure | Precision covariate | Yes (pre-specified) | Reduces variance; no confounding in an RCT |
+| Antiretroviral therapy → death | CD4 count over time | Time-varying confounder affected by prior treatment | Not by standard regression | Use marginal structural models or other g-methods ([Chapter 11](../part-iii/ch11-confounding-causal-inference.qmd)) |
+| Readmission prediction (at discharge) | Length of stay, prior admissions | Predictors | Yes | Known at discharge |
+| Readmission prediction (at discharge) | Post-discharge clinic visits | Future information (leakage) | No | Not available at the prediction moment |
+
+**Decision 4: How should I handle multicollinearity?**
+
+- Collinearity among **confounders** does not bias the exposure estimate; it only makes the confounders' own coefficients unstable. You do not need to drop them.
+- Collinearity between the **exposure and a confounder** inflates the exposure's standard error. This may signal near-violation of positivity (few people with that exposure at that confounder level). Report it; consider a different design or estimand.
+- In **prediction**, collinearity hurts interpretability, not necessarily prediction. Use penalised regression.
+- Check with variance inflation factors (`estat vif` after `regress`). Thresholds such as VIF > 10 are rules of thumb, not tests.
+
+**Decision 5: How should I measure and code variables?**
+
+| Scale | Example | Summarise with | Coding advice |
+| --- | --- | --- | --- |
+| Nominal | Region, ethnicity | n (%) | Choose a meaningful reference category |
+| Ordinal | Education level, pain grade | n (%), median | Keep order; consider trend test or ordinal model |
+| Interval | Temperature (°C) | Mean (SD) or median (IQR) | Keep continuous |
+| Ratio | Age, income, costs, BMI | Mean (SD) or median (IQR) | Keep continuous; model non-linearity with splines; rescale (e.g. per 10 years) |
+
+Dichotomising a continuous variable throws away information, reduces power and can hide non-linear effects ([Altman and Royston, 2006](https://doi.org/10.1136/bmj.332.7549.1080)). If a cut-off is needed for clinical reasons, use an accepted one and decide it before analysis.
+
+## E. Practical examples
+
+**Variable operationalisation table — Case study 1 (SES and diabetes).** The companion Workbook has a fillable version.
+
+| Variable name | Conceptual definition | Operational definition | Scale | Coding | Data source | Analytical role |
+| --- | --- | --- | --- | --- | --- | --- |
+| `diabetes` | Type 2 diabetes | HbA1c ≥ 6.5%, or fasting glucose ≥ 7.0 mmol/L, or self-reported diagnosis, or glucose-lowering medication | Nominal (binary) | 0 = no, 1 = yes | Survey biomarker and questionnaire modules | Outcome |
+| `inc_q` | Household economic position | Household income per adult equivalent, in quintiles within survey year | Ordinal | 1 = lowest … 5 = highest (reference = 5) | Household questionnaire | Exposure |
+| `educ` | Educational attainment | Highest level completed | Ordinal | 0 = none, 1 = primary, 2 = secondary, 3 = tertiary | Individual questionnaire | Confounder |
+| `age` | Age | Age in completed years at interview | Ratio | Continuous; restricted cubic spline, 4 knots | Questionnaire | Confounder |
+| `female` | Sex | Self-reported sex | Nominal (binary) | 0 = male, 1 = female | Questionnaire | Confounder; pre-specified effect modifier |
+| `urban` | Area of residence | Urban or rural as defined by the census | Nominal (binary) | 0 = rural, 1 = urban | Sampling frame | Confounder |
+| `bmi` | Adiposity | Measured weight (kg) / height (m)² | Ratio | Continuous | Physical measurement | Mediator — not adjusted in main model; used in mediation analysis |
+| `psu`, `stratum`, `sampwt` | Survey design | Primary sampling unit, stratum, sampling weight | — | As supplied | Survey documentation | Design variables (`svyset`) |
+
+The diabetes definition follows the American Diabetes Association diagnostic thresholds (Standards of Care in Diabetes, Diagnosis and Classification section).
+
+**Stata: labelling and coding**
+
+```stata
+label define incq 1 "Q1 lowest" 2 "Q2" 3 "Q3" 4 "Q4" 5 "Q5 highest"
+label values inc_q incq
+fvset base 5 inc_q                 // highest quintile as reference
+mkspline age_s = age, cubic nknots(4)   // spline terms for age
+regress sbp i.inc_q age_s* i.female i.educ
+estat vif                          // collinearity check
+```
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Selecting confounders by p-value or stepwise methods | Software makes it easy | Use the DAG; a confounder can matter even when “non-significant” |
+| Adjusting for mediators (overadjustment) | “Controlling for everything” | Mark mediators on the DAG; estimate the total effect first ([Schisterman et al., 2009](https://doi.org/10.1097/EDE.0b013e3181a819a1)) |
+| Conditioning on a collider | Hospital samples, adjusting for variables affected by outcome | Check every adjusted or selection variable against the DAG ([Cole et al., 2010](https://doi.org/10.1093/ije/dyp334)) |
+| Using future information in prediction (leakage) | Variables recorded after the prediction moment | Fix the prediction moment; time-stamp every predictor |
+| Dichotomising continuous variables | Easier to present | Keep continuous; present with splines or categories only for display |
+| Interpreting confounder coefficients as effects | All shown in one table | Report only the exposure effect as the main result |
+| Vague operational definitions | Definitions left to data managers | Write exact rules, codes and time windows in the dictionary |
+
+## G. Deliverables before moving to Chapter 7
+
+- Final DAG and minimal adjustment set for each causal or association aim
+- Prediction setup: prediction moment and list of candidate predictor parameters
+- Complete variable dictionary (operationalisation table) with roles
+- List of pre-specified effect modifiers with reasons

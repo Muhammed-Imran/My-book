@@ -1,0 +1,77 @@
+---
+title: "Statistical methods quick-reference table"
+---
+
+Use this table when you already know your aim and outcome type and need the method, its effect measure, the main thing to check, and the Stata command. For *choosing* a method step by step, use the Quick-reference test selection guide in the front matter and Chapters 9–10. Commands marked † are user-written (`ssc install`); version notes are given where a command needs Stata 17 or later.
+
+## Describing and comparing groups
+
+| Situation | Method | Effect measure | Check first | Stata | Where |
+| --- | --- | --- | --- | --- | --- |
+| Describe a sample (Table 1) | Descriptive statistics | Mean (SD), median (IQR), n (%) | Skewness; missing data | `dtable` (Stata 18), `table` | [Ch 8](../part-ii/ch08-cleaning-exploration.qmd) |
+| Continuous outcome, 2 independent groups | Welch t-test | Mean difference (95% CI) | Outliers; very small samples | `ttest y, by(g) unequal` | 9.1 |
+| Same, skewed and small, or ordinal | Mann–Whitney U | Hodges–Lehmann shift; P(X>Y) | Shapes of the two distributions | `ranksum y, by(g)` | 9.2 |
+| Continuous outcome, paired | Paired t-test | Mean of differences | Distribution of differences | `ttest y1 == y2` | 9.3 |
+| Paired, skewed or ordinal | Wilcoxon signed-rank | Median of differences | Symmetry of differences | `signrank y1 = y2` | [Ch 9](../part-iii/ch09-statistical-tests.qmd) |
+| Continuous outcome, 3+ groups | One-way ANOVA (Welch if variances differ) | Group means; differences with adjusted CIs | Variance by group | `oneway y g, tabulate`; `anova y g` | 9.4 |
+| 3+ groups, skewed or ordinal | Kruskal–Wallis | Median by group | Distribution shapes | `kwallis y, by(g)` | [Ch 9](../part-iii/ch09-statistical-tests.qmd) |
+| Two categorical variables | Chi-square (Fisher if expected counts < 5) | Risk difference, risk ratio, OR | Expected counts | `tabulate a b, chi2 exact` | 9.5 |
+| Paired binary outcome | McNemar | Difference in paired proportions | Number of discordant pairs | `mcc y1 y2` | 9.6 |
+| Two continuous variables | Pearson (Spearman if non-linear or outliers) | r or ρ (95% CI) | Scatterplot first | `pwcorr x y, sig`; `spearman x y` | 9.7 |
+| Epidemiological 2×2 tables | Cohort, case-control and rate tables | RR, OR, IRR, AF | Study design (which measure is valid) | `cs`, `cc`, `ir` | [IV.2](../part-iv/iv-2-epidemiological-measures.qmd) |
+| Compare rates across populations | Direct or indirect standardisation | Age-standardised rate; SMR | Age structure of the standard | `dstdize`, `istdize` | [IV.2](../part-iv/iv-2-epidemiological-measures.qmd) |
+
+## Regression by outcome type
+
+| Outcome | Method | Effect measure | Check first | Stata | Where |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | Linear regression | Mean difference (β) | Linearity, residuals, influential points | `regress y x covs, vce(robust)`; `rvfplot` | 10.1 |
+| Binary | Logistic regression | OR; risk and risk difference via `margins` | Linearity in the logit; events per parameter | `logistic y x covs`; `margins, dydx(x)` | 10.2 |
+| Binary, common outcome, ratio wanted | Modified Poisson or log-binomial | Risk or prevalence ratio | Convergence (log-binomial) | `poisson y x covs, vce(robust) irr` | 10.2, Case study 1 |
+| Unordered categories | Multinomial logistic | Relative risk ratio | Enough cases per category | `mlogit y x, rrr` | 10.3 |
+| Ordered categories | Ordinal logistic | Proportional OR | Proportional odds assumption | `ologit y x, or` | 10.4 |
+| Count or rate | Poisson | IRR | Overdispersion; exposure time | `poisson y x, exposure(t) irr vce(robust)` | 10.5 |
+| Overdispersed count | Negative binomial | IRR | Excess zeros | `nbreg y x, exposure(t) irr` | 10.6 |
+| Cost (skewed, positive) | GLM gamma, log link | Ratio of means; mean difference via `margins` | Link and family tests | `glm cost x, family(gamma) link(log)` | 10.7 |
+| Cost with many zeros | Two-part model | Mean difference in cost | Model for each part | `twopm`† | 10.7, Case study 2 |
+
+## Time-to-event, clustered and survey data
+
+| Situation | Method | Effect measure | Check first | Stata | Where |
+| --- | --- | --- | --- | --- | --- |
+| Survival curves | Kaplan–Meier, log-rank test | Survival probability at time t | Censoring pattern | `stset`; `sts graph, by(g)`; `sts test g` | 10.8 |
+| Time-to-event with covariates | Cox regression | Hazard ratio | Proportional hazards | `stcox x covs`; `estat phtest, detail` | 10.8 |
+| Competing risks | Fine–Gray subdistribution model | Subdistribution HR; cumulative incidence | Interpretation of the estimand | `stcrreg x, compete(cause == 2)` | 10.8 |
+| Repeated measures or clusters | Mixed (multilevel) model | Conditional effect; ICC | Random-effects structure | `mixed y x \|\| id:`; `melogit` | 10.10 |
+| Same, population-average effect | GEE | Marginal effect | Working correlation; number of clusters | `xtgee y x, family(binomial) link(logit) corr(exchangeable) vce(robust)` | 10.11 |
+| Panel data, within-unit change | Fixed-effects regression | Within-unit effect | Time-varying confounding | `xtreg y x, fe vce(cluster id)`; `xtpoisson, fe` | 10.9 |
+| Complex survey | Survey-weighted estimation | Any of the above, design-based | Weights, strata, PSUs; use `subpop()` | `svyset`; `svy: regress`; `svy, subpop(s):` | [Ch 5](../part-ii/ch05-population-sampling.qmd), Case study 1 |
+
+## Causal inference and bias
+
+| Situation | Method | Effect measure | Check first | Stata | Where |
+| --- | --- | --- | --- | --- | --- |
+| Measured confounding, binary treatment | Propensity score: IPW, AIPW, matching | ATE or ATT | Overlap; covariate balance | `teffects ipw`, `teffects aipw`; `tebalance summarize` | 10.12, [Ch 11](../part-iii/ch11-confounding-causal-inference.qmd) |
+| Policy change with comparison group | Difference-in-differences | ATT | Parallel pre-trends | `didregress` (Stata 17); `hdidregress` (Stata 18, staggered) | 10.13 |
+| Valid instrument available | Instrumental variables | Local average treatment effect | Instrument strength and exclusion | `ivregress 2sls y (x = z) covs`; `estat firststage` | 10.14 |
+| Single series with a change point | Interrupted time series | Level and slope change | Autocorrelation; pre-trend | `itsa`† | 10.15 |
+| Effect through a mediator | Causal mediation analysis | Natural direct and indirect effects | No unmeasured mediator–outcome confounding | `mediate` (Stata 18) | [Ch 6](../part-ii/ch06-variables.qmd), 11 |
+| Effect differs by subgroup | Interaction term | Ratio of effects; RERI | Interaction test, not separate p-values | `y i.x##i.m`; `margins`; `lincom` | [Ch 14](../part-iii/ch14-sensitivity-robustness.qmd) |
+| Missing data (MAR) | Multiple imputation by chained equations | Pooled estimate (Rubin's rules) | Imputation model includes outcome | `mi impute chained`; `mi estimate:` | [Ch 12](../part-iii/ch12-missing-data-outliers.qmd) |
+| Unmeasured confounding | E-value; quantitative bias analysis | Minimum confounder strength | Choice of bias parameters | `evalue`†; `episens`† | [Ch 14](../part-iii/ch14-sensitivity-robustness.qmd) |
+| Prior information to include | Bayesian regression | Posterior mean and credible interval | Prior sensitivity; convergence | `bayes: logistic y x` | 10.16 |
+
+## Prediction, diagnosis, synthesis and economics
+
+| Situation | Method | Performance or effect measure | Check first | Stata | Where |
+| --- | --- | --- | --- | --- | --- |
+| Sample size for a prediction model | Riley criteria | Minimum n and events | Expected R² and outcome rate | `pmsampsize`† | [Ch 5](../part-ii/ch05-population-sampling.qmd) |
+| Develop a clinical prediction model | Penalised regression (LASSO) | C-statistic, calibration slope, net benefit | Leakage; internal validation | `lasso logit y $preds, selection(cv)`; `lassogof` | 10.17, Case study 3 |
+| Flexible machine learning | Gradient boosting, random forest | Same as above | Calibration; overfitting | `h2oml` (Stata 19) | 10.17, [IV.4](../part-iv/iv-4-predictive-analytics.qmd) |
+| Validate a model | Bootstrap; temporal or external validation | Optimism-corrected C; calibration plot | All modelling steps repeated | `pmcalplot`†; `dca`† | Case study 3 |
+| Diagnostic test accuracy | Sensitivity, specificity, ROC | Sens, spec, AUC (95% CI) | Reference standard; spectrum | `roctab ref test, detail`; `estat classification` | [Ch 17](../part-v/ch17-writing-reporting.qmd) (STARD) |
+| Inter-rater agreement | Cohen's kappa | κ (95% CI) | Prevalence effects | `kap rater1 rater2` | [Ch 7](../part-ii/ch07-data-collection-management.qmd) |
+| Combine studies | Random-effects meta-analysis | Pooled effect; I²; prediction interval | Heterogeneity; small-study effects | `meta set`; `meta summarize, random(reml)`; `meta forestplot` | [Ch 2](../part-i/ch02-literature-review.qmd), [IV.3](../part-iv/iv-3-hta.qmd) |
+| Sample size for a comparison | Power analysis | n per group | Assumed effect and variability | `power twomeans`, `power twoproportions`, `power logrank` | [Ch 5](../part-ii/ch05-population-sampling.qmd) |
+| Trial-based cost-effectiveness | Bootstrapped ICER and NMB | ICER; incremental NMB; CEAC | Joint uncertainty of costs and effects | `sureg` with `bootstrap` | [IV.1](../part-iv/iv-1-health-economics.qmd) |
+| Model-based cost-effectiveness | Markov cohort model with PSA | ICER; CEAC; EVPI | Transition probabilities; time horizon | Matrix code (Case study 2) | [IV.1](../part-iv/iv-1-health-economics.qmd), Case study 2 |

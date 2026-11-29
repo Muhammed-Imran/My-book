@@ -1,0 +1,124 @@
+---
+title: "Case study 1 (epidemiology): socioeconomic status and diabetes prevalence"
+---
+
+> **All data and results in this case study are hypothetical.** They were invented to be internally consistent and to illustrate methods. They are not published evidence. Background statements about the literature cite real studies.
+
+## 1. Research question
+
+Among adults aged 30–79 in a national household survey, is lower household income associated with a higher prevalence of type 2 diabetes, after accounting for age, sex, education and urban–rural residence? (PECO: P = adults 30–79; E = lowest income quintile; C = highest quintile; O = diabetes.) Earlier systematic reviews link lower socioeconomic position with higher type 2 diabetes risk ([Agardh et al., 2011](https://doi.org/10.1093/ije/dyr029)), but local, nationally representative estimates that separate income from education are missing (gap type: “not the right information”, [Chapter 2](../part-i/ch02-literature-review.qmd)).
+
+## 2. Hypotheses
+
+| Aim | Hypothesis | Analysis type |
+| --- | --- | --- |
+| Primary | H0: adjusted prevalence ratio (lowest vs highest quintile) = 1; H1: ≠ 1 | Association (estimation) |
+| Secondary | Prevalence rises steadily as income falls (trend) | Association |
+| Pre-specified effect modification | The association differs by sex | Interaction test |
+| Mechanism (exploratory) | Part of the association works through BMI | Mediation |
+
+## 3. Study design
+
+Cross-sectional analysis of a nationally representative household survey with biomarker module. Reporting guideline: STROBE. Causal language is avoided: income is not a well-defined intervention and reverse causation is possible ([Chapter 11](../part-iii/ch11-confounding-causal-inference.qmd)).
+
+## 4. Population and sampling
+
+Multistage stratified cluster sample (regions → enumeration areas → households → one adult). Required sample: 1,923 ([Chapter 5](../part-ii/ch05-population-sampling.qmd), example 1). Interviewed: 1,731 (90%); HbA1c available: 1,694. Survey weights, strata and PSUs are used in all analyses.
+
+## 5. Variable selection
+
+Variables and coding follow the operationalisation table in [Chapter 6](../part-ii/ch06-variables.qmd); the DAG is the worked DAG in [Chapter 3](../part-i/ch03-frameworks-hypotheses.qmd). Minimal adjustment set: age (restricted cubic spline), sex, education, urban–rural residence. BMI is a mediator and is **not** adjusted in the main model.
+
+## 6. Data structure
+
+One row per adult, with survey design variables:
+
+```csv
+person_id,psu,stratum,sampwt,age,female,urban,educ,inc_q,bmi,hba1c,diabetes
+10001,112,4,1.83,47,1,0,1,1,27.4,6.8,1
+10002,112,4,1.83,62,0,0,0,2,24.1,5.6,0
+10003,245,7,0.94,35,1,1,3,5,22.8,5.2,0
+10004,245,7,0.94,71,0,1,2,,29.9,7.1,1
+```
+
+## 7. Descriptive analysis (hypothetical)
+
+| Characteristic (weighted) | Q1 (lowest) | Q3 | Q5 (highest) |
+| --- | --- | --- | --- |
+| Age, mean (SD), years | 52.1 (13.2) | 49.8 (12.6) | 47.9 (11.8) |
+| Female, % | 54 | 51 | 47 |
+| Urban, % | 31 | 52 | 78 |
+| Tertiary education, % | 4 | 15 | 41 |
+| BMI, mean (SD), kg/m² | 25.9 (5.1) | 26.4 (4.9) | 26.8 (4.6) |
+| Income missing (all participants) | 14% overall |  |  |
+
+Overall weighted prevalence of diabetes: 10.2% (95% CI 8.7 to 11.9).
+
+![**Diabetes prevalence falls from 13.8% in the poorest to 6.9% in the richest quintile.** Hypothetical survey data · 5 income quintiles, design effect 1.8.](../../images/fig-22-cs1-prevalence.png){fig-alt="Diabetes prevalence falls from 13.8 per cent in the poorest to 6.9 per cent in the richest quintile" .lightbox}
+
+## 8. Statistical test selection
+
+| Question | Method | Why |
+| --- | --- | --- |
+| Prevalence and 95% CI | Survey-weighted proportion (`svy: proportion`) | Complex sampling |
+| Does prevalence differ by quintile? | Design-based (Rao–Scott) chi-square (`svy: tabulate`) | Categorical outcome, survey data |
+| Is there a trend? | Survey modified Poisson with quintile as a linear term | Ordered exposure |
+
+## 9. Model selection
+
+Survey-weighted **modified Poisson regression** (log link) to estimate adjusted prevalence ratios, because the outcome is common enough that odds ratios would overstate the ratio ([Chapter 10](../part-iii/ch10-regression-advanced-methods.qmd), Decision 3). Adjusted prevalences and differences come from `margins`. Logistic regression (OR) is a sensitivity analysis.
+
+## 10. Assumption checking
+
+| Check | Finding (hypothetical) | Action |
+| --- | --- | --- |
+| Missing data | Income 14% missing, HbA1c 2%; missingness related to age and region | Multiple imputation (30 imputations) under MAR with assets index as auxiliary; complete-case as sensitivity |
+| Functional form of age | Spline improved fit over linear term | Keep 4-knot spline |
+| Positivity | All age–sex–quintile cells populated | None |
+| Collinearity income–education | VIF 1.8 | Acceptable; both kept |
+| Design degrees of freedom | 64 PSUs in 8 strata | Design-based inference adequate |
+
+## 11. Results interpretation (hypothetical)
+
+| Estimate | Value (95% CI) |
+| --- | --- |
+| Adjusted prevalence, Q1 vs Q5 | 12.6% vs 8.9% |
+| Adjusted prevalence difference | 3.7 percentage points |
+| Adjusted prevalence ratio, Q1 vs Q5 | 1.42 (1.05 to 1.92) |
+| Trend per quintile lower | PR 1.09 (1.02 to 1.16) |
+| Interaction with sex | p = 0.31 |
+| Proportion mediated by BMI (exploratory) | 28% |
+
+**Interpretation:** Adults in the lowest income quintile had about 40% higher diabetes prevalence than those in the highest, after accounting for age, sex, education and residence — about 4 extra cases per 100 adults. The cross-sectional design cannot show temporal order: diabetes may also reduce income. There was no evidence that the association differed by sex.
+
+## 12. Sensitivity analysis (hypothetical)
+
+| Analysis | PR (95% CI) |
+| --- | --- |
+| Primary (MI, modified Poisson) | 1.42 (1.05 to 1.92) |
+| Complete-case | 1.47 (1.06 to 2.04) |
+| HbA1c-only diabetes definition | 1.38 (1.01 to 1.89) |
+| Logistic regression (OR) | 1.49 (1.06 to 2.10) |
+| E-value | 2.19 for the estimate; 1.28 for the lower CI limit |
+
+An unmeasured factor (e.g. diet quality) associated with both low income and diabetes by a risk ratio of 2.2 each could explain the association; one of 1.3 could make the CI include 1. The result is moderately robust to modelling choices but sensitive to strong unmeasured confounding.
+
+## 13. Reporting
+
+Follow STROBE; report the survey design, weighting, missing data and MI model, the DAG and the E-value. Example results sentence: *“The adjusted prevalence of diabetes was 12.6% in the lowest and 8.9% in the highest income quintile (prevalence ratio 1.42, 95% CI 1.05 to 1.92).”*
+
+**Stata analysis outline**
+
+```stata
+use "derived/survey_2024_clean.dta", clear
+mi set mlong
+mi register imputed inc_q educ hba1c
+mi register regular diabetes age_s* female urban assets_idx
+mi svyset psu [pweight = sampwt], strata(stratum)
+mi impute chained (ologit) inc_q educ (regress) hba1c = i.diabetes age_s* i.female i.urban assets_idx, add(30) rseed(2026)
+
+mi estimate, eform: svy: glm diabetes ib5.inc_q age_s* i.female i.educ i.urban, family(poisson) link(log)
+mi estimate, eform: svy: glm diabetes c.inc_q age_s* i.female i.educ i.urban, family(poisson) link(log)   // trend
+mi estimate: svy: glm diabetes ib5.inc_q##i.female age_s* i.educ i.urban, family(poisson) link(log)       // interaction
+evalue rr 1.42, lcl(1.05) ucl(1.92)
+```

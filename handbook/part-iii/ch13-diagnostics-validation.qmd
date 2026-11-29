@@ -1,0 +1,158 @@
+---
+title: "Chapter 13. Model assumptions, diagnostics and validation"
+---
+
+## A. Objective
+
+Show that each model fits the data well enough for its purpose: for explanatory and causal models, that assumptions are reasonable and no few observations drive the result; for prediction models, that performance holds up in new data.
+
+## B. Step-by-step workflow
+
+1. **List the assumptions of every planned model** (Decision 1) and write the diagnostics into the SAP.
+2. **Fit the model, then plot before testing**: residuals, influence, functional form.
+3. **Judge assumptions by their impact**, not by p-values alone (Decision 3).
+4. **Fix problems with the remedy that matches the cause** (Decision 1, last column), and record the change as a deviation if it was not pre-specified.
+5. **For prediction models, choose the validation strategy** (Decision 4) and estimate all performance measures (Decision 5).
+6. **Correct for optimism** with bootstrap or cross-validation that repeats every modelling step.
+7. **Validate externally** (other time, place or setting) before recommending use.
+8. **Report** diagnostics in a supplement and performance with 95% CIs.
+
+## C. Researcher's checklist
+
+- [ ] Assumptions listed for each model with the planned diagnostic
+- [ ] Residual and influence plots inspected
+- [ ] Functional form of continuous variables checked (splines or fractional polynomials)
+- [ ] Model-specific checks done (proportional hazards, overdispersion, proportional odds, overlap, first-stage F, pre-trends, autocorrelation)
+- [ ] Remedies applied and recorded as deviations where needed
+- [ ] Prediction models: discrimination, calibration and clinical utility all reported
+- [ ] Internal validation repeats every modelling step (including variable selection and tuning)
+- [ ] External or temporal validation done or planned
+- [ ] Performance reported by key subgroups (fairness)
+
+## D. Decision-making framework
+
+**Decision 1: Which diagnostics for which model?**
+
+| Model | Key assumption | Diagnostic | Stata | Remedy |
+| --- | --- | --- | --- | --- |
+| Linear | Linearity, constant variance, independence | Residual-vs-fitted, Q–Q, Cook's D | `rvfplot`, `qnorm`, `predict cooksd, cooksd`, `estat hettest` | Splines; robust SEs; GLM; mixed models |
+| Logistic | Linearity in logit; no separation | Splines, influence (dbeta), calibration plot | `predict db, dbeta`; `lroc`; user-written `pmcalplot` | Splines; Firth logistic |
+| Poisson | Mean = variance | Dispersion, goodness of fit | `estat gof` | Robust SEs; negative binomial |
+| Cost GLM | Correct link and family | Modified Park test; link test | `glm`; `linktest` | Change family or link; two-part model |
+| Ordinal logistic | Proportional odds | Brant test; separate binary models | User-written `brant`, `gologit2` | Partial proportional odds |
+| Cox | Proportional hazards; functional form | Schoenfeld residuals; log–log plots; martingale residuals | `estat phtest, detail`; `stphplot`; `predict mg, mgale` | Time-varying effect (`tvc()`); stratify; flexible parametric |
+| Mixed model | Normal random effects; correct structure | Predicted random effects; LR tests | `predict re*, reffects`; `lrtest` | Random slopes; robust SEs |
+| GEE | Correct mean model; enough clusters | Robust vs model-based SEs; QIC | `xtgee` | Small-sample correction |
+| Propensity score | Balance and overlap | SMDs after weighting; overlap plot; weight distribution | `tebalance summarize`; `teffects overlap` | Re-specify PS model; trim; overlap weights |
+| IV | Strong instrument | First-stage F | `estat firststage` | Stronger instrument; weak-IV-robust inference |
+| DiD | Parallel pre-trends | Trend plots; pre-trend test | `estat trendplots`; `estat ptrends` | Different comparison group; synthetic control |
+| ITS | No autocorrelation; stable seasonality | ACF, Durbin–Watson | `estat dwatson` after `regress`; `ac` | Newey–West; Prais–Winsten; seasonal terms |
+| Multiple imputation | Plausible imputations | Observed vs imputed distributions | `mi xeq`; `midiagplots` (user-written) | Revise imputation model |
+
+**Decision 2: How do I read a residual plot?** The four patterns below are the ones to learn to spot.
+
+![**Read the pattern, not a test: four residual plots and what each means.** Simulated data · 4 patterns × 40 points, generated for teaching.](../../images/fig-16-residual-patterns.png){fig-alt="Read the pattern, not a test: four residual plots and what each means" .lightbox}
+
+**Decision 3: Formal tests or plots?** Tests of assumptions (Shapiro–Wilk, Breusch–Pagan, Schoenfeld) share the problem of normality tests: in large samples they flag unimportant departures; in small samples they miss important ones. Use them as prompts, then judge with plots and by checking whether the conclusion changes under a remedy.
+
+**Decision 4: Which validation strategy for a prediction model?** ([Collins et al., 2024](https://doi.org/10.1136/bmj-2023-074819); [Riley et al., 2024](https://doi.org/10.1136/bmj-2023-074820))
+
+| Strategy | What it shows | Strength | Weakness |
+| --- | --- | --- | --- |
+| Apparent performance | Fit in the development data | None on its own | Always optimistic |
+| Split sample (e.g. 70/30) | Performance in held-out data from the same source | Easy | Wastes data; unstable; not recommended for small datasets |
+| Cross-validation | Optimism-corrected performance | Uses all data | Must repeat all modelling steps in each fold |
+| Bootstrap optimism correction | Optimism-corrected performance and shrinkage | Efficient; recommended for internal validation | Computation; must repeat all steps |
+| Internal–external (leave one site or period out) | Heterogeneity across sites or time | Shows transportability | Needs several sites or periods |
+| Temporal validation | Performance in a later period | Tests drift | Same setting |
+| External (geographical / setting) validation | Performance in a new population | Strongest evidence of transportability | Needs new data |
+| Impact study | Whether using the model improves care | Clinical relevance | Costly; ideally randomised |
+
+**Decision 5: Which performance measures?** Report all four types ([Steyerberg and Vergouwe, 2014](https://doi.org/10.1093/eurheartj/ehu207)).
+
+| Type | Measure | Ideal | Note |
+| --- | --- | --- | --- |
+| Discrimination | C-statistic (AUC) | 1.0 (0.5 = chance) | Does not show whether risks are correct |
+| Calibration | Calibration-in-the-large (CITL) | 0 | Are predicted risks too high or low on average? |
+| Calibration | Calibration slope | 1 | < 1: predictions too extreme (overfitting) |
+| Calibration | Calibration plot (smoothed) | On the diagonal | The most informative single display |
+| Overall | Brier score; R² | Lower Brier; higher R² | Mix discrimination and calibration |
+| Clinical utility | Net benefit (decision curve) | Above “treat all” and “treat none” | At clinically sensible thresholds |
+| Fairness | All of the above by subgroup | Similar across groups | Sex, ethnicity, age, site |
+
+![**An overfitted model gives risks that are too extreme (calibration slope below 1).** Simulated data · overfitted curve generated with calibration slope 0.6.](../../images/fig-17-overfitting-calibration.png){fig-alt="An overfitted model gives risks that are too extreme (calibration slope below 1)" .lightbox}
+
+## E. Practical examples
+
+**Logistic model: functional form, influence and calibration**
+
+```stata
+logistic readmit c.age i.female i.prior2 c.los i.charlson_cat
+* Functional form: compare with a spline for length of stay
+mkspline los_s = los, cubic nknots(4)
+logistic readmit c.age i.female i.prior2 los_s* i.charlson_cat
+estat ic                  // compare AIC/BIC with the linear-term model
+predict db, dbeta         // influence on coefficients
+predict p, pr
+lroc, nograph             // C-statistic
+* External data: calibration slope and calibration-in-the-large
+predict lp_ext, xb        // in the validation dataset
+logit readmit lp_ext                  // slope = coefficient of lp_ext
+logit readmit, offset(lp_ext)         // CITL = intercept
+```
+
+**Cox model: proportional hazards**
+
+```stata
+stcox i.statin age_s* i.female i.diab
+estat phtest, detail      // Schoenfeld residual tests by covariate
+stphplot, by(statin)      // parallel lines suggest PH holds
+stcox i.statin age_s* i.female i.diab, tvc(i.statin) texp(ln(_t))  // if PH fails
+```
+
+**Bootstrap optimism correction for the C-statistic (Harrell's method)**
+
+```stata
+logistic readmit $preds
+lroc, nograph
+scalar c_app = r(area)
+capture program drop optim
+program define optim, rclass
+    preserve
+    bsample
+    logistic readmit $preds          // repeat ALL modelling steps here
+    lroc, nograph
+    local c_boot = r(area)
+    restore
+    tempvar p
+    predict `p', pr                   // bootstrap model applied to original data
+    roctab readmit `p'
+    return scalar opt = `c_boot' - r(area)
+end
+preserve
+simulate opt = r(opt), reps(200) seed(2026): optim
+summarize opt
+display "Optimism-corrected C = " c_app - r(mean)
+restore
+```
+
+If variable selection (e.g. LASSO) or tuning was used, it must happen inside `optim`, or the correction will be too small.
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| No diagnostics reported | Readers cannot judge fit | Methods mention no checks | Planned diagnostics in SAP; supplement |
+| Judging assumptions only by test p-values | Over- or under-sensitive tests | “PH assumption tested, p = 0.04, so PH violated” | Plots plus impact on conclusions |
+| Overfitting | Model fails in new data | High apparent C, no validation; many parameters per event | Sample-size criteria; shrinkage; bootstrap; external validation |
+| Reporting only the C-statistic | Poorly calibrated models can harm decisions | No calibration plot | Calibration plot, slope, CITL; net benefit |
+| Validation that skips steps | Optimism underestimated | Selection done once on full data, then bootstrapped | Repeat every step in each resample |
+| Random split of time-ordered data | Hides drift | Train and test from same months | Temporal validation |
+| Ignoring subgroup performance | Unfair or unsafe model | No subgroup results | Report performance by key groups |
+
+## G. Deliverables before moving to Chapter 14
+
+- Diagnostics report (plots and remedies) for every main model
+- Log of any changes to the pre-specified model, with reasons
+- For prediction models: optimism-corrected performance (C-statistic, calibration slope and CITL, calibration plot, Brier score, net benefit), with 95% CIs, overall and by subgroup
+- External or temporal validation results, or a plan for them

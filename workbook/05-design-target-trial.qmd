@@ -1,0 +1,43 @@
+---
+title: "5. Study design and target trial protocol (Ch 4)"
+---
+
+**Design choice**
+
+| Question | Answer |
+| --- | --- |
+| Aim type (from section 2) |  |
+| Can the exposure be randomised ethically and practically? |  |
+| Chosen design (RCT, cohort, case-control, cross-sectional, quasi-experimental, prediction, economic model…) |  |
+| Why this design answers the estimand better than the alternatives |  |
+| Main threats to validity for this design |  |
+| How each threat will be reduced |  |
+| Reporting guideline ([Ch 17](../handbook/part-v/ch17-writing-reporting.qmd)) |  |
+
+**Target trial protocol** (complete for any observational study of a causal question; the right column is filled with how your data emulate each element)
+
+| Protocol element | Hypothetical target trial | Emulation in my data |
+| --- | --- | --- |
+| Eligibility criteria |  |  |
+| Treatment strategies compared |  |  |
+| Assignment procedure | Random assignment | *Assignment assumed random given the adjustment set* |
+| Time zero (start of follow-up) | Randomisation | *Must coincide with eligibility and treatment start* |
+| Follow-up period and end |  |  |
+| Outcome |  |  |
+| Causal contrast (intention-to-treat or per-protocol) |  |  |
+| Analysis plan |  |  |
+
+**Timeline check** (draw or describe; misalignment causes immortal time bias)
+
+| Event | Date or time point | Same as time zero? |
+| --- | --- | --- |
+| Eligibility met |  |  |
+| Treatment or exposure assigned |  |  |
+| Follow-up starts |  |  |
+| Covariates measured |  | Must be at or before time zero |
+| Outcome assessed |  |  |
+
+- [ ] Design justified against at least one alternative
+- [ ] Target trial protocol complete (causal questions)
+- [ ] Eligibility, treatment start and follow-up start align at time zero
+- [ ] Reporting guideline chosen

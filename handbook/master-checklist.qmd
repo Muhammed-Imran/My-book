@@ -1,0 +1,126 @@
+---
+title: "Master checklist: the full research lifecycle"
+---
+
+Tick every box in a stage before you start the next one. A box you cannot tick is a risk to name in your protocol or limitations.
+
+## Part I — Research foundations
+
+**1. Research problem and questions**
+
+- [ ] The problem is stated in one sentence, with who is affected and how much
+- [ ] The question type is named: describe, test, estimate an association, predict, or estimate a causal effect
+- [ ] The question is written in PICO, PECO or another fitting structure
+- [ ] The question passes the FINER check (feasible, interesting, novel, ethical, relevant)
+- [ ] Primary and secondary objectives are separated
+
+**2. Literature review and gaps**
+
+- [ ] The review type is chosen (narrative, scoping, systematic, rapid, umbrella)
+- [ ] A reproducible search strategy is written and saved, with databases and dates
+- [ ] Key studies are entered in an extraction matrix
+- [ ] Study quality or risk of bias is appraised with a named tool
+- [ ] The gap is stated in one sentence and backed by the matrix
+
+**3. Framework, model and hypotheses**
+
+- [ ] A theory or conceptual framework is chosen and justified
+- [ ] A conceptual diagram or causal DAG is drawn
+- [ ] Each hypothesis states the exposure, outcome, direction and population
+- [ ] Null and alternative hypotheses are written for each primary aim
+
+**4. Study design**
+
+- [ ] The design matches the question type (see [Chapter 4](part-i/ch04-study-design.qmd) decision tree)
+- [ ] The target trial (for causal questions) or prediction target (for prediction) is specified
+- [ ] Main threats to validity are listed with a plan for each
+- [ ] The reporting guideline for this design is identified
+
+## Part II — Data and variables
+
+**5. Population, sampling and sample size**
+
+- [ ] Target population, source population and eligibility criteria are defined
+- [ ] The sampling method is chosen and justified
+- [ ] Sample size or power is calculated for the primary outcome, with all inputs and sources stated
+- [ ] Expected attrition and design effect (for clustering) are included
+
+**6. Variables and operationalisation**
+
+- [ ] Every variable has an analytical role: outcome, exposure, confounder, mediator, modifier, covariate or instrument
+- [ ] Confounders are chosen using the DAG and literature, not p-values
+- [ ] Mediators and colliders are flagged as “do not adjust” for the total effect
+- [ ] A complete variable dictionary exists
+
+**7. Data collection and management**
+
+- [ ] Data sources and collection tools are chosen and piloted
+- [ ] A data management plan covers storage, access, backup and de-identification
+- [ ] Ethics approval and data access agreements are in place
+- [ ] The protocol is registered where required (trials, systematic reviews)
+
+**8. Cleaning and exploratory analysis**
+
+- [ ] Raw data are kept read-only; all cleaning is done in scripts
+- [ ] Range, logic, duplicate and consistency checks are done and logged
+- [ ] Missing data are described by variable and by group
+- [ ] Distributions and key relationships are plotted
+- [ ] The flow of participants (included and excluded) is counted
+
+## Part III — Statistical analysis
+
+**9–10. Test and model selection**
+
+- [ ] The Statistical Analysis Plan (SAP) is written before seeing outcome results
+- [ ] Each test or model is matched to the question type, outcome type and data structure
+- [ ] Clustering, repeated measures and time-to-event structure are handled
+
+**11. Confounding, bias and causal inference**
+
+- [ ] The adjustment set is taken from the DAG
+- [ ] Selection, information and confounding bias are each assessed
+- [ ] The causal method (regression, propensity score, IV, DiD, ITS) fits the design and its assumptions
+
+**12. Missing data and outliers**
+
+- [ ] The likely missing-data mechanism (MCAR, MAR, MNAR) is argued, not assumed
+- [ ] The missing-data method fits the mechanism (for example, multiple imputation under MAR)
+- [ ] Outliers are checked for error first; real extreme values are kept unless justified
+
+**13. Assumptions, diagnostics and validation**
+
+- [ ] Model assumptions are checked with the right diagnostics
+- [ ] Prediction models are validated internally (bootstrap or cross-validation) and, if possible, externally
+- [ ] Calibration and discrimination are both reported for prediction models
+
+**14. Sensitivity, subgroup and robustness analyses**
+
+- [ ] Sensitivity analyses are pre-specified in the SAP
+- [ ] Subgroup analyses use interaction tests and are limited in number
+- [ ] Unmeasured confounding is assessed (for example, E-value or quantitative bias analysis)
+
+## Part V — Reporting and publication
+
+**15. Interpreting and presenting results**
+
+- [ ] Effect sizes with 95% confidence intervals are reported for every main result
+- [ ] Absolute and relative measures are both given where relevant
+- [ ] Statistical and clinical significance are discussed separately
+
+**16. Discussion, limitations and implications**
+
+- [ ] Findings are compared with prior studies, including those that disagree
+- [ ] Each limitation states its likely direction and size of bias
+- [ ] Implications match the strength of the design (no causal claims from weak designs)
+
+**17. Writing, reporting and publication**
+
+- [ ] The reporting guideline checklist is completed and attached
+- [ ] The target journal is chosen and its author guidelines followed
+- [ ] All co-authors meet authorship criteria and approve the final version
+
+**18. Reproducibility, transparency and ethics**
+
+- [ ] Code, analysis log and data dictionary are archived
+- [ ] Data sharing statement and conflicts of interest are declared
+- [ ] Deviations from the protocol or SAP are reported and explained

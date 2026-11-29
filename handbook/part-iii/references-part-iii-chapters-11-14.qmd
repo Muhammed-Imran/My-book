@@ -1,0 +1,42 @@
+---
+title: "References: Part III, Chapters 11–14"
+---
+
+Numbering continues from Chapters 9–10.
+
+## Causal inference and bias
+
+104. Lipsitch M, Tchetgen Tchetgen E, Cohen T. Negative controls: a tool for detecting confounding and bias in observational studies. *Epidemiology*. 2010;21(3):383–388. [doi:10.1097/EDE.0b013e3181d61eeb](https://doi.org/10.1097/EDE.0b013e3181d61eeb)
+105. Hernán MA, Hernández-Díaz S, Robins JM. A structural approach to selection bias. *Epidemiology*. 2004;15(5):615–625. [doi:10.1097/01.ede.0000135174.63482.43](https://doi.org/10.1097/01.ede.0000135174.63482.43)
+106. Hernán MA, Cole SR. Invited commentary: causal diagrams and measurement bias. *Am J Epidemiol*. 2009;170(8):959–962. [doi:10.1093/aje/kwp293](https://doi.org/10.1093/aje/kwp293)
+107. Hernán MA, Sauer BC, Hernández-Díaz S, Platt R, Shrier I. Specifying a target trial prevents immortal time bias and other self-inflicted injuries in observational analyses. *J Clin Epidemiol*. 2016;79:70–75. [doi:10.1016/j.jclinepi.2016.04.014](https://doi.org/10.1016/j.jclinepi.2016.04.014)
+108. Cashin AG, Hansford HJ, Hernán MA, et al. Transparent reporting of observational studies emulating a target trial: the TARGET statement. *JAMA*. 2025;334(12):1084–1093. [PubMed 40899949](https://pubmed.ncbi.nlm.nih.gov/40899949/)
+109. International Council for Harmonisation. *E9(R1) Addendum on Estimands and Sensitivity Analysis in Clinical Trials to the Guideline on Statistical Principles for Clinical Trials*. Geneva: ICH; 2019.
+110. Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58(5):295–300. [doi:10.1177/003591576505800503](https://doi.org/10.1177/003591576505800503)
+111. Lawlor DA, Tilling K, Davey Smith G. Triangulation in aetiological epidemiology. *Int J Epidemiol*. 2016;45(6):1866–1886. [doi:10.1093/ije/dyw314](https://doi.org/10.1093/ije/dyw314)
+
+## Missing data
+
+112. Little RJA, Rubin DB. *Statistical Analysis with Missing Data*. 3rd ed. Hoboken: Wiley; 2019.
+113. Sterne JAC, White IR, Carlin JB, et al. Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. *BMJ*. 2009;338:b2393. [doi:10.1136/bmj.b2393](https://doi.org/10.1136/bmj.b2393)
+114. White IR, Royston P, Wood AM. Multiple imputation using chained equations: issues and guidance for practice. *Stat Med*. 2011;30(4):377–399. [doi:10.1002/sim.4067](https://doi.org/10.1002/sim.4067)
+115. Hughes RA, Heron J, Sterne JAC, Tilling K. Accounting for missing data in statistical analyses: multiple imputation is not always the answer. *Int J Epidemiol*. 2019;48(4):1294–1304. [doi:10.1093/ije/dyz032](https://doi.org/10.1093/ije/dyz032)
+116. Lee KJ, Tilling KM, Cornish RP, et al. Framework for the treatment and reporting of missing data in observational studies: the TARMOS framework. *J Clin Epidemiol*. 2021;134:79–88. [doi:10.1016/j.jclinepi.2021.01.008](https://doi.org/10.1016/j.jclinepi.2021.01.008)
+117. Groenwold RHH, White IR, Donders ART, et al. Missing covariate data in clinical research: when and when not to use the missing-indicator method for analysis. *CMAJ*. 2012;184(11):1265–1269. [doi:10.1503/cmaj.110977](https://doi.org/10.1503/cmaj.110977)
+
+## Diagnostics and validation
+
+118. Collins GS, Dhiman P, Ma J, et al. Evaluation of clinical prediction models (part 1): from development to external validation. *BMJ*. 2024;384:e074819. [doi:10.1136/bmj-2023-074819](https://doi.org/10.1136/bmj-2023-074819)
+119. Riley RD, Archer L, Snell KIE, et al. Evaluation of clinical prediction models (part 2): how to undertake an external validation study. *BMJ*. 2024;384:e074820. [doi:10.1136/bmj-2023-074820](https://doi.org/10.1136/bmj-2023-074820)
+120. Steyerberg EW, Vergouwe Y. Towards better clinical prediction models: seven steps for development and an ABCD for validation. *Eur Heart J*. 2014;35(29):1925–1931. [doi:10.1093/eurheartj/ehu207](https://doi.org/10.1093/eurheartj/ehu207)
+
+## Sensitivity, subgroup and robustness analyses
+
+121. VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. *Ann Intern Med*. 2017;167(4):268–274. [doi:10.7326/M16-2607](https://doi.org/10.7326/M16-2607)
+122. Linden A, Mathur MB, VanderWeele TJ. Conducting sensitivity analysis for unmeasured confounding in observational studies using E-values: the evalue package. *Stata J*. 2020;20(1):162–175. [doi:10.1177/1536867X20909696](https://doi.org/10.1177/1536867X20909696)
+123. Lash TL, Fox MP, MacLehose RF, Maldonado G, McCandless LC, Greenland S. Good practices for quantitative bias analysis. *Int J Epidemiol*. 2014;43(6):1969–1985. [doi:10.1093/ije/dyu149](https://doi.org/10.1093/ije/dyu149)
+124. Orsini N, Bellocco R, Bottai M, Wolk A, Greenland S. A tool for deterministic and probabilistic sensitivity analysis of epidemiologic studies. *Stata J*. 2008;8(1):29–48. [doi:10.1177/1536867X0800800103](https://doi.org/10.1177/1536867X0800800103)
+125. Knol MJ, VanderWeele TJ. Recommendations for presenting analyses of effect modification and interaction. *Int J Epidemiol*. 2012;41(2):514–520. [doi:10.1093/ije/dyr218](https://doi.org/10.1093/ije/dyr218)
+126. Schandelmaier S, Briel M, Varadhan R, et al. Development of the Instrument to assess the Credibility of Effect Modification Analyses (ICEMAN) in randomized controlled trials and meta-analyses. *CMAJ*. 2020;192(32):E901–E906. [doi:10.1503/cmaj.200077](https://doi.org/10.1503/cmaj.200077)
+127. Steegen S, Tuerlinckx F, Gelman A, Vanpaemel W. Increasing transparency through a multiverse analysis. *Perspect Psychol Sci*. 2016;11(5):702–712. [doi:10.1177/1745691616658637](https://doi.org/10.1177/1745691616658637)
+128. Simonsohn U, Simmons JP, Nelson LD. Specification curve analysis. *Nat Hum Behav*. 2020;4(11):1208–1214. [doi:10.1038/s41562-020-0912-z](https://doi.org/10.1038/s41562-020-0912-z)

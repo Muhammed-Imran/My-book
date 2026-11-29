@@ -1,0 +1,145 @@
+---
+title: "Chapter 5. Defining the study population, sampling strategy and sample size"
+---
+
+## A. Objective
+
+Define exactly who the results should apply to, choose a way of selecting people that keeps the sample representative of that group, and calculate a sample size that answers the primary question with enough precision or power.
+
+## B. Step-by-step workflow
+
+1. **Define the target population** — the group you want to draw conclusions about (for example, all adults aged 30–79 in the country).
+2. **Define the source (study) population** — the group you can actually reach (for example, households in the national survey sampling frame).
+3. **Write eligibility criteria.** Inclusion criteria define the population; exclusion criteria remove people for safety, data or ethical reasons. Keep exclusions few, so results stay generalisable.
+4. **Choose the sampling method** (block D, Decision 1).
+5. **Choose the basis for sample size**: precision (descriptive aims), power (hypothesis tests), events (survival), or overfitting criteria (prediction models). See Decision 2.
+6. **Collect the inputs** from your literature matrix or pilot data: expected proportion or mean, standard deviation, minimal clinically important difference (MCID), intracluster correlation (ICC), event rate.
+7. **Calculate the base sample size** in Stata.
+8. **Inflate for the design and real life**: multiply by the design effect for clustering, then divide by the expected response or retention rate.
+9. **Check feasibility** against available records, recruitment rate and budget. If not feasible, change the design, the outcome or the precision target — not the inputs.
+10. **Record every input and its source** in the protocol and SAP.
+
+The diagram below shows where each type of error enters as you move from the target population to the analysed sample.
+
+![**Each step from target population to analysed sample adds a different error.** From target population to analysed sample · 5 sources of error.](../../images/fig-06-population-to-sample.png){fig-alt="Each step from target population to analysed sample adds a different error" .lightbox}
+
+## C. Researcher's checklist
+
+- [ ] Target population, source population and sampling frame are each defined in writing
+- [ ] Inclusion and exclusion criteria are listed, each with a reason
+- [ ] Sampling method is named and justified
+- [ ] The sample size basis matches the aim (precision, power, events or prediction criteria)
+- [ ] Every input (proportion, SD, effect size, ICC) has a cited source or pilot estimate
+- [ ] The effect size is clinically important, not just the effect found in a small earlier study
+- [ ] Design effect is applied for cluster sampling or cluster randomisation
+- [ ] Non-response and attrition are added
+- [ ] Stata code and output for the calculation are saved
+- [ ] Feasibility is confirmed (records available, recruitment rate, budget)
+
+## D. Decision-making framework
+
+**Decision 1: Which sampling method?**
+
+| Method | How it works | Use when | Watch out for |
+| --- | --- | --- | --- |
+| Simple random | Every unit has an equal chance | A full list (frame) exists and the population is small or uniform | Needs a complete frame |
+| Systematic | Every k-th unit after a random start | Lists of patients, records or households | Hidden patterns in the list |
+| Stratified | Random sampling within groups (strata) such as region or sex | You need precise estimates for subgroups | Use weights if strata are sampled unequally |
+| Cluster | Randomly choose groups (villages, clinics), then study all or some members | No individual list; travel cost is high | Design effect; needs more people |
+| Multistage | Several levels (regions → districts → households) | National surveys (e.g. DHS, NHANES) | Analyse with survey weights, strata and PSU |
+| Consecutive | All eligible patients in a period | Clinical cohorts and diagnostic studies | Seasonal or referral patterns |
+| Convenience | Whoever is easy to reach | Pilots, early qualitative work | Results may not generalise |
+| Purposive or quota | Chosen for set characteristics | Qualitative and mixed-methods work | Not for estimating prevalence |
+| Snowball | Participants recruit others | Hard-to-reach groups | Network bias |
+| Whole population (routine data) | Everyone in a registry or claims database | Electronic records, registries | Coverage gaps (e.g. uninsured people) |
+
+**Decision 2: What should the sample size be based on?**
+
+| Aim | Basis | Key inputs | Stata tool |
+| --- | --- | --- | --- |
+| Estimate a prevalence or mean | Precision (CI half-width) | Expected value, margin of error, design effect | Formula with `display`; `ciwidth onemean` for means |
+| Compare two means | Power | MCID, SD, α, power | `power twomeans` |
+| Compare two proportions | Power | Two expected proportions, α, power | `power twoproportions` |
+| Cluster trial or cluster sample | Power + design effect | Cluster size m, ICC | `power twoproportions …, m1() m2() rho()` |
+| Time-to-event | Number of events | Hazard ratio, event probability, follow-up | `power logrank`, `power cox` |
+| Linear regression | Power for R² or a slope | Effect size, number of predictors | `power rsquared`, `power oneslope` |
+| Logistic or other models | Simulation, or published approximations | Expected effect, prevalence, covariate correlation | Simulation with `simulate` |
+| Develop a prediction model | Overfitting and precision criteria ([Riley et al., 2020](https://doi.org/10.1136/bmj.m441)) | Outcome prevalence, expected C-statistic or R², number of candidate parameters | `pmsampsize` (install with `ssc install pmsampsize`) |
+| Validate a prediction model | Precision of C-statistic, calibration and net benefit ([Riley et al., 2024](https://doi.org/10.1136/bmj-2023-074821)) | Expected performance, prevalence | `pmvalsampsize` (SSC) |
+| Economic evaluation | Usually the clinical sample size; value of information for research decisions | Cost and effect variance | Simulation; expected value of sample information |
+
+> The “10 events per variable” rule is not enough for prediction models. Use the Riley criteria instead ([van Smeden et al., 2019](https://doi.org/10.1177/0962280218784726)).
+
+**Decision 3: Choosing the inputs.** Use α = 0.05 (two-sided) and 80% or 90% power unless there is a reason not to. Base the effect size on the smallest difference that would change practice (the MCID), not on an optimistic estimate from a small pilot. The chart below shows why this matters: halving the effect size roughly quadruples the sample size.
+
+![**Smaller effects need far more people: 64 per group at d = 0.5, 394 at d = 0.2.** Computed with the normal-approximation formula plus a small t correction; Stata power twomeans gives the same values at d = 0.2 and 0.5.](../../images/fig-07-power-curve.png){fig-alt="Smaller effects need far more people: 64 per group at d = 0.5, 394 at d = 0.2" .lightbox}
+
+Raising power from 80% to 90% adds about one-third more participants at every effect size.
+
+## E. Practical examples (Stata)
+
+**1. Prevalence survey (epidemiology).** Expected diabetes prevalence 10%, margin of error ±2 percentage points, multistage design with design effect 2.0, response rate 90%.
+
+```stata
+* Base sample size for a proportion with 95% CI half-width 0.02
+display ceil(invnormal(0.975)^2 * 0.10 * 0.90 / 0.02^2)   // 865
+* Inflate: x design effect 2.0, then divide by 0.90 response
+display ceil(865 * 2.0 / 0.90)                              // 1923
+```
+
+The survey needs about 1,923 adults. Analyse it with the survey design declared:
+
+```stata
+svyset psu [pweight = sampwt], strata(stratum)
+svy: proportion diabetes
+```
+
+**2. Two-arm trial with a continuous outcome (clinical).** MCID for systolic blood pressure 5 mmHg, SD 10 mmHg (standardised effect 0.5).
+
+```stata
+power twomeans 0 5, sd(10) power(0.8)     // 64 per group
+```
+
+**3. Two proportions, then cluster randomisation (health services).** Readmission falls from 20% to 15%; clinics of 20 patients; ICC 0.05.
+
+```stata
+power twoproportions 0.20 0.15, power(0.8)                 // 906 per group
+power twoproportions 0.20 0.15, m1(20) m2(20) rho(0.05)   // number of clinics per arm
+```
+
+By hand: design effect = 1 + (m − 1) × ICC = 1 + 19 × 0.05 = 1.95. So 906 × 1.95 ≈ 1,767 patients per arm, or about 89 clinics of 20 per arm.
+
+**4. Survival outcome.** To detect a hazard ratio of 0.75 with 80% power and equal groups, about 380 events are needed (Schoenfeld formula). The total sample depends on how many people have the event during follow-up.
+
+```stata
+power logrank, hratio(0.75) power(0.8)
+```
+
+**5. Prediction model (machine learning or regression).** 30-day readmission prevalence 15%, expected C-statistic 0.75, 20 candidate predictor parameters.
+
+```stata
+ssc install pmsampsize
+pmsampsize, type(b) cstatistic(0.75) parameters(20) prevalence(0.15)
+```
+
+Check `help pmsampsize` for the option names in your installed version. Count *parameters*, not variables: a 4-category variable uses 3 parameters, and each spline term or interaction adds more.
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Effect size taken from a small pilot | Pilot effects are noisy and often inflated | Use the MCID or a pooled estimate from the literature |
+| No sample size justification for routine data | “We used all the data” | Report the precision you can achieve (expected CI width) |
+| Ignoring the design effect | Survey or cluster design treated as simple random | Multiply by 1 + (m − 1) × ICC; analyse with `svy` or mixed models |
+| Forgetting non-response and attrition | Optimism | Divide by expected response or retention rate |
+| Post-hoc power calculation after a null result | Trying to explain non-significance | Report the CI instead; post-hoc power adds nothing |
+| 10 events per variable for prediction models | Old rule of thumb | Use the Riley criteria and `pmsampsize` |
+| Many exclusions to get a “clean” sample | Wish for less noise | Keep exclusions few; report how they change generalisability |
+
+## G. Deliverables before moving to Chapter 6
+
+- Population statement: target population, source population, sampling frame and eligibility criteria
+- Sampling plan with justification
+- Sample size calculation: every input with its source, the Stata code and output, design effect and attrition adjustments
+- Feasibility check (available records, recruitment rate, budget)
+- Planned participant flow diagram (to be filled in during data collection)

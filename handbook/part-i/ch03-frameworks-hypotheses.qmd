@@ -1,0 +1,110 @@
+---
+title: "Chapter 3. Developing conceptual frameworks, theoretical models and hypotheses"
+---
+
+## A. Objective
+
+Write down how you believe the world works for your question — which factors cause which — so that variable selection, adjustment and hypotheses follow from reasoning, not from the data.
+
+## B. Step-by-step workflow
+
+1. **Find a theory or framework** from the literature that explains your outcome (block D table).
+2. **List candidate variables** from the theory and from your extraction matrix.
+3. **Draw a conceptual framework** (boxes and arrows by domain) to communicate the big picture.
+4. **For causal or association questions, draw a DAG** (directed acyclic graph) with the exposure, the outcome and every common cause you can think of, measured or not.
+5. **Label each variable's role** on the DAG: confounder, mediator, collider, effect modifier ([Chapter 6](../part-ii/ch06-variables.qmd) gives full rules).
+6. **Find the minimal adjustment set** using the backdoor rule or DAGitty ([Textor et al., 2016](https://doi.org/10.1093/ije/dyw341)).
+7. **Write hypotheses** for each primary and secondary aim: research hypothesis, then null and alternative.
+8. **State the expected direction and size** of the main effect, using earlier studies. This feeds the sample size in [Chapter 5](../part-ii/ch05-population-sampling.qmd).
+9. **Have the DAG reviewed** by a content expert. Missing arrows are strong assumptions.
+
+## C. Researcher's checklist
+
+- [ ] A named theory or framework is cited and its fit explained
+- [ ] A conceptual diagram exists
+- [ ] For causal and association aims, a DAG exists with all known common causes, including unmeasured ones
+- [ ] Every arrow and every missing arrow can be justified
+- [ ] Mediators and colliders are identified and marked “do not adjust” for the total effect
+- [ ] Minimal adjustment set is written down
+- [ ] Each hypothesis names population, exposure, comparator, outcome and direction
+- [ ] Expected effect size is taken from literature or a minimal clinically important difference
+- [ ] For prediction aims, performance targets are stated instead of a causal hypothesis
+
+## D. Decision-making framework
+
+**Decision 1: Theory, conceptual framework or DAG — which do I need?**
+
+| Tool | What it is | Use it for | Needed when |
+| --- | --- | --- | --- |
+| Theory | A tested explanation of why something happens | Justifying which domains matter | Always, if one exists |
+| Conceptual framework | A diagram of domains and broad links | Communicating the big picture in proposals and papers | Always |
+| DAG | A formal causal diagram of variables and arrows, no loops | Choosing what to adjust for, spotting bias | Causal and association questions ([Greenland, Pearl and Robins, 1999](https://doi.org/10.1097/00001648-199901000-00008)) |
+| Prediction framework | List of candidate predictors available at the time of prediction | Defining predictors and the prediction moment | Prediction questions |
+
+**Common frameworks in health research**
+
+| Framework | Explains | Typical use |
+| --- | --- | --- |
+| Andersen Behavioral Model of Health Services Use ([Andersen, 1995](https://doi.org/10.2307/2137284)) | Use of services from predisposing, enabling and need factors | Health services use, access, expenditure |
+| WHO social determinants of health framework ([Solar and Irwin, 2010](https://iris.who.int/handle/10665/44489)) | Structural and intermediary determinants of health inequity | Socioeconomic status and disease |
+| Dahlgren–Whitehead rainbow model (1991) | Layers of influence from individual to policy | Population health, health promotion |
+| Grossman model of demand for health ([Grossman, 1972](https://doi.org/10.1086/259880)) | Health as capital; demand for care | Health economics, expenditure |
+| Donabedian structure–process–outcome ([Donabedian, 1988](https://doi.org/10.1001/jama.1988.03410120089033)) | Quality of care | Hospital outcomes, readmission, quality improvement |
+| Health Belief Model and socio-ecological model (Glanz, Rimer and Viswanath, 2015) | Health behaviour | Screening uptake, adherence |
+| Life-course epidemiology | Exposures across life stages | Early-life SES and adult disease |
+
+**Decision 2: Reading a DAG — the three basic structures**
+
+| Structure | Pattern | Example | Adjust for the middle variable? |
+| --- | --- | --- | --- |
+| Confounder (fork) | X ← C → Y | Age affects both income and diabetes | **Yes** — it opens a non-causal path |
+| Mediator (chain) | X → M → Y | Income → diet quality → diabetes | **No** for the total effect; yes only for a planned mediation analysis |
+| Collider | X → K ← Y | Income and diabetes both affect hospital admission | **No** — adjusting or selecting on it creates bias |
+
+The backdoor rule: to estimate the total effect of X on Y, adjust for a set of variables that blocks every non-causal (backdoor) path from X to Y and contains no descendant of X ([Hernán and Robins, 2020](https://miguelhernan.org/whatifbook)). A worked DAG is shown below.
+
+![**Adjust for confounders; leave mediators and colliders alone.** Worked DAG · income and type 2 diabetes.](../../images/fig-03-worked-dag.png){fig-alt="Adjust for confounders; leave mediators and colliders alone" .lightbox}
+
+Here the minimal adjustment set for the total effect is {age, sex, education}. Adjusting for BMI would remove the part of the income effect that works through BMI. Restricting the sample to hospital patients would link income and diabetes even if no effect existed. A real DAG would also include unmeasured factors such as early-life socioeconomic position; these guide the sensitivity analysis in [Chapter 14](../part-iii/ch14-sensitivity-robustness.qmd).
+
+**Decision 3: Which kind of hypothesis?**
+
+| Kind | Null hypothesis (H0) | Use when |
+| --- | --- | --- |
+| Two-sided (non-directional) | No difference or no association | Default for most studies |
+| One-sided (directional) | Effect is zero or in the opposite direction | Only when the opposite direction is truly of no interest; state in advance |
+| Superiority | New = standard | Trials testing if a treatment is better |
+| Non-inferiority | New is worse than standard by more than margin Δ | New option is cheaper, safer or easier; Δ justified clinically |
+| Equivalence | Difference lies outside ±Δ | Generic drugs, biosimilars |
+| Estimation aim (no H0) | Not applicable | Descriptive and many association studies; report estimate and CI |
+| Prediction target (no H0) | Not applicable | State target C-statistic, calibration and net benefit instead |
+
+## E. Practical examples
+
+**Epidemiology (association).** *Research hypothesis:* Adults in the lowest household income quintile have higher prevalence of type 2 diabetes than those in the highest quintile, independent of age, sex and residence. *H0:* prevalence ratio (lowest vs highest) = 1. *H1:* prevalence ratio ≠ 1. *Expected size (hypothetical, for planning):* prevalence ratio around 1.3.
+
+**Health economics (economic evaluation).** Cost-effectiveness studies usually estimate rather than test. *Aim:* estimate the incremental cost-effectiveness ratio (ICER) and the probability that the programme is cost-effective at a stated willingness-to-pay threshold. Framework: a decision model (decision tree or Markov model) built on the disease pathway.
+
+**Clinical (non-inferiority).** *H0:* the 30-day infection rate with 5 days of antibiotics is more than 4 percentage points higher than with 10 days. *H1:* it is not more than 4 points higher. The 4-point margin must be justified by clinicians and earlier trials.
+
+**Health services (prediction).** No null hypothesis. *Target:* a readmission model with C-statistic ≥ 0.70, calibration slope between 0.9 and 1.1 at external validation, and positive net benefit at threshold probabilities of 10–30%.
+
+**Machine learning.** *Comparative hypothesis:* the gradient-boosted model has a higher C-statistic than logistic regression with the same predictors. Pre-specify the comparison, the test (e.g. bootstrap CI for the difference) and the validation data.
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| No theory; variables picked from the dataset | Data available before the question | Start from theory and literature; then check what the data hold |
+| DAG drawn to fit available variables only | Unmeasured confounders feel irrelevant | Draw unmeasured variables too; they guide sensitivity analysis |
+| Adjusting for everything in the DAG | “More adjustment is safer” | Use the minimal adjustment set; never adjust for mediators or colliders for the total effect |
+| Interpreting every coefficient in the model as causal (Table 2 fallacy) | All coefficients are printed together | Interpret only the exposure coefficient; confounder coefficients carry their own confounding ([Westreich and Greenland, 2013](https://doi.org/10.1093/aje/kws412)) |
+| Hypothesis without direction or population | Vague aims | Use the hypothesis template in block E |
+| Testing null hypotheses for prediction aims | Habit from inference | Use performance targets |
+
+## G. Deliverables before moving to Chapter 4
+
+- Conceptual framework diagram with cited theory
+- DAG (for causal and association aims) with written justification of key arrows, and the minimal adjustment set
+- Hypothesis table: aim, research hypothesis, H0, H1, expected effect size and source
+- For prediction aims: prediction moment, candidate predictors and performance targets

@@ -1,0 +1,137 @@
+---
+title: "Case study 2 (health economics): healthcare expenditure and the cost-effectiveness of a hypertension programme"
+---
+
+> **All data, parameters and results in this case study are hypothetical.** Part B's results were calculated from the stated parameters with a three-state Markov model and 2,000 probabilistic simulations, so they are internally consistent — but they describe no real programme.
+
+## Part A — Determinants of household healthcare expenditure
+
+**1. Research question.** Which household characteristics are associated with annual out-of-pocket (OOP) healthcare spending, and how much does chronic illness add?
+
+**2. Hypotheses.** Guided by the Andersen behavioural model (need, enabling and predisposing factors; [Chapter 3](../part-i/ch03-frameworks-hypotheses.qmd)): spending is higher with chronic illness (need) and lower with health insurance (enabling).
+
+**3–4. Design, population and sampling.** Cross-sectional household expenditure survey; multistage sample of 3,200 households; survey weights used. Reporting: STROBE.
+
+**5. Variable selection.** Outcome: annual OOP spending (US$, 2024 prices). Need: any chronic condition, disability, household size, number of older members. Enabling: insurance, income quintile, distance to facility. Predisposing: head's education, age, sex, region. Because this is an explanatory model of determinants, coefficients are described as associations; no single exposure is given a causal interpretation (avoids the Table 2 fallacy).
+
+**6. Data structure.** One row per household; 38% report zero OOP spending; spending among users is strongly right-skewed ([Chapter 8](../part-ii/ch08-cleaning-exploration.qmd) chart).
+
+**7. Descriptive analysis (hypothetical).** Any OOP spending: 62%; mean among spenders $310; overall mean $192; median among spenders $120.
+
+**8–9. Test and model selection.** Many zeros plus skewed positive values → **two-part model**: logit for any spending; GLM gamma with log link for amount among spenders ([Chapter 10](../part-iii/ch10-regression-advanced-methods.qmd), card 10.7; modified Park test supported gamma). Effects reported as incremental mean spending via `margins`, combining both parts.
+
+**10. Assumption checking.** Link test for the GLM part; residuals by predicted value; influence of the top 1% of spenders (kept; verified); survey design in all models.
+
+**11. Results (hypothetical).**
+
+| Characteristic | Ratio of mean OOP spending (95% CI) | Incremental mean, US$ per household per year |
+| --- | --- | --- |
+| Any chronic condition | 1.85 (1.58 to 2.17) | +140 |
+| Health insurance | 0.78 (0.66 to 0.92) | −48 |
+| Rural residence | 1.21 (1.04 to 1.41) | +37 |
+
+Households with a chronic condition spend about $140 more per year; insured households spend about $48 less, suggesting partial financial protection.
+
+**12. Sensitivity.** OLS on raw spending with robust SEs gave similar incremental means; excluding the top 1% reduced the chronic-condition increment to $121.
+
+**13. Reporting.** STROBE; report price year, currency, recall period, zero handling and model choice.
+
+```stata
+svyset psu [pweight = hhwt], strata(stratum)
+twopm oop i.chronic i.insured i.rural i.inc_q hhsize i.head_educ [pweight = hhwt], ///
+    firstpart(logit) secondpart(glm, family(gamma) link(log)) vce(cluster psu)
+margins, dydx(chronic insured rural)     // incremental mean spending, both parts combined
+```
+
+## Part B — Cost-effectiveness of a community health worker (CHW) programme for hypertension
+
+**1. Research question.** For adults with hypertension in primary care, what is the incremental cost per QALY gained of a CHW-led blood pressure programme compared with usual care, over 10 years, from the health-system perspective?
+
+**2. Hypothesis (estimation aim).** Estimate the ICER and the probability that the programme is cost-effective across willingness-to-pay thresholds.
+
+**3. Design.** Model-based cost-utility analysis: three-state Markov cohort model ([IV.1](iv-1-health-economics.qmd) diagram), annual cycles, 10-year horizon, 3% discounting of costs and QALYs. Reporting: CHEERS 2022.
+
+**4. Population.** Hypothetical cohort of adults aged 50 with hypertension and no cardiovascular disease (CVD).
+
+**5. Parameters (hypothetical, with PSA distributions)**
+
+| Parameter | Base case | PSA distribution |
+| --- | --- | --- |
+| Annual CVD event probability, usual care | 2.0% | Beta (SD 0.4%) |
+| Relative risk of CVD with programme | 0.80 | Log-normal (SE of log 0.10) |
+| Annual death probability after CVD | 8% | Beta (SD 1.5%) |
+| Annual background death probability | 1.5% | Fixed |
+| Utility: hypertension, no CVD | 0.85 | Beta (SD 0.03) |
+| Utility: post-CVD | 0.70 | Beta (SD 0.05) |
+| Programme cost per person per year | $35 | Gamma (SD $7) |
+| Usual-care cost per person per year | $40 | Gamma (SD $8) |
+| Acute CVD event cost | $1,200 | Gamma (SD $250) |
+| Annual post-CVD care cost | $250 | Gamma (SD $50) |
+
+The model uses state-occupancy at the start of each cycle without half-cycle correction, for simplicity; a real analysis should apply it.
+
+**6. Data structure.** Cohort trace: proportion in each state per cycle, for each arm; PSA output: one row per simulation with incremental cost and QALYs.
+
+**7. Base-case results (calculated from the hypothetical parameters)**
+
+| Strategy | Discounted cost per person | Discounted QALYs per person |
+| --- | --- | --- |
+| Usual care | $647 | 6.840 |
+| CHW programme | $857 | 6.873 |
+| Incremental | $210 | 0.033 |
+| ICER | **about $6,440 per QALY gained** |  |
+
+**8–9. Method choices.** Cohort Markov model because risk is repeated over time and history beyond “post-CVD” is not needed; PSA by Monte Carlo; EVPI to value further research.
+
+**10. Model checks.** Face validity with clinicians; verification (rows of the transition matrix sum to 1; zero effect gives identical arms); extreme-value tests; cohort trace plotted.
+
+**11. Uncertainty and interpretation**
+
+| One-way sensitivity analysis | Low value → ICER | High value → ICER |
+| --- | --- | --- |
+| Relative risk with programme (0.70–0.90) | $3,700 | $14,660 |
+| Post-CVD utility (0.60–0.80) | $4,860 | $9,560 |
+| Programme cost ($25–$45) | $4,080 | $8,810 |
+| Baseline CVD risk (1.5%–2.5%) | $9,140 | $4,840 |
+| Acute event cost ($800–$1,600) | $6,790 | $6,100 |
+
+In the PSA, the mean incremental cost was $211 (95% interval $97 to $338) and the mean QALY gain 0.032 (0.005 to 0.068); 99% of simulations fell in the north-east quadrant (more effective, more costly).
+
+![**More likely than not to be cost-effective only above about $7,000 per QALY.** Hypothetical Markov model PSA · 2,000 simulations, thresholds $0–$20,000.](../../images/fig-23-cs2-ceac.png){fig-alt="More likely than not to be cost-effective only above about US$7,000 per QALY" .lightbox}
+
+The curve flattens near 90% because in about 1% of simulations the programme was less effective, and in many others its QALY gain was very small — so even a high threshold cannot make it certainly cost-effective.
+
+**Interpretation.** The programme improves health but costs more. Whether it is good value depends on the local threshold: it is more likely than not to be cost-effective only above about $7,000 per QALY. The ICER is most sensitive to the programme's effect on CVD risk; the expected value of perfect information is highest near that threshold (about $52 per person at $7,000 per QALY), so a larger trial of the effect on CVD events would be worth considering before scale-up. Lowering programme cost to $25 per person brings the ICER to about $4,100.
+
+**12. Sensitivity and scenarios.** One-way and probabilistic analyses above; scenarios to add: lifetime horizon, half-cycle correction, effect waning after 5 years, societal perspective.
+
+**13. Reporting.** CHEERS 2022: state perspective, horizon, discount rate, currency and price year, model structure, every parameter and source, PSA distributions, CEAC and EVPI; share the model file.
+
+**Stata: the same cohort model (base case)**
+
+```stata
+capture program drop markov
+program define markov, rclass
+    syntax , rr(real) cprog(real)
+    local h = 1
+    local post = 0
+    local C = 0
+    local Q = 0
+    forvalues t = 0/9 {
+        local d  = 1/(1.03^`t')
+        local pc = 0.020*`rr'
+        local C  = `C' + `d'*(`h'*(`cprog'+40) + `post'*(250+40) + `h'*`pc'*1200)
+        local Q  = `Q' + `d'*(`h'*0.85 + `post'*0.70)
+        local newpost = `post'*(1-0.08) + `h'*`pc'
+        local h  = `h'*(1-`pc'-0.015)
+        local post = `newpost'
+    }
+    return scalar cost = `C'
+    return scalar qaly = `Q'
+end
+markov, rr(1) cprog(0)
+scalar c0 = r(cost)
+scalar q0 = r(qaly)
+markov, rr(0.80) cprog(35)
+display "Incremental cost = " r(cost)-c0 ", QALYs = " r(qaly)-q0 ", ICER = " (r(cost)-c0)/(r(qaly)-q0)
+```

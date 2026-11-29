@@ -1,0 +1,121 @@
+---
+title: "Chapter 2. Conducting a literature review and identifying research gaps"
+---
+
+## A. Objective
+
+Find, appraise and organise what is already known, so you can show a real, specific gap and borrow the best designs, definitions and confounder lists from earlier work.
+
+## B. Step-by-step workflow
+
+1. **Choose the review type** that fits your purpose and time (block D).
+2. **Check for existing reviews first.** Search the Cochrane Library, PROSPERO and Epistemonikos. A recent high-quality review may answer your question or reveal the gap for you.
+3. **Break the question into concepts.** Usually 2–3 concepts from your PICO/PECO (for example, socioeconomic status AND type 2 diabetes AND adults).
+4. **List search terms for each concept.** Controlled vocabulary (MeSH in MEDLINE, Emtree in Embase) plus free-text synonyms, spellings and truncation (diabet\*).
+5. **Combine with Boolean logic.** OR within a concept, AND between concepts. Avoid NOT unless tested.
+6. **Search several databases.** For health topics: MEDLINE/PubMed, Embase, CINAHL, Scopus or Web of Science; add EconLit and the NHS EED archive for economics, IEEE Xplore for machine learning. Record dates and hit counts.
+7. **Add supplementary methods.** Reference lists (backward), citing articles (forward), trial registries and grey literature. Snowballing often finds key papers that database searches miss ([Greenhalgh and Peacock, 2005](https://doi.org/10.1136/bmj.38636.593461.68)).
+8. **Screen in two stages.** Titles and abstracts, then full texts, against written eligibility criteria. Use two reviewers for systematic reviews. Tools such as Rayyan help ([Ouzzani et al., 2016](https://doi.org/10.1186/s13643-016-0384-4)).
+9. **Extract data** into a standard matrix (block E).
+10. **Appraise quality or risk of bias** with a tool matched to each design (block D).
+11. **Synthesise.** Group by design, population, exposure definition or result. Look for consistency, size of effect and quality.
+12. **State the gap** in one sentence, and classify why it exists (block D).
+
+## C. Researcher's checklist
+
+- [ ] Checked for existing systematic reviews and registered protocols
+- [ ] Search strategy written for at least one database and saved word for word
+- [ ] At least two databases searched (three or more for a systematic review)
+- [ ] Search dates, databases and hit counts recorded
+- [ ] Eligibility criteria written before screening
+- [ ] Extraction matrix completed for all included studies
+- [ ] Risk of bias assessed with a named tool for each design
+- [ ] Gap stated in one sentence and linked to evidence in the matrix
+- [ ] Variables, definitions and confounders used in earlier studies are listed for [Chapter 6](../part-ii/ch06-variables.qmd)
+- [ ] For a systematic review: protocol registered (PROSPERO) and PRISMA 2020 followed
+
+## D. Decision-making framework
+
+**Decision 1: Which review type?**
+
+| Review type | Purpose | Method | Typical time | Reporting guide |
+| --- | --- | --- | --- | --- |
+| Narrative (background) | Introduce a topic for a proposal or paper | Flexible, expert-led | Weeks | None formal |
+| Scoping | Map the size and nature of evidence; clarify concepts | Systematic search; no quality-weighted synthesis | 3–9 months | PRISMA-ScR ([Tricco et al., 2018](https://doi.org/10.7326/M18-0850)) |
+| Systematic | Answer a focused question with all relevant evidence | Pre-registered protocol, comprehensive search, dual screening, risk of bias, synthesis | 6–18 months | PRISMA 2020 ([Page et al., 2021](https://doi.org/10.1136/bmj.n71)) |
+| Meta-analysis | Pool effect sizes from a systematic review | Statistical pooling, heterogeneity, small-study effects | Add to systematic review | PRISMA 2020 |
+| Rapid | Inform an urgent decision | Streamlined systematic methods | 1–3 months | Cochrane rapid review methods |
+| Umbrella | Summarise several systematic reviews | Reviews as unit of analysis | 3–9 months | PRIOR |
+
+Choose scoping when the question is “what exists?” and systematic when it is “what is the effect or association?” ([Munn et al., 2018](https://doi.org/10.1186/s12874-018-0611-x)).
+
+**Decision 2: Which appraisal tool?**
+
+| Study design | Recommended tool |
+| --- | --- |
+| Randomised trial | RoB 2 ([Sterne et al., 2019](https://doi.org/10.1136/bmj.l4898)) |
+| Non-randomised study of an intervention | ROBINS-I ([Sterne et al., 2016](https://doi.org/10.1136/bmj.i4919)) |
+| Non-randomised study of an exposure | ROBINS-E |
+| Cohort and case-control (simpler option) | Newcastle–Ottawa Scale |
+| Diagnostic accuracy | QUADAS-2 ([Whiting et al., 2011](https://doi.org/10.7326/0003-4819-155-8-201110180-00009)) |
+| Prediction model (regression or AI) | PROBAST+AI ([Moons et al., 2025](https://doi.org/10.1136/bmj-2024-082505)) |
+| Systematic review | AMSTAR 2 ([Shea et al., 2017](https://doi.org/10.1136/bmj.j4008)) |
+| Economic evaluation | CHEC list or Drummond checklist |
+| Body of evidence (certainty) | GRADE ([Guyatt et al., 2008](https://doi.org/10.1136/bmj.39489.470347.AD)) |
+
+**Decision 3: What kind of gap is it?** A gap is stronger when you can say why it exists. Robinson and colleagues give four reasons ([Robinson et al., 2011](https://doi.org/10.1016/j.jclinepi.2011.06.009)).
+
+| Reason for gap | What it looks like | Example study that fills it |
+| --- | --- | --- |
+| Insufficient or imprecise information | Few studies, small samples, wide CIs | Larger study or pooled analysis |
+| Biased information | Studies have high risk of bias | Better design (e.g. stronger confounding control) |
+| Inconsistent results | Studies disagree without explanation | Study testing a possible effect modifier |
+| Not the right information | Wrong population, outcome, comparator or setting | Study in the missing population (e.g. low- and middle-income country) |
+
+A population gap alone (“no study in my country”) is weak unless you explain why results may differ there.
+
+## E. Practical examples
+
+**Literature extraction matrix (template).** Add one row per included study. The companion Workbook has a fillable version.
+
+| Author, year | Country, setting | Design | N | Population | Exposure / intervention and definition | Comparator | Outcome and definition | Confounders adjusted | Main effect (95% CI) | Risk of bias | Notes for my study |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |  |  |  |  |
+
+**Example search block (PubMed) for the diabetes case study:**
+
+```
+("Socioeconomic Factors"[Mesh] OR "Income"[Mesh] OR socioeconomic*[tiab]
+  OR income[tiab] OR poverty[tiab] OR deprivation[tiab] OR education*[tiab])
+AND
+("Diabetes Mellitus, Type 2"[Mesh] OR "type 2 diabet*"[tiab] OR T2DM[tiab])
+AND
+(prevalence[tiab] OR "Cross-Sectional Studies"[Mesh] OR survey*[tiab])
+```
+
+**Gap statements by field:**
+
+- **Epidemiology:** “Studies of income and diabetes in South Asia rely on single-city samples and do not separate income from education, so the independent role of each is unclear.” (not the right information)
+- **Health economics:** “Economic evaluations of community health worker programmes for hypertension use trial horizons of 1–2 years, so long-term cost-effectiveness is unknown.” (insufficient information)
+- **Health services:** “Readmission prediction models are rarely validated outside the hospital that built them.” (insufficient information)
+- **Machine learning:** “Most sepsis models report discrimination only; calibration and clinical utility are rarely assessed.” (biased or incomplete information)
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Searching one database with a few keywords | Time pressure | Use at least two databases and controlled vocabulary; ask a librarian to peer-review the search (PRESS) |
+| Summarising study by study (“Smith found…, Khan found…”) | Writing before synthesising | Synthesise by theme, design or result; use the matrix |
+| Counting significant vs non-significant studies (vote counting) | Easy to do | Compare effect sizes and CIs; a non-significant result is not evidence of no effect ([Altman and Bland, 1995](https://doi.org/10.1136/bmj.311.7003.485)) |
+| Ignoring study quality | Appraisal takes time | Use a design-specific tool; weight conclusions by quality |
+| Claiming “no study has ever…” | Incomplete search | Say “we found no study that…” and report the search |
+| Not using the literature to plan variables | Review done only for the introduction | Extract definitions, confounders and effect sizes for Chapters 5–6 |
+
+## G. Deliverables before moving to Chapter 3
+
+- Saved search strategy with dates, databases and hit counts
+- Completed literature extraction matrix
+- Risk of bias table
+- One-paragraph gap statement with its reason
+- List of variables, definitions, confounders and effect sizes from earlier studies (for framework, sample size and variable planning)
+- For systematic reviews: PROSPERO registration and PRISMA 2020 flow diagram

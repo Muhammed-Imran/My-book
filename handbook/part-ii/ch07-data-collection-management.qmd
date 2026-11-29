@@ -1,0 +1,130 @@
+---
+title: "Chapter 7. Developing a data collection and data management plan"
+---
+
+## A. Objective
+
+Collect accurate, complete and lawful data that match the variable dictionary, and store them so that they are secure, traceable and reusable — by you, your co-authors and future reviewers.
+
+## B. Step-by-step workflow
+
+1. **Choose data sources** for every variable in the dictionary: primary collection, routine records, registries, existing surveys or linked data (Decision 1).
+2. **Choose or adapt instruments.** Prefer validated questionnaires and scales. If translating, use forward translation, back-translation and cognitive testing ([Wild et al., 2005](https://doi.org/10.1111/j.1524-4733.2005.04054.x)).
+3. **Build the data capture tool** (paper or electronic case report form, survey app, extraction template). Put the variable dictionary inside it: names, labels, codes, ranges and skip rules.
+4. **Add validation rules at entry**: allowed ranges, required fields, date logic (e.g. discharge after admission).
+5. **Pilot** the tool on 10–30 participants or records. Fix unclear questions, missing options and timing problems.
+6. **Train data collectors** with a written manual; check agreement between collectors on a sample.
+7. **Secure approvals**: ethics committee, consent forms, data access agreements, and registration where required (Decision 3).
+8. **Write the data management plan (DMP)**: storage, access, backup, de-identification, version control, retention and sharing (block E template).
+9. **Collect data with ongoing quality control**: weekly completeness reports, range checks, double entry or source verification for a sample.
+10. **Lock the raw data**: save an untouched, read-only copy before any cleaning.
+
+## C. Researcher's checklist
+
+- [ ] Every dictionary variable has a source and a collection method
+- [ ] Instruments are validated for this population, or validation is planned
+- [ ] Data capture tool contains labels, codes, ranges and skip rules
+- [ ] Tool piloted and revised
+- [ ] Data collectors trained; inter-rater agreement checked
+- [ ] Ethics approval obtained; consent form approved (or waiver justified)
+- [ ] Data access and data sharing agreements signed for routine or third-party data
+- [ ] Study registered where required (trials, systematic reviews; recommended for observational studies)
+- [ ] Data management plan written and stored with the protocol
+- [ ] Personal identifiers stored separately from research data
+- [ ] Raw data saved read-only, with a date stamp, before any cleaning
+
+## D. Decision-making framework
+
+**Decision 1: Primary or secondary data?**
+
+| Factor | Primary data (you collect) | Secondary data (routine records, registries, surveys) |
+| --- | --- | --- |
+| Control over definitions | Full | None — you adapt to what exists |
+| Cost and time | High | Low to moderate |
+| Sample size | Limited | Often very large |
+| Confounder availability | Collect what the DAG needs | Often missing (e.g. smoking, income in claims) |
+| Data quality risks | Interviewer and recall bias | Coding errors, changing coding systems, missing records |
+| Reporting guideline | STROBE, CONSORT | STROBE + RECORD |
+| Best for | New questions, patient-reported outcomes, trials | Rare outcomes, long follow-up, policy evaluation, prediction |
+
+**Decision 2: Is my measurement good enough?** Check measurement properties for key variables ([Mokkink et al., 2010](https://doi.org/10.1016/j.jclinepi.2010.02.006)).
+
+| Property | Question | How to check |
+| --- | --- | --- |
+| Validity | Does it measure what it claims? | Compare with a reference standard; published validation studies |
+| Reliability | Does it give the same result when repeated? | Test–retest ICC; inter-rater kappa |
+| Internal consistency | Do scale items measure one construct? | Cronbach's alpha (with factor analysis) |
+| Responsiveness | Does it detect change over time? | Change scores in groups known to change |
+| Code-list validity (routine data) | Does the diagnosis code identify true cases? | Positive predictive value and sensitivity from validation studies |
+
+**Decision 3: Which approvals and registrations do I need?**
+
+| Study type | Ethics approval | Consent | Registration |
+| --- | --- | --- | --- |
+| Clinical trial | Required | Written informed consent | Required before first enrolment (e.g. ClinicalTrials.gov, ISRCTN, WHO ICTRP registries); protocol per SPIRIT 2025 |
+| Prospective observational | Required | Usually required | Recommended (e.g. OSF, ClinicalTrials.gov) |
+| Routine de-identified data | Usually required or formal exemption | Often waived by the ethics committee | Recommended; publish protocol or SAP |
+| Systematic review | Usually not required | Not applicable | PROSPERO recommended |
+| Prediction model | Depends on data source | As above | Recommended; protocol per TRIPOD+AI |
+
+Follow your national data protection law and institutional rules. Use de-identified data wherever possible.
+
+## E. Practical examples
+
+**Field-specific data collection points**
+
+| Field | Key data collection decisions |
+| --- | --- |
+| Epidemiology | Use survey modules with standard definitions (e.g. WHO STEPS for risk factors); record survey design variables (PSU, strata, weights) |
+| Health economics | Measure resource use (visits, drugs, admissions) and attach unit costs; choose micro-costing or gross costing; collect EQ-5D-5L at fixed time points for QALYs ([Herdman et al., 2011](https://doi.org/10.1007/s11136-011-9903-x)); record price year and currency |
+| Clinical | Standardise outcome assessment; blind assessors to treatment where possible; record adverse events with standard terms |
+| Health services | Define the index admission, readmission window and exclusions (planned readmissions, transfers) before extraction; document code lists |
+| Machine learning | Record data provenance, time stamps and labelling rules; plan train / validation / test splits by time or site before looking at outcomes; document the dataset ([Gebru et al., 2021](https://doi.org/10.1145/3458723)) |
+
+**Data management plan (template)**
+
+| Section | What to write |
+| --- | --- |
+| Data description | Sources, types, expected volume, file formats |
+| Collection and capture | Tools (e.g. REDCap — [Harris et al., 2009](https://doi.org/10.1016/j.jbi.2008.08.010)), validation rules, quality control |
+| Documentation | Variable dictionary, codebook, protocol, analysis log |
+| Storage and backup | Secure institutional server; encrypted; at least two backups in separate locations |
+| Access and security | Who can see identifiable data; role-based access; audit trail |
+| De-identification | Removal or coding of direct identifiers; key file stored separately |
+| Version control | Raw data read-only; dated versions of cleaned data; code in a version-controlled folder |
+| Retention and archiving | How long data are kept (follow institutional and funder rules) |
+| Sharing | What can be shared, under which conditions; aim for FAIR data ([Wilkinson et al., 2016](https://doi.org/10.1038/sdata.2016.18)) |
+| Responsibilities | Named data manager and principal investigator |
+
+**Stata: start every project the same way**
+
+```stata
+* Folder layout: /raw (read-only)  /derived  /do  /output  /docs
+cd "C:/projects/ses_diabetes"
+import delimited "raw/survey_2024.csv", clear varnames(1)
+label data "National survey 2024 - raw import, $S_DATE"
+notes: Imported from survey_2024.csv; no changes made.
+datasignature set              // fingerprint to detect later changes
+save "derived/survey_2024_raw.dta", replace
+codebook, compact              // first look at every variable
+```
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Collecting variables not in the dictionary, and missing ones that are | Tool built before the dictionary | Build the tool from the dictionary |
+| Free-text fields for structured data | Quick to design | Use coded options with “other, specify” |
+| No pilot | Time pressure | Pilot even a small sample; it saves months later |
+| Editing raw data by hand in Excel | Convenience | Keep raw data read-only; clean only with scripts |
+| Identifiers stored with research data | Simpler files | Separate the key file; restrict access |
+| Changing definitions mid-study without recording it | Practical problems in the field | Log every change with date and reason |
+| Registering a trial after recruitment starts | Unawareness | Register before first enrolment; journals require it |
+
+## G. Deliverables before moving to Chapter 8
+
+- Final data capture tool and data collection manual
+- Pilot report and revisions made
+- Ethics approval, consent documents, data access agreements, registration number
+- Data management plan
+- Read-only raw dataset with date stamp and data signature

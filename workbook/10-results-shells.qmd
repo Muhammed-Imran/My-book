@@ -1,0 +1,59 @@
+---
+title: "10. Results shells (Ch 15)"
+---
+
+Draft these empty tables with the SAP, so the analysis fills a plan rather than the plan following the results. Fill the numbers from code output only, never by retyping.
+
+**Table 1. Characteristics of the analysed sample by exposure group**
+
+| Characteristic | Overall (n = ) | Group 1 (n = ) | Group 2 (n = ) | Missing, n (%) |
+| --- | --- | --- | --- | --- |
+| Age, years, mean (SD) |  |  |  |  |
+| Female, n (%) |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+Observational studies: no p-values in Table 1. Trials: no baseline significance tests.
+
+**Table 2. Main results**
+
+| Outcome | Group 1: events / n (risk or mean) | Group 2: events / n (risk or mean) | Unadjusted effect (95% CI) | Adjusted effect (95% CI) | Absolute difference (95% CI) |
+| --- | --- | --- | --- | --- | --- |
+| Primary outcome |  |  |  |  |  |
+| Secondary outcome 1 |  |  |  |  |  |
+| Secondary outcome 2 |  |  |  |  |  |
+
+Footnote: *adjusted for \[list from the DAG\]; effect measure; method; survey weights or clustering.*
+
+**Table 3. Sensitivity analyses** (or show as a forest plot)
+
+| Analysis | Effect (95% CI) | Change from primary analysis | Conclusion holds? |
+| --- | --- | --- | --- |
+| Primary analysis |  | — | — |
+| Complete-case analysis |  |  |  |
+| Alternative outcome definition |  |  |  |
+| E-value (point estimate / CI limit) |  |  |  |
+|  |  |  |  |
+
+**Prediction studies: performance table**
+
+| Model | Data | C-statistic (95% CI) | Calibration slope | Calibration-in-the-large | Net benefit at threshold |
+| --- | --- | --- | --- | --- | --- |
+|  | Development (optimism-corrected) |  |  |  |  |
+|  | Validation |  |  |  |  |
+
+**Economic evaluations: base-case table**
+
+| Strategy | Mean cost | Mean QALYs | Incremental cost | Incremental QALYs | ICER | Probability cost-effective at threshold |
+| --- | --- | --- | --- | --- | --- | --- |
+| Comparator |  |  | — | — | — |  |
+| Intervention |  |  |  |  |  |  |
+
+**Interpreting the main result** ([Ch 15](../handbook/part-v/ch15-interpreting-results.qmd), CI-versus-MCID patterns)
+
+| Question | Answer |
+| --- | --- |
+| Where is the 95% CI relative to no effect and the MCID? (pattern A–E) |  |
+| One-sentence plain-language result, with numbers |  |
+| Absolute effect or NNT, where relevant |  |

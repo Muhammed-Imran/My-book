@@ -1,0 +1,58 @@
+---
+title: "2. Research question worksheet (Ch 1)"
+---
+
+**Step 1. The problem in three sentences**
+
+| Prompt | Your answer |
+| --- | --- |
+| What is the health problem and how big is it? |  |
+| What is not known, or not known for this population? |  |
+| Who will use the answer, and for what decision? |  |
+
+**Step 2. The aim type** (tick one; mixing them is the most common design error)
+
+- [ ] **Describe:** how common is something, in whom, and how is it changing?
+- [ ] **Predict:** who will have the outcome? (accuracy matters; causation does not)
+- [ ] **Explain:** what would happen if we changed something? (causal; needs a DAG)
+
+**Step 3. PICO / PECO**
+
+| Element | Your study | Example (hypothetical, Case study 1) |
+| --- | --- | --- |
+| Population |  | *Adults aged 30–79 in a national household survey* |
+| Intervention or Exposure |  | *Household income, lowest quintile* |
+| Comparator |  | *Highest income quintile* |
+| Outcome |  | *Type 2 diabetes (HbA1c ≥ 6.5%, fasting glucose ≥ 7.0 mmol/L, diagnosis or treatment)* |
+| Time frame |  | *At the time of the survey (cross-sectional)* |
+| Setting |  | *Urban and rural households, one country* |
+
+**Step 4. The estimand** (what number will answer the question?)
+
+| Component | Your study |
+| --- | --- |
+| Target population |  |
+| Exposure or treatment contrast |  |
+| Outcome and how it is measured |  |
+| Time point or follow-up period |  |
+| Summary measure (risk difference, risk ratio, mean difference, HR, C-statistic, ICER…) |  |
+| How intercurrent events are handled (death, switching, loss to follow-up) |  |
+
+**Write the question in one sentence:**
+
+> *Among \[population\], what is the \[summary measure\] of \[outcome\] at \[time\] comparing \[exposure\] with \[comparator\]?*
+
+**Step 5. FINER check**
+
+| Criterion | Question | Yes / No / Unsure | Notes |
+| --- | --- | --- | --- |
+| Feasible | Enough participants, data, time, money and skills? |  |  |
+| Interesting | Does it matter to clinicians, patients or policy makers? |  |  |
+| Novel | Does it add to what is known (see section 3)? |  |  |
+| Ethical | Can it be done without undue risk or privacy harm? |  |  |
+| Relevant | Will the answer change practice, policy or future research? |  |  |
+
+- [ ] Aim type chosen and written in the project card
+- [ ] PICO/PECO complete
+- [ ] Estimand written in one sentence
+- [ ] FINER check passed, or concerns noted with a plan

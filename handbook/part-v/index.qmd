@@ -1,0 +1,15 @@
+---
+title: "Part V — Reporting and publication"
+---
+
+Part V turns results into a paper that others can understand, trust, check and use. Good reporting is not decoration: incomplete or distorted reporting wastes the work of every earlier stage ([Chalmers and Glasziou, 2009](<https://doi.org/10.1016/S0140-6736(09)60329-9>)).
+
+
+
+## In this part
+
+- [Chapter 15. Interpreting and presenting results](ch15-interpreting-results.qmd)
+- [Chapter 16. Discussion, limitations and implications](ch16-discussion-limitations.qmd)
+- [Chapter 17. Scientific writing, reporting and publication](ch17-writing-reporting.qmd)
+- [Chapter 18. Reproducibility, transparency and ethics](ch18-reproducibility-ethics.qmd)
+- [References: Part V](references-part-v.qmd)

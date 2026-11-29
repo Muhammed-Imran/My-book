@@ -1,0 +1,130 @@
+---
+title: "Chapter 17. Scientific writing, reporting and publication"
+---
+
+## A. Objective
+
+Write a clear, complete paper that follows the right reporting guideline, choose a suitable journal, and get through peer review — so that the work is published, findable and usable.
+
+## B. Step-by-step workflow
+
+1. **Identify the reporting guideline** for your design (Decision 1) and download its checklist and flow diagram.
+2. **Choose a target journal** early (Decision 3) and read its author instructions, word limits and data policy.
+3. **Prepare tables and figures first** — they carry the results.
+4. **Write Methods and Results** next, following the guideline item by item.
+5. **Write the Introduction** (gap and aim) and **Discussion** ([Chapter 16](ch16-discussion-limitations.qmd)).
+6. **Write the Abstract and Title last**, so they match the final results exactly.
+7. **Agree authorship and contributions** (Decision 4); collect conflict-of-interest and funding statements.
+8. **Complete the guideline checklist** with page or line numbers; prepare data-sharing and AI-use statements.
+9. **Internal review**: all co-authors read and approve; ideally a colleague outside the team reads it cold.
+10. **Submit** (consider a preprint, e.g. on medRxiv, if the journal allows).
+11. **Respond to peer review** point by point (Decision 5).
+
+## C. Researcher's checklist
+
+- [ ] Reporting guideline checklist completed with locations
+- [ ] Flow diagram included (CONSORT, STROBE, PRISMA, STARD)
+- [ ] Title states the design; abstract is structured and matches the results
+- [ ] Registration number and protocol / SAP access given where applicable
+- [ ] All authors meet ICMJE criteria; contributions stated (e.g. CRediT roles)
+- [ ] Funding, conflicts of interest, data sharing and AI-use statements included
+- [ ] Word count, reference style and figure requirements match the journal
+- [ ] Journal checked against predatory-journal warning signs
+- [ ] Response to reviewers addresses every comment
+
+## D. Decision-making framework
+
+**Decision 1: Which reporting guideline?** Find all guidelines and extensions in the [EQUATOR Network library](https://www.equator-network.org).
+
+![**Choose the guideline from your study design, then add its extensions.** Reporting-guideline selector · 8 designs.](../../images/fig-26-guideline-selector.png){fig-alt="Choose the guideline from your study design, then add its extensions" .lightbox}
+
+Start from what you did, not from what the journal is called. Most papers need one main guideline plus one or two extensions.
+
+| Guideline | Applies to | Reference |
+| --- | --- | --- |
+| STROBE | Cohort, case-control and cross-sectional studies | [von Elm et al., 2007](<https://doi.org/10.1016/S0140-6736(07)61602-X>) |
+| RECORD | Observational studies using routinely collected data (adds to STROBE) | [Benchimol et al., 2015](https://doi.org/10.1371/journal.pmed.1001885) |
+| TARGET | Observational studies emulating a target trial | [Cashin et al., 2025](https://pubmed.ncbi.nlm.nih.gov/40903028/) |
+| CONSORT 2025 | Reports of randomised trials | [Hopewell et al., 2025](https://doi.org/10.1136/bmj-2024-081123) |
+| SPIRIT 2025 | Protocols of randomised trials | [Chan et al., 2025](https://doi.org/10.1136/bmj-2024-081477) |
+| PRISMA 2020 | Systematic reviews and meta-analyses | [Page et al., 2021](https://doi.org/10.1136/bmj.n71) |
+| STARD 2015 | Diagnostic accuracy studies | [Bossuyt et al., 2015](https://doi.org/10.1136/bmj.h5527) |
+| TRIPOD+AI | Development or validation of prediction models (regression or machine learning) | [Collins et al., 2024](https://doi.org/10.1136/bmj-2023-078378) |
+| PROBAST+AI | **Appraising** risk of bias of prediction model studies (not a reporting guideline) | [Moons et al., 2025](https://doi.org/10.1136/bmj-2024-082505) |
+| CHEERS 2022 | Health economic evaluations | [Husereau et al., 2022](https://doi.org/10.1136/bmj-2021-067975) |
+| SAMPL | Statistical methods and results in any article | [Lang and Altman, 2015](https://doi.org/10.1016/j.ijnurstu.2014.09.006) |
+| SQUIRE 2.0 | Quality improvement studies | [Ogrinc et al., 2016](https://doi.org/10.1136/bmjqs-2015-004411) |
+| COREQ / SRQR | Qualitative research | [Tong et al., 2007](https://doi.org/10.1093/intqhc/mzm042); [O'Brien et al., 2014](https://doi.org/10.1097/ACM.0000000000000388) |
+| TIDieR | Describing any intervention so it can be replicated | [Hoffmann et al., 2014](https://doi.org/10.1136/bmj.g1687) |
+
+Reporting guidelines say **what to report**, not how to design a study. Use design and appraisal tools (Chapters 2 and 4) for that.
+
+**Decision 2: What goes in each section?**
+
+| Section | Purpose | Must contain | Common pitfall |
+| --- | --- | --- | --- |
+| Title | Identify topic and design | Population, exposure/intervention, outcome, design | Results-claiming or vague titles |
+| Abstract | Stand-alone summary | Structured: background, methods, results (with numbers and CIs), conclusions | Numbers that differ from the main text; spin |
+| Introduction | Why the study was needed | Problem, what is known, the specific gap, the aim | Long literature reviews |
+| Methods | Allow replication and appraisal | Design, setting, participants, variables, data sources, bias, sample size, statistical methods, ethics | Missing details on missing data, model building, deviations |
+| Results | Report what was found | Participant flow, characteristics, main results, secondary and sensitivity results | Interpretation in the results; selective reporting |
+| Discussion | Interpret | Structured ([Chapter 16](ch16-discussion-limitations.qmd)) | New results; over-claiming |
+| Declarations | Transparency | Funding, conflicts, data and code availability, registration, ethics, contributions, AI use | Missing or vague statements |
+
+**Decision 3: Which journal?**
+
+| Criterion | Questions |
+| --- | --- |
+| Scope and audience | Do the journal's readers act on this kind of result? |
+| Indexing | Is it indexed in MEDLINE, Scopus or Web of Science? |
+| Access and cost | Open access? Article processing charge? Waivers? |
+| Policies | Preprints allowed? Data-sharing and registration requirements? |
+| Speed and acceptance | Typical time to decision; recent similar papers |
+| Legitimacy | Clear peer-review process, editors named, contact details, no guaranteed acceptance or aggressive invitations — predatory journals lack these ([Grudniewicz et al., 2019](https://doi.org/10.1038/d41586-019-03759-y)) |
+
+**Decision 4: Who is an author, and how is AI use declared?** The ICMJE Recommendations (updated January 2026, with a dedicated section on artificial intelligence) define authorship by four criteria, all of which must be met: (1) substantial contribution to conception or design, or to data acquisition, analysis or interpretation; (2) drafting or critically revising the work; (3) approving the final version; (4) agreeing to be accountable for the work ([ICMJE](https://www.icmje.org/recommendations/)). Others are acknowledged. AI tools cannot be authors; describe any AI use in writing, analysis or image creation where the journal asks (methods or acknowledgements), and check every AI-assisted statement and reference yourself. Contributions can be described with the CRediT taxonomy (14 roles).
+
+**Decision 5: How should I respond to peer review?**
+
+| Reviewer comment | Response | Change in manuscript |
+| --- | --- | --- |
+| Quote the comment exactly | Thank briefly; answer directly; give evidence or reasons when you disagree | Page and line numbers, with the new text quoted |
+
+Respond to every point, politely and specifically. If you disagree, explain why with evidence; offer a sensitivity analysis or added limitation where reasonable. Never change the primary analysis to please a reviewer without labelling it as a post hoc change.
+
+## E. Practical examples
+
+**Titles**
+
+| Weak | Better |
+| --- | --- |
+| “Poverty and diabetes” | “Household income and prevalence of type 2 diabetes among adults aged 30–79: a nationally representative cross-sectional survey” |
+| “A new AI tool reduces readmissions” | “Development and temporal validation of a model to predict 30-day readmission at hospital discharge: a retrospective cohort study” |
+
+**Structured abstract (Case study 1, hypothetical results)**
+
+> **Objective:** To estimate the association between household income and type 2 diabetes prevalence among adults aged 30–79. **Design:** Cross-sectional analysis of a nationally representative household survey. **Participants:** 1,694 adults with HbA1c measured. **Main outcome:** Diabetes (HbA1c ≥ 6.5%, fasting glucose ≥ 7.0 mmol/L, diagnosis or treatment). **Results:** Adjusted prevalence was 12.6% in the lowest and 8.9% in the highest income quintile (prevalence ratio 1.42, 95% CI 1.05 to 1.92). Results were similar in sensitivity analyses. **Conclusions:** Lower income was associated with higher diabetes prevalence independent of education and residence. Longitudinal studies are needed to establish temporal order.
+
+**Response to a reviewer (example)**
+
+| Comment | Response | Change |
+| --- | --- | --- |
+| “Why not adjust for BMI?” | BMI lies on the pathway between income and diabetes (mediator); adjusting would estimate a direct effect, not the total association. We now report a mediation analysis as an exploratory result. | Methods p. 7, lines 140–146; Results p. 11; DAG in Supplementary Figure S1 |
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| No reporting guideline used | Key information missing | Reviewers ask for basic details | Complete the checklist before submission |
+| Abstract does not match results | Misleads readers who read only the abstract | Different numbers or stronger claims | Write abstract last; cross-check numbers |
+| Gift or ghost authorship | Unethical; accountability unclear | Authors who did not meet criteria; uncredited writers | Apply ICMJE criteria; acknowledge others |
+| Submitting to a predatory journal | Work is not properly reviewed or indexed | Guaranteed fast acceptance; unclear peer review | Check legitimacy (Decision 3) |
+| Defensive or incomplete replies to reviewers | Rejection or delay | Comments left unanswered | Point-by-point responses with changes shown |
+| Undeclared AI use | Breaches journal policy; errors go unchecked | AI-generated text or references not verified | Declare use; verify all content and citations |
+
+## G. Deliverables before moving to Chapter 18
+
+- Complete manuscript with title page, structured abstract, main text, tables, figures and supplement
+- Completed reporting-guideline checklist and flow diagram
+- Authorship, contribution, funding, conflict-of-interest, data-sharing and AI-use statements
+- Cover letter and list of suggested reviewers (if requested)

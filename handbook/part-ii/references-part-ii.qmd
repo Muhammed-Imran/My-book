@@ -1,0 +1,36 @@
+---
+title: "References: Part II"
+---
+
+Numbering continues from Part I. Stata commands are documented in the Stata Power, Precision, and Sample-Size Reference Manual ([stata.com](https://www.stata.com/manuals/pss-2power.pdf)) and the built-in help files.
+
+## Sampling and sample size
+
+44. Riley RD, Ensor J, Snell KIE, et al. Calculating the sample size required for developing a clinical prediction model. *BMJ*. 2020;368:m441. [doi:10.1136/bmj.m441](https://doi.org/10.1136/bmj.m441)
+45. Riley RD, Snell KIE, Archer L, et al. Evaluation of clinical prediction models (part 3): calculating the sample size required for an external validation study. *BMJ*. 2024;384:e074821. [doi:10.1136/bmj-2023-074821](https://doi.org/10.1136/bmj-2023-074821)
+46. van Smeden M, Moons KGM, de Groot JAH, et al. Sample size for binary logistic prediction models: beyond events per variable criteria. *Stat Methods Med Res*. 2019;28(8):2455–2474. [doi:10.1177/0962280218784726](https://doi.org/10.1177/0962280218784726)
+47. Ensor J. PMSAMPSIZE: Stata module to calculate the minimum sample size required for developing a multivariable prediction model. Statistical Software Components S458569, Boston College; revised 2023. [RePEc](https://ideas.repec.org/c/boc/bocode/s458569.html)
+
+## Variable roles, selection and coding
+
+48. VanderWeele TJ. Principles of confounder selection. *Eur J Epidemiol*. 2019;34(3):211–219. [doi:10.1007/s10654-019-00494-6](https://doi.org/10.1007/s10654-019-00494-6)
+49. VanderWeele TJ. On the distinction between interaction and effect modification. *Epidemiology*. 2009;20(6):863–871. [doi:10.1097/EDE.0b013e3181ba333c](https://doi.org/10.1097/EDE.0b013e3181ba333c)
+50. Schisterman EF, Cole SR, Platt RW. Overadjustment bias and unnecessary adjustment in epidemiologic studies. *Epidemiology*. 2009;20(4):488–495. [doi:10.1097/EDE.0b013e3181a819a1](https://doi.org/10.1097/EDE.0b013e3181a819a1)
+51. Cole SR, Platt RW, Schisterman EF, et al. Illustrating bias due to conditioning on a collider. *Int J Epidemiol*. 2010;39(2):417–420. [doi:10.1093/ije/dyp334](https://doi.org/10.1093/ije/dyp334)
+52. Hernández-Díaz S, Schisterman EF, Hernán MA. The birth weight “paradox” uncovered? *Am J Epidemiol*. 2006;164(11):1115–1120. [doi:10.1093/aje/kwj275](https://doi.org/10.1093/aje/kwj275)
+53. Myers JA, Rassen JA, Gagne JJ, et al. Effects of adjusting for instrumental variables on bias and precision of effect estimates. *Am J Epidemiol*. 2011;174(11):1213–1222. [doi:10.1093/aje/kwr364](https://doi.org/10.1093/aje/kwr364)
+54. Heinze G, Wallisch C, Dunkler D. Variable selection — a review and recommendations for the practicing statistician. *Biom J*. 2018;60(3):431–449. [doi:10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067)
+55. Altman DG, Royston P. The cost of dichotomising continuous variables. *BMJ*. 2006;332:1080. [doi:10.1136/bmj.332.7549.1080](https://doi.org/10.1136/bmj.332.7549.1080)
+
+## Data collection, measurement and management
+
+56. Wild D, Grove A, Martin M, et al. Principles of good practice for the translation and cultural adaptation process for patient-reported outcomes (PRO) measures: report of the ISPOR Task Force for Translation and Cultural Adaptation. *Value Health*. 2005;8(2):94–104. [doi:10.1111/j.1524-4733.2005.04054.x](https://doi.org/10.1111/j.1524-4733.2005.04054.x)
+57. Mokkink LB, Terwee CB, Patrick DL, et al. The COSMIN study reached international consensus on taxonomy, terminology, and definitions of measurement properties for health-related patient-reported outcomes. *J Clin Epidemiol*. 2010;63(7):737–745. [doi:10.1016/j.jclinepi.2010.02.006](https://doi.org/10.1016/j.jclinepi.2010.02.006)
+58. Herdman M, Gudex C, Lloyd A, et al. Development and preliminary testing of the new five-level version of EQ-5D (EQ-5D-5L). *Qual Life Res*. 2011;20(10):1727–1736. [doi:10.1007/s11136-011-9903-x](https://doi.org/10.1007/s11136-011-9903-x)
+59. Harris PA, Taylor R, Thielke R, et al. Research electronic data capture (REDCap) — a metadata-driven methodology and workflow process for providing translational research informatics support. *J Biomed Inform*. 2009;42(2):377–381. [doi:10.1016/j.jbi.2008.08.010](https://doi.org/10.1016/j.jbi.2008.08.010)
+60. Wilkinson MD, Dumontier M, Aalbersberg IJ, et al. The FAIR Guiding Principles for scientific data management and stewardship. *Sci Data*. 2016;3:160018. [doi:10.1038/sdata.2016.18](https://doi.org/10.1038/sdata.2016.18)
+61. Gebru T, Morgenstern J, Vecchione B, et al. Datasheets for datasets. *Commun ACM*. 2021;64(12):86–92. [doi:10.1145/3458723](https://doi.org/10.1145/3458723)
+
+## Exploratory analysis and Table 1
+
+62. Altman DG. Comparability of randomised groups. *J R Stat Soc Ser D (The Statistician)*. 1985;34(1):125–136. [doi:10.2307/2987510](https://doi.org/10.2307/2987510)

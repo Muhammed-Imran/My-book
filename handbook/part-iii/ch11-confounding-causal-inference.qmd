@@ -1,0 +1,149 @@
+---
+title: "Chapter 11. Confounding, bias and causal inference"
+---
+
+## A. Objective
+
+State exactly which causal effect you want, show which assumptions are needed to estimate it from your data, protect against the main biases by design, and be honest about the bias that remains.
+
+## B. Step-by-step workflow
+
+1. **State the causal question and the estimand**: population, contrast (treatment strategies), outcome, time horizon and effect scale (Decision 1).
+2. **Write the target trial** — even for observational data (Decision 4).
+3. **Draw the DAG** with measured and unmeasured variables (Chapters 3 and 6).
+4. **Check the identification conditions**: exchangeability, positivity, consistency (Decision 2).
+5. **List the likely biases** — confounding, selection, information — with their expected direction (Decision 3).
+6. **Remove bias by design first**: new-user, active-comparator designs; aligned time zero; population-based sampling; validated measures.
+7. **Choose the estimator** that matches the estimand and the data (Decision 5).
+8. **Add negative controls** where possible: an outcome the exposure cannot cause, or an exposure that cannot cause the outcome ([Lipsitch et al., 2010](https://doi.org/10.1097/EDE.0b013e3181d61eeb)).
+9. **Plan quantitative sensitivity analyses** for the bias that remains ([Chapter 14](ch14-sensitivity-robustness.qmd)).
+10. **Report the assumptions explicitly** and use causal language only to the degree they are credible.
+
+## C. Researcher's checklist
+
+- [ ] Estimand written in words (who, which contrast, which outcome, when, which scale)
+- [ ] Target trial specified (seven components)
+- [ ] Time zero aligns eligibility, treatment assignment and start of follow-up
+- [ ] DAG includes unmeasured confounders
+- [ ] Exchangeability, positivity and consistency each discussed
+- [ ] Each likely bias listed with expected direction and a plan
+- [ ] Comparator is an active alternative where possible
+- [ ] Estimator matches the estimand (e.g. ATE vs ATT)
+- [ ] Negative control outcome or exposure considered
+- [ ] Sensitivity analysis for unmeasured confounding planned
+
+## D. Decision-making framework
+
+**Decision 1: Which causal effect (estimand)?**
+
+| Estimand | Question it answers | Typical use |
+| --- | --- | --- |
+| Average treatment effect (ATE) | What if everyone were treated vs no one? | Population policy |
+| Average treatment effect in the treated (ATT) | What did treatment do for those who received it? | Evaluating an existing programme |
+| Conditional average treatment effect (CATE) | How does the effect vary by characteristics? | Targeting treatment |
+| Intention-to-treat effect | Effect of being assigned to a strategy | Trials, pragmatic policy questions |
+| Per-protocol effect | Effect of following the strategy as specified | Patient and clinician decisions; needs adjustment for adherence |
+| Natural direct and indirect effects | How much of the effect goes through a mediator? | Mechanisms (mediation analysis) |
+
+Also choose the **scale**: risk difference (public health impact, NNT) or risk ratio (relative effect). For trials, the ICH E9(R1) addendum (2019) requires each estimand to say how intercurrent events such as treatment switching or death are handled.
+
+**Decision 2: Are the identification conditions plausible?** These three conditions let observational data stand in for a randomised experiment ([Hernán and Robins, 2020](https://miguelhernan.org/whatifbook)).
+
+| Condition | Meaning | How to support it | Red flags |
+| --- | --- | --- | --- |
+| Exchangeability (no unmeasured confounding) | Treated and untreated groups are comparable once the adjustment set is accounted for | DAG-based adjustment; active comparator; rich confounder data; negative controls | Key confounders unmeasured (e.g. frailty, smoking in claims data) |
+| Positivity | Every type of person has a real chance of each treatment | Overlap plots; restrict to people eligible for both options | Propensity scores near 0 or 1; extreme weights |
+| Consistency (well-defined intervention) | The treatment is specific enough that “being treated” means one thing | Define dose, timing, duration; specify the strategy | Vague exposures (“obesity”, “income”) without a defined intervention |
+| No interference | One person's treatment does not affect another's outcome | Cluster-level analysis when spillover is likely | Vaccines, infectious disease, peer effects |
+
+For exposures such as income or BMI, there is no single well-defined intervention. Frame the question as an association, or specify a hypothetical intervention (e.g. a cash transfer of a stated amount).
+
+**Decision 3: Which biases threaten my study?** All bias has one of three structures ([Hernán et al., 2004](https://doi.org/10.1097/01.ede.0000135174.63482.43); [Hernán and Cole, 2009](https://doi.org/10.1093/aje/kwp293)):
+
+![**Every bias is confounding, selection or measurement error.** Three structures of bias · small DAGs.](../../images/fig-14-bias-structures.png){fig-alt="Every bias is confounding, selection or measurement error" .lightbox}
+
+| Bias | Structure | Health example | Usual direction | Prevention or analysis |
+| --- | --- | --- | --- | --- |
+| Confounding by indication | Confounding | Sicker patients get the drug, so it looks harmful | Toward harm | Active comparator; adjust for severity; target trial |
+| Healthy-user / adherer effect | Confounding | Statin users also exercise and attend screening | Toward benefit | Active comparator; negative control outcomes |
+| Residual confounding | Confounding | Income–diabetes association partly due to unmeasured diet | Either | Better measures; E-values; quantitative bias analysis |
+| Time-varying confounding affected by treatment | Confounding | CD4 count affects and is affected by antiretroviral therapy | Either | g-methods (Decision 5) |
+| Loss to follow-up (informative censoring) | Selection | Sicker people leave the cohort | Either | Retention; inverse-probability-of-censoring weights |
+| Collider stratification / Berkson's bias | Selection | Hospital-only samples link two diseases that cause admission | Either | Population-based samples; avoid conditioning on colliders |
+| Prevalent-user bias | Selection | Current users are “survivors” of early side effects | Toward benefit | New-user design |
+| Immortal time bias | Selection / misclassified time | Time before treatment start counted as treated | Toward benefit | Align time zero; target trial emulation ([Hernán et al., 2016](https://doi.org/10.1016/j.jclinepi.2016.04.014)) |
+| Non-differential misclassification | Information | Self-reported physical activity measured poorly in everyone | Often toward the null for a binary exposure, but not guaranteed | Validated tools; validation sub-study; bias analysis |
+| Differential misclassification (recall bias) | Information | Mothers of affected babies recall exposures more fully | Either, often away from null | Records-based exposure; blinding to outcome |
+| Detection (surveillance) bias | Information | Exposed people are tested more often | Toward harm | Same follow-up for all; objective outcomes |
+| Reverse causation / protopathic bias | Temporality | Early disease lowers income, or prompts the drug | Either | Lag exposure; exclude early events; longitudinal design |
+
+**Decision 4: Specify the target trial.** Write the protocol of the trial you would run, then emulate each part ([Hernán and Robins, 2016](https://doi.org/10.1093/aje/kwv254)). Report it using the TARGET guideline ([Cashin et al., 2025](https://pubmed.ncbi.nlm.nih.gov/40903028/)).
+
+| Component | Target trial (ideal) | Emulation (example: statins in adults 75+, electronic health records) |
+| --- | --- | --- |
+| Eligibility | Age 75+, no cardiovascular disease, no statin in past year | Same, applied using records up to time zero |
+| Treatment strategies | Start a statin now vs do not start | Statin prescription within the eligibility month vs none |
+| Assignment | Random | Assumed random given baseline confounders (age, sex, LDL, BP, diabetes, smoking, frailty, healthcare use) |
+| Time zero | Randomisation | The month eligibility is met (sequential trials if eligible many times) |
+| Follow-up | Until event, death, loss or 5 years | Same; censor at loss of registration |
+| Outcome | Major cardiovascular events | Validated code list for MI, stroke, cardiovascular death |
+| Causal contrast | Intention-to-treat and per-protocol | Observational analogue of ITT; per-protocol with censoring at deviation and inverse-probability weights |
+
+**Decision 5: Which estimator?**
+
+| Estimator | Handles | Stata |
+| --- | --- | --- |
+| Outcome regression + standardisation | Baseline confounding; gives marginal effects | `teffects ra`; `margins` after the model |
+| Inverse-probability weighting (IPW) | Baseline confounding; informative censoring | `teffects ipw`; `stteffects ipw` (survival) |
+| Doubly robust (AIPW, IPWRA) | Valid if either the outcome or the treatment model is right | `teffects aipw`, `teffects ipwra`, `stteffects ipwra` |
+| Marginal structural models | Time-varying confounding affected by past treatment | Time-varying IPW weights, then weighted regression |
+| Parametric g-formula | Time-varying treatments and confounders; complex strategies | User-written `gformula` (SSC) |
+| Causal mediation | Natural direct and indirect effects | `mediate` (Stata 18+) |
+| DiD, IV, ITS, RD | Unmeasured confounding under design-specific assumptions | [Chapter 10](ch10-regression-advanced-methods.qmd) cards 10.13–10.15 |
+
+**Judging causation overall.** Bradford Hill's viewpoints (strength, consistency, specificity, temporality, gradient, plausibility, coherence, experiment, analogy) are aids to judgement, not a checklist; only temporality is essential ([Hill, 1965](https://doi.org/10.1177/003591576505800503)). Stronger still is **triangulation**: getting consistent answers from designs with different, unrelated sources of bias ([Lawlor et al., 2016](https://doi.org/10.1093/ije/dyw314)).
+
+## E. Practical examples
+
+| Field | Causal question | Main threats | Design and analysis response |
+| --- | --- | --- | --- |
+| Epidemiology | Does low income raise diabetes risk? | Reverse causation (diabetes lowers earnings); residual confounding; ill-defined intervention | Longitudinal data with income measured years before; frame as association or as a defined cash-transfer intervention; E-value |
+| Health economics | Does insurance reduce out-of-pocket spending? | Adverse selection (sicker people enrol) = confounding | Panel FE, DiD around a policy change, or IV (eligibility rules) |
+| Clinical | Do statins prevent events in adults 75+? | Healthy-user effect, confounding by indication, immortal time | Target trial emulation, new users, active comparator, negative control outcome (e.g. hip fracture) |
+| Health services | Does a discharge programme reduce readmission? | Selection into the programme; death as a competing event | Propensity weighting; cumulative incidence with death as competing risk |
+| Machine learning | Does a model's top-ranked feature cause the outcome? | Prediction models are not causal; shortcut learning | Do not interpret features causally; answer causal questions with causal designs |
+
+**Stata: standardised and weighted estimates (survival outcome)**
+
+```stata
+stset fu_years, failure(mace) id(id)
+* IPW: treatment model, then censoring model
+stteffects ipw (statin age_s* i.female i.diab c.ldl i.frail) ///
+               (age_s* i.female i.diab c.ldl i.frail)
+* Doubly robust alternative
+stteffects ipwra (age_s* i.female i.diab c.ldl i.frail, weibull) ///
+                 (statin age_s* i.female i.diab c.ldl i.frail)
+* Mediation (Stata 18+): income -> BMI -> diabetes
+mediate (diabetes age_s* i.female i.educ, logit) (bmi age_s* i.female i.educ) (inc_low)
+```
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Treating correlation as causation | Confounding, reverse causation and selection can create associations | Causal verbs with no causal design | Name the estimand; use causal methods; state assumptions |
+| Hiding a causal aim behind “association” | Methods and interpretation become muddled | Discussion makes recommendations from “associations” | Say the aim is causal and justify the assumptions |
+| Adjusting for mediators or colliders | Overadjustment or collider bias | Post-exposure variables in the model | DAG-based adjustment set |
+| Misaligned time zero | Immortal time and selection bias | Exposure defined using future information | Target trial emulation |
+| Assuming non-differential error always biases toward the null | Not true for non-binary exposures, dependent errors or small samples | “Our estimate is conservative” | Quantitative bias analysis |
+| Ignoring positivity | Extrapolation to people who never get treated | Extreme weights; no overlap | Restrict population; overlap weights |
+| Standard regression for time-varying confounding affected by treatment | Blocks part of the effect and opens collider paths | Time-updated covariates in a Cox model | g-methods |
+
+## G. Deliverables before moving to Chapter 12
+
+- Estimand statement for each causal aim
+- Target trial specification table
+- Final DAG and assumption appraisal (exchangeability, positivity, consistency)
+- Bias table with expected direction and mitigation
+- Chosen estimator and negative-control plan
+- List of sensitivity analyses for [Chapter 14](ch14-sensitivity-robustness.qmd)

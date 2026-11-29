@@ -1,0 +1,64 @@
+---
+title: "8. Data management plan and cleaning log (Ch 7–8)"
+---
+
+**Data management plan**
+
+| Item | Plan |
+| --- | --- |
+| Data sources and how they are obtained (collection tool, extract, data-use agreement) |  |
+| Data collection tool and version (e.g. REDCap, KoboToolbox, paper CRF) |  |
+| Quality control during collection (range checks, double entry, audits) |  |
+| Personal identifiers: removed, pseudonymised or stored separately? |  |
+| Storage location and access control |  |
+| Backup routine |  |
+| Linkage (which datasets, linking key, who links) |  |
+| Retention period and destruction date |  |
+| Data protection law and agreement that apply |  |
+
+**Measurement quality** (one row per key instrument or measure)
+
+| Measure | Instrument and version | Reliability evidence | Validity evidence | Training or calibration done |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+**Participant flow counts** (feeds the flow diagram)
+
+| Step | n remaining | n excluded | Reason |
+| --- | --- | --- | --- |
+| Records received |  |  |  |
+| After removing duplicates |  |  |  |
+| After eligibility criteria |  |  |  |
+| With outcome data |  |  |  |
+| Analysed (complete case) |  |  |  |
+| Analysed (after imputation) |  |  |  |
+
+**Cleaning log** (every change is made in code; this table records why)
+
+| Date | Variable | Problem found | How found (check or command) | Action taken | Records affected | Do-file and line | By |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+
+**Exploratory analysis checklist** (do these before any outcome model)
+
+- [ ] `codebook` and `summarize, detail` reviewed for every variable
+- [ ] `duplicates report` on the ID variable: no unexpected duplicates
+- [ ] Ranges and impossible values checked against the variable dictionary
+- [ ] Cross-checks between related variables (e.g. pregnant men, death before admission)
+- [ ] Missing data described by variable and by key groups (`misstable summarize`, `misstable patterns`)
+- [ ] Distributions plotted for continuous variables (histograms, box plots)
+- [ ] Table 1 drafted by exposure group, without p-values in observational studies
+- [ ] Outcome distribution checked only to choose the model family, not to choose covariates
+- [ ] Analysis file saved with `datasignature set` and date
+
+| Data lock | Entry |
+| --- | --- |
+| Analysis file name and location |  |
+| Number of records and variables |  |
+| `datasignature` result |  |
+| Locked by and date |  |

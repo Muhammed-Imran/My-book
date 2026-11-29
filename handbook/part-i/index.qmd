@@ -1,0 +1,15 @@
+---
+title: "Part I — Research foundations"
+---
+
+Part I turns an idea into a clear question, a gap backed by evidence, a model of how the world works, and a design that can answer the question. Most fatal flaws in published studies start here, not in the statistics.
+
+
+
+## In this part
+
+- [Chapter 1. Identifying a research problem and developing research questions](ch01-research-questions.qmd)
+- [Chapter 2. Conducting a literature review and identifying research gaps](ch02-literature-review.qmd)
+- [Chapter 3. Developing conceptual frameworks, theoretical models and hypotheses](ch03-frameworks-hypotheses.qmd)
+- [Chapter 4. Selecting an appropriate study design](ch04-study-design.qmd)
+- [References: front matter and Part I](references-front-matter-and-part-i.qmd)

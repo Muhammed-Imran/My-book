@@ -1,0 +1,390 @@
+---
+title: "Chapter 10. Selecting regression models and advanced analytical methods"
+---
+
+## A. Objective
+
+Choose a model that fits the outcome, respects the data structure and answers the question — then build it in a way that matches the goal (explaining, predicting or estimating a causal effect) and report results people can act on.
+
+## B. Step-by-step workflow
+
+1. **Name the goal** (association, prediction, causal effect) and the **estimand** — the exact quantity you want, e.g. “the adjusted risk difference in 30-day readmission between programme and usual care”.
+2. **Pick the base model from the outcome type** (Decision 1).
+3. **Add what the data structure requires**: clustering, repeated measures, survey design, time-to-event, or a causal design (Decision 1).
+4. **Choose the covariates by goal** ([Chapter 6](../part-ii/ch06-variables.qmd)): DAG for causal and association aims; pre-specified predictors for prediction.
+5. **Choose the functional form**: keep continuous variables continuous; use splines or fractional polynomials for non-linear effects; add only pre-specified interactions.
+6. **Check the number of parameters against the sample size** ([Chapter 5](../part-ii/ch05-population-sampling.qmd)).
+7. **Choose the standard errors**: model-based, robust, clustered or survey-based (Decision 5).
+8. **Fit the model and run diagnostics** ([Chapter 13](ch13-diagnostics-validation.qmd)).
+9. **Translate coefficients into meaningful effects**: absolute risks and differences with `margins`, not just odds ratios (Decisions 2–3).
+10. **Report** following the SAP; label any change as a deviation.
+
+## C. Researcher's checklist
+
+- [ ] Goal and estimand are stated in words
+- [ ] Base model matches the outcome type
+- [ ] Clustering, repeated measures, survey design or censoring are handled
+- [ ] Covariates follow the DAG (causal) or a pre-specified list (prediction)
+- [ ] Non-linearity handled with splines or fractional polynomials where plausible
+- [ ] Number of parameters is within sample-size limits
+- [ ] Standard-error type matches the data structure
+- [ ] Effects reported on a meaningful scale, including absolute measures
+- [ ] Diagnostics planned ([Chapter 13](ch13-diagnostics-validation.qmd))
+
+## D. Decision-making framework
+
+**Decision 1: Which model? Start from the outcome, then add for structure and design.**
+
+![**Pick the base model from the outcome, then add what the data and design need.** Regression model map · 6 outcome types, 6 extensions.](../../images/fig-12-model-map.png){fig-alt="Pick the base model from the outcome, then add what the data and design need" .lightbox}
+
+The extensions combine: a cluster-randomised trial with a binary outcome uses mixed-effects logistic regression (`melogit`) or GEE; a survey-based expenditure study uses `svy: glm` with a gamma family and log link.
+
+**Decision 2: How do I interpret the coefficient?**
+
+| Model | Coefficient | Usually reported as | Sentence template |
+| --- | --- | --- | --- |
+| Linear | β (difference in mean) | β | “Mean SBP was 4.1 mmHg higher per 5 kg/m² BMI” |
+| Log-linear (GLM log link, e.g. gamma) | log ratio of means | exp(β) = ratio of means | “Mean cost was 1.32 times higher (32% higher)” |
+| Logistic | log odds ratio | OR | “The odds of readmission were 1.6 times higher” |
+| Log-binomial or modified Poisson | log risk ratio | RR | “The risk of readmission was 1.4 times higher” |
+| Poisson, negative binomial | log rate ratio | IRR | “The visit rate was 25% lower” |
+| Multinomial logistic | log relative-risk ratio vs base outcome | RRR | “Relative to outcome A, the risk of B vs A was …” |
+| Ordinal logistic | log cumulative odds ratio | OR | “The odds of being in a worse category were …” |
+| Cox | log hazard ratio | HR | “At any time, the event rate was 30% lower” |
+
+Relative measures do not show how many people are affected. Always add absolute measures — predicted risks, risk differences, number needed to treat — using `margins` after the model.
+
+**Decision 3: Odds ratio or risk ratio?** The odds ratio approximates the risk ratio only when the outcome is rare (roughly < 10%). For common outcomes the odds ratio exaggerates the risk ratio ([Zhang and Yu, 1998](https://doi.org/10.1001/jama.280.19.1690)):
+
+![**With a common outcome, the odds ratio overstates the risk ratio.** Computed: OR = odds(2 × p0) / odds(p0) for baseline risks of 1–40%.](../../images/fig-13-or-vs-rr.png){fig-alt="With a common outcome, the odds ratio overstates the risk ratio" .lightbox}
+
+For common outcomes in cohorts and trials, report risk ratios or risk differences: use `margins` after logistic regression, a log-binomial GLM, or modified Poisson regression with robust SEs ([Zou, 2004](https://doi.org/10.1093/aje/kwh090)). Case-control studies estimate odds ratios by design.
+
+**Decision 4: How should the model be built? It depends on the goal.**
+
+| Step | Association or causal model | Prediction model |
+| --- | --- | --- |
+| Variables | Minimal adjustment set from the DAG | Pre-specified predictors from knowledge; penalisation if many |
+| Selection by p-value | No | No (stepwise selection gives over-optimistic models) |
+| Functional form | Splines for continuous confounders | Splines or flexible methods, within sample-size limits |
+| Interactions | Only pre-specified effect modifiers | Only if plausible and supported by sample size |
+| What is reported | Exposure effect with CI | Full model equation or code, plus performance |
+| Validation | Sensitivity analyses ([Chapter 14](ch14-sensitivity-robustness.qmd)) | Internal (bootstrap) and external validation ([Chapter 13](ch13-diagnostics-validation.qmd)) |
+| Guide | [Hernán and Robins, 2020](https://miguelhernan.org/whatifbook) | [Harrell, 2015](https://doi.org/10.1007/978-3-319-19425-7); [Steyerberg, 2019](https://doi.org/10.1007/978-3-030-16399-0) |
+
+**Decision 5: Which standard errors?**
+
+| Data situation | Standard errors | Stata |
+| --- | --- | --- |
+| Independent observations, model fits well | Model-based | default |
+| Unequal variance, or modified Poisson for binary outcomes | Robust (sandwich) | `vce(robust)` |
+| Clustered (patients in clinics), many clusters (roughly 30–50 or more) | Cluster-robust | `vce(cluster clinic)` |
+| Few clusters (< \~30) | Mixed model, or small-sample corrections; wild cluster bootstrap | `mixed`; user-written `boottest` |
+| Complex survey | Design-based (weights, strata, PSU) | `svyset` then `svy:` |
+
+## E. Method cards — outcome models
+
+All worked-example numbers are **hypothetical**. Each card follows the nine-point template.
+
+### 10.1 Linear regression
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Continuous outcome; estimate adjusted differences in means |
+| Outcome | Continuous (blood pressure, HbA1c, quality-of-life score) |
+| Designs | Cross-sectional, cohort, RCT (ANCOVA with baseline value) |
+| Key assumptions | Correct functional form (linearity in each continuous term); independent errors; constant variance; approximately normal residuals — the least important in large samples; no highly influential points |
+| Diagnostics | Residual-vs-fitted plot (`rvfplot`); Q–Q plot of residuals (`qnorm`); leverage and Cook's distance (`predict cooksd, cooksd`); heteroskedasticity (`estat hettest`); collinearity (`estat vif`) |
+| Interpretation | β = difference in mean outcome per one-unit change, holding other model terms fixed |
+| If assumptions fail | Non-linearity: splines (`mkspline`) or fractional polynomials (`fp`); unequal variance: `vce(robust)`; skewed positive outcomes such as costs: GLM (10.7); clustering: mixed models or GEE |
+| Common mistakes | Log-transforming the outcome and then reporting results as if on the original scale; dichotomising predictors; interpreting confounder coefficients |
+| Worked example (hypothetical) | Adults aged 30–79: SBP rises 0.82 mmHg per kg/m² of BMI (95% CI 0.55 to 1.09), adjusted for age (spline), sex and smoking. Stata: `regress sbp bmi age_s* i.female i.smoke, vce(robust)` then `rvfplot` |
+
+### 10.2 Logistic regression
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Binary outcome; adjusted associations, prediction models, propensity scores, case-control studies |
+| Outcome | Binary (readmitted yes/no, diabetes yes/no) |
+| Designs | Case-control (OR by design), cross-sectional, cohort with fixed follow-up, RCT |
+| Key assumptions | Independent observations; linearity in the logit for continuous predictors; no complete separation; enough events per parameter |
+| Diagnostics | Splines to check linearity; influence (`predict dbeta`); calibration plot (observed vs predicted risk); discrimination (`lroc`). The Hosmer–Lemeshow test (`estat gof, group(10)`) has low power — prefer calibration plots |
+| Interpretation | exp(β) = odds ratio. Convert to predicted risks and risk differences with `margins` |
+| If assumptions fail | Common outcome and RR wanted: modified Poisson (`glm y x, family(poisson) link(log) vce(robust)`) or log-binomial; separation: Firth penalised logistic (user-written `firthlogit`); clustering: `melogit` or GEE |
+| Common mistakes | Reading OR as RR for common outcomes; too many parameters for the events; reporting only ORs |
+| Worked example (hypothetical) | 30-day readmission; ≥ 2 prior admissions vs fewer: adjusted OR 1.60 (95% CI 1.25 to 2.05). With `margins`: predicted risk 17.8% vs 11.9%, risk difference 5.9 percentage points. Stata: `logistic readmit i.prior2 age_s* i.female i.charlson_cat` then `margins prior2` and `margins, dydx(prior2)` |
+
+### 10.3 Multinomial logistic regression
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Nominal outcome with three or more **unordered** categories |
+| Outcome | Discharge destination (home, rehabilitation, nursing home); type of provider chosen |
+| Designs | Cross-sectional, cohort |
+| Key assumptions | Independence of irrelevant alternatives (IIA: odds between two outcomes do not depend on other options); independent observations; enough observations in each outcome category |
+| Diagnostics | Category sizes; IIA tests (Hausman, Small–Hsiao) have poor properties — judge IIA on substantive grounds |
+| Interpretation | exp(β) = relative-risk ratio (RRR) for each category vs the base category; predicted probabilities with `margins` are easier to read |
+| If assumptions fail | Ordered outcome: ordinal model; IIA implausible: nested logit or multinomial probit |
+| Common mistakes | Using multinomial for ordered outcomes (loses power); forgetting the base category in interpretation |
+| Worked example (hypothetical) | Per 10 years of age, RRR for nursing home vs home = 1.9 (95% CI 1.5 to 2.4). Stata: `mlogit dest c.age10 i.female i.adl, rrr baseoutcome(1)` then `margins, at(age10=(6 7 8 9))` |
+
+### 10.4 Ordinal (proportional odds) logistic regression
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Ordered categorical outcome |
+| Outcome | Self-rated health (5 levels), modified Rankin Scale, pain grade |
+| Designs | Cross-sectional, cohort, RCT (common in stroke trials) |
+| Key assumptions | Proportional odds: one odds ratio applies across all cut-points |
+| Diagnostics | Compare ORs from separate binary splits; Brant test (user-written `brant`, SPost13); compare with a partial proportional odds model (user-written `gologit2`) |
+| Interpretation | exp(β) = odds of being in a higher (or worse) category vs all lower categories |
+| If assumptions fail | Partial proportional odds (`gologit2`); multinomial logistic; dichotomise only at a clinically fixed cut-point stated in advance |
+| Common mistakes | Treating ordinal scores as continuous without justification; dichotomising and losing information |
+| Worked example (hypothetical) | Each step down in income quintile: OR 1.45 (95% CI 1.30 to 1.62) for reporting worse self-rated health. Stata: `ologit srh i.inc_q age_s* i.female, or` |
+
+### 10.5 Poisson regression
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Counts or rates; also modified Poisson for risk ratios of binary outcomes |
+| Outcome | Number of emergency visits, infections, events per person-time |
+| Designs | Cohort, ecological, ITS (counts per period) |
+| Key assumptions | Mean equals variance (equidispersion); events independent; log of the rate linear in predictors; correct exposure time (offset) |
+| Diagnostics | Compare mean and variance; goodness of fit (`estat gof`); check excess zeros |
+| Interpretation | exp(β) = incidence rate ratio (IRR) |
+| If assumptions fail | Overdispersion: robust SEs (the IRR stays consistent) or negative binomial; excess zeros: zero-inflated or hurdle models |
+| Common mistakes | Forgetting the offset for unequal follow-up; using model-based SEs with overdispersed data |
+| Worked example (hypothetical) | Community care programme: ED visit rate 0.84 vs 1.12 per person-year; IRR 0.75 (95% CI 0.62 to 0.91). Stata: `poisson edvisits i.prog age_s* i.female, exposure(pyears) irr vce(robust)` |
+
+### 10.6 Negative binomial and zero-inflated models
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Overdispersed counts (variance > mean); counts with more zeros than expected |
+| Outcome | Hospital days, GP visits, falls |
+| Designs | Cohort, cross-sectional, trials with count outcomes |
+| Key assumptions | NB: gamma-distributed extra variation; zero-inflated: a separate process produces “structural” zeros — needs a substantive reason |
+| Diagnostics | Likelihood-ratio test of α = 0 (reported by `nbreg`); compare observed and predicted count frequencies; AIC / BIC |
+| Interpretation | IRR as in Poisson; zero-inflated models add an odds ratio for being a structural zero |
+| If assumptions fail | Poisson with robust SEs is a safe alternative for the IRR; hurdle models when zeros and positive counts come from different decisions |
+| Common mistakes | Choosing zero-inflated models only because there are many zeros — NB often fits those zeros already |
+| Worked example (hypothetical) | GP visits; α = 0.8 (strong overdispersion); IRR for chronic disease 1.62 (95% CI 1.44 to 1.82). Stata: `nbreg gpvisits i.chronic age_s* i.female, exposure(pyears) irr`; `zinb` if structural zeros are plausible |
+
+### 10.7 Cost and expenditure models (GLM and two-part models)
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Skewed, positive outcomes where the arithmetic mean matters: costs, expenditure, length of stay |
+| Outcome | Costs (often with many zeros and a long right tail) |
+| Designs | Cost-of-illness, expenditure determinants, trial-based economic evaluation |
+| Key assumptions | GLM: correct link (usually log) and variance family (gamma: variance proportional to mean²); two-part: separate models for any use and amount if used |
+| Diagnostics | Modified Park test to choose the family ([Manning and Mullahy, 2001](<https://doi.org/10.1016/S0167-6296(01)00086-8>)); Pregibon link test (`linktest`); residuals by predicted value |
+| Interpretation | exp(β) = ratio of mean costs; use `margins` for mean cost differences in currency units |
+| If assumptions fail | Many zeros: two-part model (user-written `twopm`; [Belotti et al., 2015](https://doi.org/10.1177/1536867X1501500102)); OLS on raw costs with robust SEs in large samples; avoid OLS on log costs unless you retransform properly ([Duan, 1983](https://doi.org/10.1080/01621459.1983.10478017)) |
+| Common mistakes | Reporting geometric means as if they were arithmetic means; dropping zero-cost people; mixing price years |
+| Worked example (hypothetical) | Annual costs; people with diabetes vs without: ratio of mean costs 1.32 (95% CI 1.15 to 1.52); mean difference $640 per person per year. Stata: `glm cost i.diabetes age_s* i.female, family(gamma) link(log) vce(robust)` then `margins diabetes`, `margins, dydx(diabetes)`; with zeros: `twopm cost i.diabetes age_s* i.female, firstpart(logit) secondpart(glm, family(gamma) link(log))` |
+
+A review of cost-modelling options is given by [Mihaylova et al., 2011](https://doi.org/10.1002/hec.1653). Part IV covers health economic modelling in depth.
+
+## Method cards — time-to-event and correlated data
+
+### 10.8 Survival analysis: Kaplan–Meier, log-rank and Cox regression
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Time until an event, with people followed for different lengths of time (censoring) |
+| Outcome | Time-to-event (death, readmission, disease onset) plus an event indicator |
+| Designs | Cohort, target trial emulation, RCT |
+| Key assumptions | Censoring is non-informative (those censored have the same future risk as those still followed); proportional hazards for Cox (HR constant over time); correct functional form; clear time zero |
+| Diagnostics | Schoenfeld residual test (`estat phtest, detail`) and plots; log–log survival plots (`stphplot`); martingale residuals for functional form |
+| Interpretation | HR = ratio of event rates at any time. Also report absolute risk at a fixed time (e.g. 5-year cumulative incidence) and median survival |
+| If assumptions fail | Non-proportional hazards: time-varying effect (`tvc()` option), stratified Cox (`strata()`), flexible parametric models (user-written `stpm2`/`stpm3`), or restricted mean survival time. **Competing risks** (e.g. death before readmission): cumulative incidence functions and cause-specific or Fine–Gray models (`stcrreg`) ([Austin et al., 2016](https://doi.org/10.1161/CIRCULATIONAHA.115.017719)) |
+| Common mistakes | Immortal time bias; using 1 − Kaplan–Meier as risk when competing events exist; logistic regression for outcomes with variable follow-up; reporting HR only |
+| Worked example (hypothetical) | Target trial emulation, statin start vs no start in adults 75+: HR for major cardiovascular events 0.82 (95% CI 0.72 to 0.94); 5-year risk 9.1% vs 10.9%. Stata: `stset fu_years, failure(mace) id(id)`; `sts graph, by(statin)`; `sts test statin`; `stcox i.statin age_s* i.female i.diab`; `estat phtest, detail` |
+
+### 10.9 Panel data models: fixed effects and random effects
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Repeated observations on the same units (people, households, hospitals, regions) over time, especially to remove stable unmeasured differences between units |
+| Outcome | Any (linear, count, binary versions exist) |
+| Designs | Household panels, hospital-year data, region-year policy data |
+| Key assumptions | Fixed effects (FE): time-varying confounders are measured; effect identified only from within-unit change. Random effects (RE): unit effects uncorrelated with predictors |
+| Diagnostics | Hausman test (FE vs RE; `hausman fe re`) or the robust Mundlak approach (add unit means of time-varying predictors); serial correlation; enough within-unit variation in the exposure |
+| Interpretation | FE β = effect of a change within a unit over time |
+| If assumptions fail | Little within-unit variation: RE or a correlated random effects (Mundlak) model; time-varying confounding affected by past exposure: g-methods ([Chapter 11](ch11-confounding-causal-inference.qmd)) |
+| Common mistakes | Using RE when unit effects are correlated with exposure; ignoring serial correlation (use clustered SEs); interpreting FE estimates for time-invariant variables (they are absorbed) |
+| Worked example (hypothetical) | Household panel, 5 waves: enrolling in health insurance is associated with 18% lower out-of-pocket spending within households (IRR 0.82, 95% CI 0.74 to 0.91). Poisson FE handles zeros and skew. Stata: `xtset hh_id wave`; `xtpoisson oop i.insured hhsize i.wave, fe vce(robust) irr` |
+
+### 10.10 Mixed-effects (multilevel) models
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Clustered data (patients in clinics) or repeated measures (visits within patients), when you want to model variation between clusters |
+| Outcome | Continuous (`mixed`), binary (`melogit`), count (`mepoisson`, `menbreg`) |
+| Designs | Cluster trials, multi-site studies, longitudinal cohorts |
+| Key assumptions | Random effects normally distributed and uncorrelated with covariates; correct random-effects structure; enough clusters; missing outcome data MAR |
+| Diagnostics | ICC (`estat icc`); likelihood-ratio test for random slopes (`lrtest`); residuals and predicted random effects (BLUPs) |
+| Interpretation | Linear models: same as regression. Logistic/Poisson mixed models give **cluster-specific** (conditional) effects, which are larger in size than population-averaged ones |
+| If assumptions fail | Few clusters (< \~20): FE for clusters, or GEE with small-sample corrections; non-normal random effects: robust SEs, sensitivity analysis |
+| Common mistakes | Ignoring clustering (SEs too small); random effects for factors with 3–4 levels; mixing up conditional and marginal interpretations |
+| Worked example (hypothetical) | Diabetes programme vs usual care, HbA1c at 4 visits; programme × visit interaction −0.10 percentage points per visit (95% CI −0.16 to −0.04); ICC between clinics 0.06. Stata: \`mixed hba1c i.prog##c.visit |
+
+### 10.11 Generalised estimating equations (GEE)
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Clustered or repeated data when the **population-averaged** effect is the target (policy questions) |
+| Outcome | Continuous, binary, count |
+| Designs | Longitudinal cohorts, cluster trials, repeated cross-sections within clusters |
+| Key assumptions | Correct mean model; working correlation structure (exchangeable, AR(1), unstructured) may be wrong if robust SEs are used; enough clusters (≥ \~40 for robust SEs without correction); missing data MCAR (or covariate-dependent) unless weighted GEE is used |
+| Diagnostics | QIC to compare working correlations; compare model-based and robust SEs |
+| Interpretation | Population-averaged effect: “across the population, the odds of … were …” ([Hanley et al., 2003](https://doi.org/10.1093/aje/kwf215)) |
+| If assumptions fail | Missing data MAR: mixed model or inverse-probability-weighted GEE; few clusters: small-sample corrected SEs |
+| Common mistakes | Using model-based SEs; assuming GEE handles MAR missing data like mixed models |
+| Worked example (hypothetical) | Readmission across 40 hospitals: population-averaged OR for heart failure diagnosis 1.48 (95% CI 1.27 to 1.72). Stata: `xtset hosp`; `xtgee readmit i.hf age_s* i.female, family(binomial) link(logit) corr(exchangeable) vce(robust) eform` |
+
+**Mixed models, GEE or fixed effects?**
+
+| Question | Mixed-effects | GEE | Fixed effects |
+| --- | --- | --- | --- |
+| Effect estimated | Cluster-specific (conditional) | Population-averaged | Within-unit |
+| Handles MAR missing outcomes | Yes (likelihood-based) | No (needs weighting) | Partly |
+| Controls stable unmeasured cluster confounders | No | No | Yes |
+| Estimates between-cluster variation (ICC) | Yes | No | No |
+| Number of clusters needed | Moderate | Many (≥ \~40) | Any, but needs within-unit variation |
+| Typical use | Cluster trials, growth curves | Policy-level effects | Panel data, policy evaluation |
+
+## Method cards — causal designs for observational data
+
+These methods estimate causal effects only if their key assumption holds. None can be proven from the data alone, so each card names the assumption and how to probe it. [Chapter 11](ch11-confounding-causal-inference.qmd) explains the shared causal framework (exchangeability, positivity, consistency).
+
+**Which causal method fits my situation?**
+
+| Method | Handles unmeasured confounding? | Key untestable assumption | Effect estimated | Typical data |
+| --- | --- | --- | --- | --- |
+| Regression adjustment | No | All confounders measured and modelled correctly | Conditional or (with `margins`) average effect | Any |
+| Propensity score methods | No | All confounders measured; overlap | ATE or ATT | Cohorts, registries |
+| Difference-in-differences | Yes, if stable over time | Parallel trends without treatment | ATT | Panel or repeated cross-sections, policy changes |
+| Instrumental variables | Yes | Instrument affects outcome only through treatment | Local effect in compliers (LATE) | Natural variation in access, randomised encouragement, genes |
+| Interrupted time series | Partly (stable trends) | Pre-period trend would have continued | Change in level and slope at a known date | Routine aggregate data over time |
+| Regression discontinuity | Yes, near the cut-off | No manipulation of the running variable; smooth outcomes at cut-off | Local effect at threshold | Eligibility rules (age, score cut-offs) |
+
+### 10.12 Propensity score methods
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Estimate a treatment effect in observational data with many measured confounders, and make the comparison explicit and checkable |
+| Outcome | Any (binary, continuous, time-to-event via `stteffects`) |
+| Designs | Cohorts, target trial emulation, registries |
+| Key assumptions | No unmeasured confounding; positivity (everyone has a non-zero chance of each treatment); correct propensity or outcome model; consistency ([Rosenbaum and Rubin, 1983](https://doi.org/10.1093/biomet/70.1.41)) |
+| Diagnostics | Covariate balance: standardised mean differences < 0.1 after matching or weighting (`tebalance summarize`); overlap plot (`teffects overlap`); extreme weights |
+| Interpretation | State the estimand: ATE (whole population) or ATT (the treated). Matching usually gives ATT; IPTW can give either ([Austin, 2011](https://doi.org/10.1080/00273171.2011.568786)) |
+| If assumptions fail | Poor overlap: trim or use overlap weights, restrict the population; model doubt: doubly robust methods (AIPW, IPWRA); unmeasured confounding: sensitivity analysis ([Chapter 14](ch14-sensitivity-robustness.qmd)) |
+| Common mistakes | Including instruments or post-treatment variables in the PS model; checking balance with p-values; believing PS removes unmeasured confounding; not stating ATE vs ATT |
+| Worked example (hypothetical) | Care-coordination programme vs usual care: IPWRA average treatment effect on 30-day readmission −3.1 percentage points (95% CI −5.4 to −0.8); all SMDs < 0.05 after weighting. Stata: `teffects ipwra (readmit age_s* i.female i.charlson_cat i.prior2, logit) (prog age_s* i.female i.charlson_cat i.prior2, logit)`; `tebalance summarize`; `teffects overlap` |
+
+### 10.13 Difference-in-differences (DiD)
+
+| Point | Guidance |
+| --- | --- |
+| When to use | A policy or programme starts in some groups (regions, hospitals) and not others, with outcomes measured before and after ([Dimick and Ryan, 2014](https://doi.org/10.1001/jama.2014.16153)) |
+| Outcome | Continuous, binary, count (rates) |
+| Designs | Panel data or repeated cross-sections, natural experiments |
+| Key assumptions | Parallel trends (without the policy, both groups would have changed equally); no anticipation; stable group composition; no spillover to the comparison group |
+| Diagnostics | Plot pre-period trends (`estat trendplots`); test pre-trends (`estat ptrends`); event-study leads; placebo outcomes or placebo dates |
+| Interpretation | DiD estimate = average effect on the treated groups after the policy (ATT) |
+| If assumptions fail | Staggered start dates with changing effects: the classic two-way fixed-effects estimate can be badly biased ([Goodman-Bacon, 2021](https://doi.org/10.1016/j.jeconom.2021.03.014)) — use heterogeneity-robust estimators ([Callaway and Sant'Anna, 2021](https://doi.org/10.1016/j.jeconom.2020.12.001); Stata 18 `hdidregress` / `xthdidregress`); non-parallel trends: synthetic control or add group-specific trends with caution |
+| Common mistakes | No pre-trend check; too few clusters for clustered SEs; using TWFE with staggered adoption; comparison groups affected by the policy |
+| Worked example (hypothetical) | User fees for maternal care removed in 12 of 30 districts in 2022: facility delivery rose by 6.2 percentage points more in those districts (95% CI 2.1 to 10.3); pre-period trends parallel. Stata 17+: `didregress (facility_birth age i.parity) (feefree), group(district) time(year)`; `estat trendplots`; `estat ptrends` |
+
+### 10.14 Instrumental variable (IV) methods
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Strong unmeasured confounding is likely, and a variable exists that shifts treatment but has no other path to the outcome ([Baiocchi et al., 2014](https://doi.org/10.1002/sim.6128)) |
+| Outcome | Continuous or binary (linear probability 2SLS gives risk differences) |
+| Designs | Observational data with natural variation (distance to facility, physician preference, policy timing), trials with non-adherence (randomisation as instrument), Mendelian randomisation |
+| Key assumptions | Relevance (instrument predicts treatment); exclusion restriction (affects outcome only through treatment); independence (no confounding of instrument–outcome); monotonicity for the complier interpretation |
+| Diagnostics | First-stage strength (`estat firststage`; F well above 10, see [Staiger and Stock, 1997](https://doi.org/10.2307/2171753)); covariate balance across instrument levels; over-identification test if several instruments (`estat overid`) |
+| Interpretation | Local average treatment effect (LATE) in “compliers” — people whose treatment was changed by the instrument. Wider CIs than regression are normal |
+| If assumptions fail | Weak instrument: estimates biased towards confounded OLS, use weak-IV-robust inference or abandon; exclusion doubtful: bounds and sensitivity analyses |
+| Common mistakes | Weak instruments; untested exclusion; generalising LATE to everyone; using the instrument as a covariate elsewhere |
+| Worked example (hypothetical) | Effect of invasive cardiac treatment on 1-year survival, instrument = living within 10 km of a catheterisation lab: first-stage F = 85; 2SLS risk difference for death −2.4 percentage points (95% CI −5.9 to 1.1). Stata: `ivregress 2sls died1y age_s* i.female i.diab (invasive = near_lab), vce(robust)`; `estat firststage`; `estat endogenous` |
+
+### 10.15 Interrupted time series (ITS)
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Evaluate a policy or intervention introduced at a known date, using an outcome measured regularly before and after ([Bernal et al., 2017](https://doi.org/10.1093/ije/dyw098)) |
+| Outcome | Rates, counts or means per period (week, month, quarter) |
+| Designs | Routine data, policy evaluation; stronger with a control series (comparative ITS) |
+| Key assumptions | The pre-period trend would have continued; no other change at the same time; enough time points (many authors suggest at least 8–12 per segment); stable population and coding |
+| Diagnostics | Plot the series first; autocorrelation (Durbin–Watson, ACF); seasonality; a control series or control outcome |
+| Interpretation | Immediate change in level and change in slope after the interruption; express as absolute and relative change at a chosen time point ([Wagner et al., 2002](https://doi.org/10.1046/j.1365-2710.2002.00430.x)) |
+| If assumptions fail | Autocorrelation: Newey–West SEs or Prais–Winsten; seasonality: month terms or Fourier terms; counts: Poisson or NB segmented regression; co-interventions: add a control series |
+| Common mistakes | Simple before–after means; too few points; ignoring autocorrelation and seasonality; transition periods treated as post-period |
+| Worked example (hypothetical) | Antibiotic stewardship policy, 36 months before and 24 after: immediate drop of 8.4 prescriptions per 1,000 patients (95% CI 4.8 to 12.0) and a further decline of 0.3 per month. Stata: user-written `itsa` ([Linden, 2015](https://doi.org/10.1177/1536867X1501500208)): `tsset month` then `itsa rx_rate, single trperiod(37) lag(1) posttrend figure`; or `newey rx_rate t post t_post, lag(3)` |
+
+## Method cards — Bayesian methods and prediction
+
+### 10.16 Bayesian methods
+
+| Point | Guidance |
+| --- | --- |
+| When to use | You want direct probability statements (“the probability the effect exceeds the MCID is 80%”); prior evidence should be combined formally; small samples, hierarchical models, adaptive trials, health technology assessment |
+| Outcome | Any — the same likelihoods as frequentist models |
+| Designs | Trials (including adaptive), meta-analysis, small-area estimation, decision models |
+| Key assumptions | Correct likelihood (model); a justified and reported prior; MCMC chains have converged |
+| Diagnostics | Trace and autocorrelation plots (`bayesgraph diagnostics`); effective sample size (`bayesstats ess`); Gelman–Rubin R̂ with multiple chains (`bayesstats grubin`); posterior predictive checks (`bayesstats ppvalues`); prior sensitivity analysis |
+| Interpretation | Posterior median and 95% credible interval: “given the data and prior, there is a 95% probability the effect lies in this range”; posterior probability of benefit or of exceeding a threshold |
+| If assumptions fail | Poor convergence: reparameterise, longer chains, better starting values; prior influence too strong: weakly informative priors and report sensitivity |
+| Common mistakes | Not reporting the prior; strong priors without justification; ignoring convergence; reading a credible interval as a confidence interval (or vice versa) |
+| Worked example (hypothetical) | Small pilot trial of a discharge intervention: posterior OR for readmission 0.70 (95% credible interval 0.48 to 1.01); posterior probability that OR < 1 = 0.97. Stata: `bayes, rseed(17) nchains(3): logistic readmit i.prog age_s*`; `bayesgraph diagnostics _all`; `bayesstats ess`; `bayesstats grubin`. Report following the Bayesian Analysis Reporting Guidelines ([Kruschke, 2021](https://doi.org/10.1038/s41562-021-01177-7)) |
+
+### 10.17 Machine learning and clinical prediction models
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Predict an individual's risk or value for decisions (triage, screening, discharge planning). **Not** for estimating causal effects |
+| Outcome | Binary, continuous, time-to-event |
+| Designs | Development cohort; validation cohort (temporal, geographical); impact study (ideally randomised) before deployment |
+| Key assumptions | Development data represent the target population and setting; predictors are available and measured the same way at the prediction moment; outcome defined consistently; sample size adequate ([Chapter 5](../part-ii/ch05-population-sampling.qmd)); no data leakage |
+| Diagnostics and validation | **Discrimination**: C-statistic (AUC). **Calibration**: calibration plot, calibration slope and calibration-in-the-large ([Van Calster et al., 2019](https://doi.org/10.1186/s12916-019-1466-7)). **Overall**: Brier score. **Clinical utility**: net benefit from decision curve analysis ([Vickers and Elkin, 2006](https://doi.org/10.1177/0272989X06295361)). **Internal validation**: bootstrap or cross-validation repeating every modelling step. **External validation** in new data. **Fairness**: performance by sex, ethnicity, site |
+| Interpretation | A predicted risk for an individual. Variable importance and SHAP values describe the model, not causes |
+| If assumptions fail | Poor calibration in a new setting: recalibrate (intercept, slope) or update; overfitting: penalisation (LASSO, ridge, elastic net — [Tibshirani, 1996](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x)) or simpler models; drifting performance: monitoring and periodic updating |
+| Common mistakes | Tuning on the test set; random splits when data are ordered in time; reporting AUC only; resampling to “fix” class imbalance, which damages calibration ([van den Goorbergh et al., 2022](https://doi.org/10.1093/jamia/ocac093)); assuming complex ML beats regression — for typical clinical tabular data it often does not ([Christodoulou et al., 2019](https://doi.org/10.1016/j.jclinepi.2019.02.004)) |
+| Worked example (hypothetical) | 30-day readmission, development 2021–2023, temporal validation 2024: LASSO logistic C = 0.73, calibration slope 0.95; gradient boosting C = 0.74, slope 0.82 (full worked example in Case study 3). Recommended: LASSO — almost the same discrimination and better calibrated. Stata: `lasso logit readmit $preds if dev, selection(cv) rseed(1)`; `lassogof, over(dev)`; Stata 19: `h2oml gbbinclass readmit $preds, cv(5) h2orseed(19)`; calibration plots with user-written `pmcalplot`; decision curves with user-written `dca`. Report with TRIPOD+AI; appraise with PROBAST+AI |
+
+**Which prediction algorithm?**
+
+| Method | Strength | Weakness | Good default when |
+| --- | --- | --- | --- |
+| Logistic / Cox with splines | Transparent, well-calibrated, efficient | Interactions must be specified | Most clinical problems with tabular data |
+| Penalised regression (LASSO, ridge, elastic net) | Controls overfitting; handles many predictors | LASSO selection can be unstable | Many candidate predictors |
+| Random forest | Captures interactions; robust | Often poorly calibrated; less transparent | Large n, complex interactions |
+| Gradient boosting (e.g. XGBoost, GBM) | Strong discrimination on large tabular data | Needs careful tuning; calibration checks essential | Large n, many predictors, non-linear effects |
+| Neural networks / deep learning | Images, text, signals | Data-hungry; hard to explain | Imaging, notes, waveforms |
+
+## F. Common mistakes in regression and advanced methods
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Wrong model for the outcome (e.g. linear for binary, logistic for variable follow-up) | Biased or meaningless estimates | Outcome type and follow-up not matched to model | Use the model map (Decision 1) |
+| Odds ratios read as risk ratios | Exaggerates effects for common outcomes | OR reported with “times more likely” | Report RR or RD via `margins`, modified Poisson or log-binomial |
+| Stepwise or p-value selection | Biased coefficients, invalid CIs, overfitting | “Variables with p < 0.2 were entered” | DAG (causal) or pre-specified + penalised (prediction) |
+| Ignoring clustering | SEs too small, false positives | Repeated patient or site IDs | Mixed models, GEE, cluster-robust SEs, `svy` |
+| Overfitting | Model fails in new data | Many parameters per event; no validation | Sample-size criteria, shrinkage, bootstrap and external validation |
+| Table 2 fallacy | Confounder coefficients are not causal effects | All coefficients interpreted | Interpret only the exposure |
+| TWFE DiD with staggered adoption | Can even reverse the sign | Policy starts at different times | Heterogeneity-robust DiD (`hdidregress`) |
+| Weak instrument | Biased, unstable IV estimates | First-stage F small | Stronger instrument or different design |
+| Propensity score fixes everything | Unmeasured confounding remains | No sensitivity analysis | E-values or bias analysis ([Chapter 14](ch14-sensitivity-robustness.qmd)) |
+| Choosing the model after seeing which gives significant results | Inflated false positives (p-hacking) | Many models tried, one reported | Pre-specify in the SAP; report deviations |
+
+## G. Deliverables before moving to Chapter 11
+
+- Model specification in the SAP for every aim: estimand, model, covariates, functional form, interactions, standard errors
+- Stata do-file skeleton for the main and secondary analyses
+- Plan for converting results to absolute measures (`margins`)
+- For causal designs: the key assumption and how it will be probed
+- For prediction models: validation plan and performance measures (discrimination, calibration, net benefit)

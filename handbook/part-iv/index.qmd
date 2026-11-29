@@ -1,0 +1,18 @@
+---
+title: "Part IV — Advanced research applications"
+---
+
+Part IV applies the methods of Parts I–III to four specialist areas — health economics, epidemiology, health technology assessment and predictive analytics — and then works through three complete case studies. Each section keeps the A–G structure but focuses on what is specific to the field.
+
+
+
+## In this part
+
+- [IV.1 Health economic evaluation](iv-1-health-economics.qmd)
+- [IV.2 Epidemiological measures and standardisation](iv-2-epidemiological-measures.qmd)
+- [IV.3 Health technology assessment (HTA)](iv-3-hta.qmd)
+- [IV.4 Predictive analytics in healthcare](iv-4-predictive-analytics.qmd)
+- [Case study 1 (epidemiology): socioeconomic status and diabetes prevalence](case-study-1.qmd)
+- [Case study 2 (health economics): healthcare expenditure and the cost-effectiveness of a hypertension programme](case-study-2.qmd)
+- [Case study 3 (healthcare outcomes): predicting 30-day hospital readmission](case-study-3.qmd)
+- [References: Part IV](references-part-iv.qmd)

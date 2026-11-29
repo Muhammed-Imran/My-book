@@ -1,0 +1,91 @@
+---
+title: "IV.4 Predictive analytics in healthcare"
+---
+
+## A. Objective
+
+Build prediction models that are accurate in the population where they will be used, fair across groups, and shown to improve decisions — not just models with a high C-statistic in the data they were built on.
+
+## B. Step-by-step workflow
+
+The lifecycle below extends Chapters 10 and 13 from development to deployment.
+
+![**A prediction model is useful only after validation, impact evaluation and monitoring.** Prediction model lifecycle · 8 stages.](../../images/fig-21-prediction-lifecycle.png){fig-alt="A prediction model is useful only after validation, impact evaluation and monitoring" .lightbox}
+
+1. **Define the decision**: who will act on the prediction, at what moment, with what action, and at which risk threshold.
+2. **Define the prediction moment and horizon** (e.g. at discharge, risk of readmission within 30 days) and the outcome label carefully.
+3. **Assemble data** available at the prediction moment only; check representativeness and missingness.
+4. **Check the sample size** ([Chapter 5](../part-ii/ch05-population-sampling.qmd)) and split by time or site, not at random, when the model will be used in the future or elsewhere.
+5. **Develop** with pre-specified predictors and methods suited to the data ([Chapter 10](../part-iii/ch10-regression-advanced-methods.qmd), card 10.17).
+6. **Validate internally** with bootstrap or cross-validation that repeats every step ([Chapter 13](../part-iii/ch13-diagnostics-validation.qmd)).
+7. **Validate externally**: later period, other sites; report calibration and fairness by subgroup.
+8. **Assess clinical utility** with decision curve analysis ([Vickers et al., 2016](https://doi.org/10.1136/bmj.i6)), then evaluate impact on care in a prospective study, ideally randomised.
+9. **Deploy carefully**: run silently first, then integrate into workflow with clear actions.
+10. **Monitor and update**: detect drift in data and performance; recalibrate, retrain or retire the model ([Finlayson et al., 2021](https://doi.org/10.1056/NEJMc2104626)).
+
+## C. Researcher's checklist
+
+- [ ] Decision, user, action and threshold defined
+- [ ] Outcome label is the real target, not a convenient proxy
+- [ ] Only information available at the prediction moment is used
+- [ ] Sample size meets prediction-model criteria
+- [ ] Validation split respects time or site
+- [ ] Discrimination, calibration, net benefit reported with CIs
+- [ ] Performance and calibration reported by sex, age, ethnicity, site
+- [ ] Plan for impact evaluation, deployment and monitoring
+- [ ] Reported with TRIPOD+AI; risk of bias checked with PROBAST+AI
+
+## D. Decision-making framework
+
+**Decision 1: Is the outcome label the real target?** Proxies can build bias into a model. A widely used commercial algorithm predicted future healthcare **costs** as a proxy for health **need**; because less money was spent on Black patients with the same illness burden, it underestimated their need ([Obermeyer et al., 2019](https://doi.org/10.1126/science.aax2342)). Choose labels that measure what the decision is about.
+
+**Decision 2: Which evaluation stage and reporting guideline?**
+
+| Stage | Question | Guideline |
+| --- | --- | --- |
+| Development and validation | Is the model accurate, calibrated and useful? | TRIPOD+AI; appraise with PROBAST+AI |
+| Early live clinical evaluation | Does it work safely in real workflow with real users? | DECIDE-AI ([Vasey et al., 2022](https://doi.org/10.1136/bmj-2022-070904)) |
+| Trial protocol of an AI intervention | How will impact be tested? | SPIRIT-AI ([Cruz Rivera et al., 2020](https://doi.org/10.1038/s41591-020-1037-7)) |
+| Trial report of an AI intervention | Did it improve outcomes? | CONSORT-AI ([Liu et al., 2020](https://doi.org/10.1038/s41591-020-1034-x)) |
+| Diagnostic accuracy of an AI test | How well does it classify? | STARD 2015 |
+
+**Decision 3: How do I choose a risk threshold?** Thresholds express how many false positives you accept for each true positive. A threshold of 20% means you are willing to act on 4 people without the outcome for each one with it (odds 20:80 = 1:4). Choose the range with clinicians and show net benefit across that range, not one arbitrary cut-off.
+
+**Decision 4: Is the model ready to deploy?**
+
+| Question | Evidence needed |
+| --- | --- |
+| Does it perform in our population now? | Recent temporal or local validation; calibration plot |
+| Is it fair? | Performance and calibration by subgroup; no harmful proxies |
+| Does it help decisions? | Positive net benefit at relevant thresholds |
+| Can it run reliably? | Data pipeline, missing-data handling, downtime plan |
+| Will clinicians act on it? | Workflow design; training; clear recommended actions |
+| Who watches it? | Named owner; monitoring metrics and triggers for recalibration |
+| Is it regulated? | Check whether the tool counts as a medical device in your jurisdiction |
+
+## E. Practical examples
+
+| Field | Use case | Specific pitfall |
+| --- | --- | --- |
+| Health services | 30-day readmission at discharge (Case Study 3) | Including post-discharge information (leakage) |
+| Clinical | Sepsis early warning in the ICU | Label defined by antibiotic orders, so the model learns clinician behaviour |
+| Epidemiology | Population risk of type 2 diabetes for screening | Calibration drifts as obesity prevalence changes |
+| Health economics | Predicting high-cost patients for care management | Cost as proxy for need (equity bias) |
+| Imaging AI | Fracture detection on X-ray | Learns scanner or site markers instead of anatomy (shortcut learning) |
+
+## F. Common mistakes
+
+| Mistake | Why it is problematic | Correct approach |
+| --- | --- | --- |
+| Random split of time-ordered data | Over-optimistic performance | Temporal or site-based validation |
+| Choosing a threshold that maximises accuracy | Ignores the costs of errors | Clinician-chosen threshold range; decision curves |
+| No subgroup evaluation | Hidden unfairness | Report performance and calibration by group |
+| Deploying without impact evaluation | Accurate models can still fail to change outcomes | Prospective impact study |
+| No monitoring | Performance decays with practice and population changes | Drift monitoring and scheduled recalibration |
+
+## G. Deliverables
+
+- Use-case specification (decision, user, moment, action, threshold)
+- Development and validation report following TRIPOD+AI
+- Fairness and decision-curve analyses
+- Deployment, monitoring and governance plan

@@ -1,0 +1,43 @@
+---
+title: "1. Project card"
+---
+
+One page that tells anyone joining the project what it is, who does what and where things are.
+
+| Field | Entry |
+| --- | --- |
+| Full title |  |
+| Short name (used for files and folders) |  |
+| One-sentence summary |  |
+| Aim type (describe / predict / explain) |  |
+| Principal investigator |  |
+| Funder and grant number |  |
+| Start date and planned end date |  |
+| Data source(s) |  |
+| Registration (registry and ID) |  |
+| Ethics committee and approval number |  |
+| Reporting guideline to follow |  |
+| Project folder location |  |
+| Target journal(s) |  |
+
+**Team and roles** (use CRediT roles; check ICMJE authorship criteria, handbook [Ch 17](../handbook/part-v/ch17-writing-reporting.qmd))
+
+| Name | Role(s) in the project | Expected author? | Contact |
+| --- | --- | --- | --- |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+
+**Key dates**
+
+| Milestone | Planned date | Actual date |
+| --- | --- | --- |
+| Protocol final |  |  |
+| Ethics approval |  |  |
+| Registration |  |  |
+| SAP signed and dated |  |  |
+| Data lock |  |  |
+| Analysis complete |  |  |
+| First draft circulated |  |  |
+| Submission |  |  |

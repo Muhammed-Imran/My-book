@@ -1,0 +1,61 @@
+---
+title: "Curated bibliography"
+---
+
+If you read nothing else, read these. The list is short on purpose: one or two sources per topic, chosen because they are clear, widely used and practical. Full reference lists are at the end of each part.
+
+## Research design and evidence
+
+- Browner WS, Newman TB, Cummings SR, et al. *Designing Clinical Research*. 5th ed. Wolters Kluwer; 2022. — The best first book on turning an idea into a feasible study.
+- Higgins JPT, Thomas J, Chandler J, et al., editors. [*Cochrane Handbook for Systematic Reviews of Interventions*](https://training.cochrane.org/handbook). Cochrane; current version. — The standard for reviews, meta-analysis and risk-of-bias assessment.
+
+## Epidemiology and causal inference
+
+- Rothman KJ, Lash TL, VanderWeele TJ, Haneuse S. *Modern Epidemiology*. 4th ed. Wolters Kluwer; 2021. — The reference text for study design, measures and bias.
+- Hernán MA, Robins JM. [*Causal Inference: What If*](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC; 2020. — Free online; the clearest guide to estimands, DAGs and target trial emulation.
+- Angrist JD, Pischke JS. *Mostly Harmless Econometrics*. Princeton University Press; 2009. — Intuitive introduction to IV, difference-in-differences and regression discontinuity.
+
+## Statistics and regression
+
+- Vittinghoff E, Glidden DV, Shiboski SC, McCulloch CE. *Regression Methods in Biostatistics*. 2nd ed. Springer; 2012. — Linear, logistic, survival and repeated-measures models with health examples.
+- Harrell FE. [*Regression Modeling Strategies*](https://doi.org/10.1007/978-3-319-19425-7). 2nd ed. Springer; 2015. — How to build models that are honest: splines, missing data, validation.
+- Greenland S, Senn SJ, Rothman KJ, et al. [Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations](https://doi.org/10.1007/s10654-016-0149-3). *Eur J Epidemiol*. 2016;31:337–350. — Twenty-five common misreadings, and how to avoid them.
+
+## Stata in practice
+
+- Cleves M, Gould W, Marchenko YV. *An Introduction to Survival Analysis Using Stata*. Revised 3rd ed. Stata Press; 2016. — Step-by-step `stset`, Kaplan–Meier and Cox models.
+- Rabe-Hesketh S, Skrondal A. *Multilevel and Longitudinal Modeling Using Stata*. 4th ed. Stata Press; 2022. — Mixed models and panel data, explained with Stata code.
+
+## Missing data
+
+- Sterne JAC, White IR, Carlin JB, et al. [Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls](https://doi.org/10.1136/bmj.b2393). *BMJ*. 2009;338:b2393. — A short, practical warning list.
+- van Buuren S. [*Flexible Imputation of Missing Data*](https://stefvanbuuren.name/fimd/). 2nd ed. Chapman & Hall/CRC; 2018. — Free online; the full guide to chained-equation imputation.
+
+## Prediction models
+
+- Steyerberg EW. [*Clinical Prediction Models*](https://doi.org/10.1007/978-3-030-16399-0). 2nd ed. Springer; 2019. — Development, validation and updating, start to finish.
+- Riley RD, Ensor J, Snell KIE, et al. [Calculating the sample size required for developing a clinical prediction model](https://doi.org/10.1136/bmj.m441). *BMJ*. 2020;368:m441. — Why “10 events per variable” is not enough, and what to do instead.
+- Collins GS, Moons KGM, Dhiman P, et al. [TRIPOD+AI statement](https://doi.org/10.1136/bmj-2023-078378). *BMJ*. 2024;385:e078378. — What to report for regression and machine-learning models.
+
+## Health economics
+
+- Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW. *Methods for the Economic Evaluation of Health Care Programmes*. 4th ed. Oxford University Press; 2015. — The core text for cost-effectiveness analysis.
+- Briggs A, Claxton K, Sculpher M. *Decision Modelling for Health Economic Evaluation*. Oxford University Press; 2006. — Markov models and probabilistic sensitivity analysis in practice.
+
+## Bayesian methods
+
+- Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. *Bayesian Data Analysis*. 3rd ed. CRC Press; 2013. — The standard reference once you go beyond `bayes:` defaults.
+
+## Reporting, reproducibility and ethics
+
+- [EQUATOR Network](https://www.equator-network.org) reporting guideline library. — Find the right checklist for any design.
+- Munafò MR, Nosek BA, Bishop DVM, et al. [A manifesto for reproducible science](https://doi.org/10.1038/s41562-016-0021). *Nat Hum Behav*. 2017;1:0021. — Why research fails to replicate and what each researcher can do.
+- World Medical Association. [Declaration of Helsinki (2024 revision)](https://doi.org/10.1001/jama.2024.21972). *JAMA*. 2025;333(1):71–74. — The ethical principles behind every approval form.
+
+## Theory for health behaviour research
+
+- Glanz K, Rimer BK, Viswanath K, editors. *Health Behavior: Theory, Research, and Practice*. 5th ed. Jossey-Bass; 2015. — The main behavioural frameworks, with guidance on using them in studies.
+
+---
+
+*End of the Researcher's Field Handbook. Companion resources: the Research Project Workbook (fillable templates) and the Statistical Decision Guide (visual method selection) are described in the front matter.*

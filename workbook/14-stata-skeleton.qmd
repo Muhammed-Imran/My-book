@@ -1,0 +1,116 @@
+---
+title: "14. Appendix: Stata project skeleton (Ch 18)"
+---
+
+Set this up on day one. Variable names follow the hypothetical Case study 1; replace them with yours. Commands marked † are user-written.
+
+**Folder structure**
+
+```
+project_short_name/
+  data/raw/          read-only; never edited
+  data/derived/      created by code only
+  code/              01_import.do ... 04_tables.do
+  output/            tables and figures
+  logs/              one log per run
+  docs/              protocol, SAP, codebook, this workbook
+  master.do
+  README.txt
+```
+
+**master.do**
+
+```stata
+* master.do: runs the whole project from raw data to final tables
+version 18
+clear all
+set more off
+set seed 20261129
+set sortseed 20261129
+global root "C:/projects/project_short_name"
+cd "$root"
+log using "logs/master.log", replace text
+
+do "code/01_import.do"
+do "code/02_clean.do"
+do "code/03_analysis.do"
+do "code/04_tables.do"
+
+log close
+```
+
+**01\_import.do**
+
+```stata
+* 01_import.do: read raw data and save an untouched Stata copy
+use "data/raw/survey_raw.dta", clear     // or: import delimited / import excel
+describe
+isid hhid pid                            // stops if the ID is not unique
+save "data/derived/raw.dta", replace
+```
+
+**02\_clean.do**
+
+```stata
+* 02_clean.do: missing codes, derived variables, analysis sample, data lock
+use "data/derived/raw.dta", clear
+
+* missing-value codes from the variable dictionary (section 7)
+ds, has(type numeric)
+mvdecode `r(varlist)', mv(-7 = .a \ -8 = .b)
+
+* derived outcome (definition in section 7)
+gen byte diab = (hba1c >= 6.5 & !missing(hba1c)) | (fpg >= 7.0 & !missing(fpg)) ///
+    | dx_diab == 1 | med_diab == 1
+replace diab = . if ///
+    missing(hba1c) & missing(fpg) & missing(dx_diab) & missing(med_diab)
+assert inlist(diab, 0, 1, .)
+label variable diab "Type 2 diabetes"
+
+* analysis sample flag (keep everyone for survey variance estimation)
+gen byte insample = inrange(age, 30, 79) & !missing(diab)
+
+* lock the file
+datasignature set, reset
+save "data/derived/analysis.dta", replace
+```
+
+**03\_analysis.do**
+
+```stata
+* 03_analysis.do: analyses exactly as in the SAP (section 9)
+use "data/derived/analysis.dta", clear
+datasignature confirm
+svyset psu [pweight = wt], strata(stratum)
+
+* SAP 9.6 primary analysis: prevalence ratio by income quintile
+svy, subpop(insample): poisson diab ib5.incq c.age##c.age i.female i.rural, irr
+estimates store primary
+margins incq, subpop(insample) vce(unconditional)   // adjusted prevalence by quintile
+
+* SAP 9.11 sensitivity: unmeasured confounding (E-value, user-written†)
+* evalue rr <point estimate>, lcl(<lower>) ucl(<upper>)
+```
+
+**04\_tables.do**
+
+```stata
+* 04_tables.do: export tables from results, never retype numbers
+dtable age i.female i.rural if insample, by(incq) export("output/table1.docx", replace)   // Stata 18
+esttab primary using "output/table2.rtf", eform ci(2) b(2) replace                          // estout†
+```
+
+**README.txt** (keep it short)
+
+| Item | Entry |
+| --- | --- |
+| Project and contact |  |
+| How to run (set `root` in master.do, then run master.do) |  |
+| Stata version and user-written packages with versions |  |
+| Data sources and access conditions |  |
+| What each do-file does |  |
+| Last full run (date, by whom) |  |
+
+---
+
+*End of the Research Project Workbook. Companion to the [Researcher's Field Handbook](../handbook/index.qmd) and the [Statistical Decision Guide](../decision-guide.qmd).*

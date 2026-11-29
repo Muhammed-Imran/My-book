@@ -1,0 +1,56 @@
+---
+title: "Final quality-assurance checklist"
+---
+
+The Master checklist in the front matter follows the 18 chapters. This final checklist is shorter and is organised by **checkpoint**: four moments when you stop and check before moving on. An error caught at checkpoint 1 costs an hour; the same error found by a reviewer can cost months.
+
+![**Four checkpoints catch errors before they spread to the next stage.** Final quality assurance · 4 checkpoints.](../../images/fig-28-qa-checkpoints.png){fig-alt="Four checkpoints catch errors before they spread to the next stage" .lightbox}
+
+Ask a colleague who was not involved to go through checkpoints 3 and 4 with you. A fresh pair of eyes finds what the team has stopped seeing.
+
+## Checkpoint 1: before you touch the data
+
+- [ ] The research question is in PICO/PECO form and states its aim: describe, predict or explain ([Ch 1](../part-i/ch01-research-questions.qmd))
+- [ ] The estimand is written down: population, exposure contrast, outcome, time frame, summary measure ([Ch 1](../part-i/ch01-research-questions.qmd), 11)
+- [ ] A literature review shows the gap; the question is not already answered ([Ch 2](../part-i/ch02-literature-review.qmd))
+- [ ] A DAG justifies the adjustment set for causal questions ([Ch 3](../part-i/ch03-frameworks-hypotheses.qmd), 11)
+- [ ] The design matches the question; a target trial is specified for observational causal questions ([Ch 4](../part-i/ch04-study-design.qmd))
+- [ ] The sample size or precision calculation is documented with its assumptions ([Ch 5](../part-ii/ch05-population-sampling.qmd))
+- [ ] Every variable has a definition, a role and a coding plan in the variable dictionary ([Ch 6](../part-ii/ch06-variables.qmd))
+- [ ] Protocol and SAP are dated; the study is registered where required ([Ch 18](../part-v/ch18-reproducibility-ethics.qmd))
+- [ ] Ethics approval or exemption is obtained; consent or waiver is in place ([Ch 18](../part-v/ch18-reproducibility-ethics.qmd))
+
+## Checkpoint 2: data lock
+
+- [ ] Raw data are read-only; all changes are made in code ([Ch 7](../part-ii/ch07-data-collection-management.qmd), 18)
+- [ ] The participant flow from source to analysed sample is counted at each step ([Ch 5](../part-ii/ch05-population-sampling.qmd))
+- [ ] Range, consistency and duplicate checks are done and logged ([Ch 8](../part-ii/ch08-cleaning-exploration.qmd))
+- [ ] Missing data are described by variable and by group; the missingness mechanism is discussed ([Ch 8](../part-ii/ch08-cleaning-exploration.qmd), 12)
+- [ ] Derived variables are checked against their source variables ([Ch 6](../part-ii/ch06-variables.qmd), 8)
+- [ ] The survey design (weights, strata, clusters) is declared with `svyset` where it applies ([Ch 5](../part-ii/ch05-population-sampling.qmd))
+- [ ] The codebook is complete; the analysis file is signed with `datasignature` ([Ch 7](../part-ii/ch07-data-collection-management.qmd), 18)
+- [ ] Outcome data were not examined when making analysis choices ([Ch 8](../part-ii/ch08-cleaning-exploration.qmd))
+
+## Checkpoint 3: before you write
+
+- [ ] The primary analysis is the one in the SAP; any change is in the deviation log ([Ch 18](../part-v/ch18-reproducibility-ethics.qmd))
+- [ ] Each method matches the outcome type, the data structure and the aim ([Ch 9](../part-iii/ch09-statistical-tests.qmd), 10)
+- [ ] Model assumptions are checked, with diagnostics saved ([Ch 13](../part-iii/ch13-diagnostics-validation.qmd))
+- [ ] Confounding is handled as planned; balance is shown after weighting or matching ([Ch 11](../part-iii/ch11-confounding-causal-inference.qmd))
+- [ ] Missing data are handled as planned (for example, multiple imputation), with a sensitivity analysis ([Ch 12](../part-iii/ch12-missing-data-outliers.qmd))
+- [ ] Pre-planned sensitivity analyses are done; E-values or bias analysis are reported for causal claims ([Ch 14](../part-iii/ch14-sensitivity-robustness.qmd))
+- [ ] Prediction models: internal validation, calibration and decision curves are reported ([Ch 10](../part-iii/ch10-regression-advanced-methods.qmd), Part IV)
+- [ ] Economic models: deterministic and probabilistic sensitivity analyses are done (Part IV)
+- [ ] One fresh run of the master do-file reproduces every number ([Ch 18](../part-v/ch18-reproducibility-ethics.qmd))
+
+## Checkpoint 4: before submission
+
+- [ ] The right reporting guideline checklist is completed, with page numbers ([Ch 17](../part-v/ch17-writing-reporting.qmd))
+- [ ] Effect sizes are given with 95% CIs, and absolute measures sit next to relative ones ([Ch 15](../part-v/ch15-interpreting-results.qmd))
+- [ ] Every number in the abstract, text and tables matches the output ([Ch 15](../part-v/ch15-interpreting-results.qmd), 17)
+- [ ] The language matches the design: no causal words for associations ([Ch 16](../part-v/ch16-discussion-limitations.qmd))
+- [ ] Limitations give the direction and likely size of each bias ([Ch 16](../part-v/ch16-discussion-limitations.qmd))
+- [ ] Conclusions do not go beyond the results; no spin in the abstract ([Ch 15](../part-v/ch15-interpreting-results.qmd), 16)
+- [ ] Authorship, contributions, funding, conflicts of interest, data sharing and AI-use statements are complete ([Ch 17](../part-v/ch17-writing-reporting.qmd), 18)
+- [ ] Code (and data, or a data-access route) are deposited with a DOI ([Ch 18](../part-v/ch18-reproducibility-ethics.qmd))
+- [ ] The target journal is legitimate, indexed and fits the topic ([Ch 17](../part-v/ch17-writing-reporting.qmd))

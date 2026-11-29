@@ -1,0 +1,42 @@
+---
+title: "Research Project Workbook"
+---
+
+The working file that goes with the Researcher's Field Handbook. Fill it in as you go: one copy per project.
+
+::: {.callout-tip}
+## Download the templates
+Fill the workbook in Word, or use the Excel templates for the tables you sort and filter.
+
+- [Research Project Workbook (Word)](../downloads/Research-Project-Workbook.docx)
+- [Workbook tables (Excel): variable dictionary, logs and trackers](../downloads/Research-Project-Workbook-tables.xlsx)
+:::
+
+## How to use this workbook
+
+
+This workbook turns the handbook into a project file. The [Researcher's Field Handbook](../handbook/index.qmd) explains *why* and *how*; the workbook is where you write down *what you decided* for your study. The [Statistical Decision Guide](../decision-guide.qmd) helps you choose methods for the SAP.
+
+1. **Make a copy for each project** and rename it with the project's short name. Keep this original blank.
+2. **Fill it in order.** Each section matches a handbook chapter (shown in brackets). Do not move on until the section's tick boxes are done.
+3. **Replace the prompts.** Text in *italics* is a prompt or a hypothetical example: overwrite it with your own content. Empty table cells are for you to fill.
+4. **Date every decision.** Write the date next to anything you might later need to defend: the SAP, the adjustment set, a change of plan.
+5. **Use it with your team.** Share the copy, comment on cells, and keep the sign-off sheet (section 13) up to date.
+6. **Export when needed.** Download as Word or PDF to attach to an ethics application, a registration or a supplement.
+
+| Workbook section | Handbook chapter | Fill in by |
+| --- | --- | --- |
+| 1 Project card | Front matter | Project start |
+| 2 Research question | [Ch 1](../handbook/part-i/ch01-research-questions.qmd) | Before the protocol |
+| 3 Literature review log | [Ch 2](../handbook/part-i/ch02-literature-review.qmd) | Before the protocol |
+| 4 Framework, hypotheses and DAG | [Ch 3](../handbook/part-i/ch03-frameworks-hypotheses.qmd) | Before the protocol |
+| 5 Study design and target trial | [Ch 4](../handbook/part-i/ch04-study-design.qmd) | Before the protocol |
+| 6 Sampling and sample size | [Ch 5](../handbook/part-ii/ch05-population-sampling.qmd) | Before the protocol |
+| 7 Variable dictionary | [Ch 6](../handbook/part-ii/ch06-variables.qmd) | Before data collection or access |
+| 8 Data management and cleaning log | [Ch 7](../handbook/part-ii/ch07-data-collection-management.qmd)–8 | During data collection and cleaning |
+| 9 Statistical Analysis Plan | [Ch 9](../handbook/part-iii/ch09-statistical-tests.qmd)–14 | Before analysis (date-stamped) |
+| 10 Results shells | [Ch 15](../handbook/part-v/ch15-interpreting-results.qmd) | With the SAP, filled after analysis |
+| 11 Reporting tracker | [Ch 16](../handbook/part-v/ch16-discussion-limitations.qmd)–17 | During writing |
+| 12 Ethics, registration and deviations | [Ch 18](../handbook/part-v/ch18-reproducibility-ethics.qmd) | Throughout |
+| 13 Final QA sign-off | Back matter | At each checkpoint |
+| 14 Stata project skeleton | [Ch 18](../handbook/part-v/ch18-reproducibility-ethics.qmd) | Project start |

@@ -1,0 +1,7 @@
+---
+title: "One-page research journey roadmap"
+---
+
+![**Every stage ends with a deliverable you can check.** Research journey roadmap · 18 stages, 5 parts.](../images/fig-01-roadmap.png){fig-alt="Every stage ends with a deliverable you can check" .lightbox}
+
+Research is not strictly linear: new findings at a later stage (for example, missing data in [Chapter 8](part-ii/ch08-cleaning-exploration.qmd)) can send you back to an earlier one (sample size in [Chapter 5](part-ii/ch05-population-sampling.qmd)). When that happens, update the earlier deliverable and note the change.

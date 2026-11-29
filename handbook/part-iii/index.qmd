@@ -1,0 +1,18 @@
+---
+title: "Part III — Statistical analysis"
+---
+
+Part III turns a clean dataset and a written Statistical Analysis Plan into trustworthy results. Chapters 9–10 cover choosing tests and models; Chapters 11–14 cover bias, missing data, diagnostics and robustness. Every method here is chosen by the question, the outcome and the data structure — never by which one gives the smallest p-value.
+
+
+
+## In this part
+
+- [Chapter 9. Selecting appropriate statistical tests](ch09-statistical-tests.qmd)
+- [Chapter 10. Selecting regression models and advanced analytical methods](ch10-regression-advanced-methods.qmd)
+- [References: Part III, Chapters 9–10](references-part-iii-chapters-9-10.qmd)
+- [Chapter 11. Confounding, bias and causal inference](ch11-confounding-causal-inference.qmd)
+- [Chapter 12. Missing data and outlier management](ch12-missing-data-outliers.qmd)
+- [Chapter 13. Model assumptions, diagnostics and validation](ch13-diagnostics-validation.qmd)
+- [Chapter 14. Sensitivity, subgroup and robustness analyses](ch14-sensitivity-robustness.qmd)
+- [References: Part III, Chapters 11–14](references-part-iii-chapters-11-14.qmd)

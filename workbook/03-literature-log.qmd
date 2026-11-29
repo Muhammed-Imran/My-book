@@ -1,0 +1,58 @@
+---
+title: "3. Literature review log (Ch 2)"
+---
+
+**Review type** (tick one): \[ \] narrative  \[ \] scoping  \[ \] systematic  \[ \] rapid  \[ \] umbrella
+
+**Search strategy**
+
+| Concept | Free-text terms | Controlled terms (MeSH, Emtree) |
+| --- | --- | --- |
+| Population |  |  |
+| Exposure / intervention |  |  |
+| Outcome |  |  |
+| Study design filter (if any) |  |  |
+
+**Search record** (one row per database; keep the exact strings in a text file)
+
+| Database or source | Date searched | Years covered | Limits used | Records found | Searched by |
+| --- | --- | --- | --- | --- | --- |
+| PubMed / MEDLINE |  |  |  |  |  |
+| Embase |  |  |  |  |  |
+| Scopus or Web of Science |  |  |  |  |  |
+| Cochrane Library |  |  |  |  |  |
+| Grey literature / registries |  |  |  |  |  |
+| Reference lists and citations |  |  |  |  |  |
+
+**Screening record** (numbers for the PRISMA flow diagram)
+
+| Stage | Number | Reasons for exclusion (with counts) |
+| --- | --- | --- |
+| Records identified |  |  |
+| Duplicates removed |  |  |
+| Titles and abstracts screened |  |  |
+| Full texts assessed |  |  |
+| Studies included |  |  |
+
+**Evidence table** (one row per key study)
+
+| Author, year | Country, setting | Design | Population (n) | Exposure and comparator | Outcome | Main result (effect, 95% CI) | Risk of bias (tool and rating) | Relevance to my question |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+
+**Gap statement** (tick the gap type, then write it)
+
+- [ ] Evidence gap: results conflict
+- [ ] Knowledge gap: the question has not been studied
+- [ ] Population gap: not studied in this group or setting
+- [ ] Methods gap: earlier studies have a fixable weakness (confounding, measurement, design)
+- [ ] Practical gap: evidence exists but not in a usable form
+
+> *Although \[what is known\], \[what is missing\] in \[population/setting\], because \[reason\]. This study will \[aim\].*
+
+- [ ] Search strategy and dates recorded
+- [ ] Evidence table complete for key studies
+- [ ] Gap statement agreed by the team

@@ -1,0 +1,127 @@
+---
+title: "IV.1 Health economic evaluation"
+---
+
+## A. Objective
+
+Estimate whether a health intervention gives enough health gain for its extra cost, compared with the best alternative, and show how certain that conclusion is — so decision makers can judge value for money.
+
+## B. Step-by-step workflow
+
+1. **Define the decision problem**: population, intervention, comparator(s), outcomes, setting (PICO plus perspective and time horizon).
+2. **Choose the type of evaluation** (Decision 1) and the **perspective** (health system, payer or societal).
+3. **Choose the vehicle**: alongside a trial (trial-based) or a decision model using evidence from many sources (model-based), or both.
+4. **Measure and value costs**: identify resources, measure use, apply unit costs; state currency and price year.
+5. **Measure and value health outcomes**: usually QALYs (life years × utility, e.g. from EQ-5D with a national value set).
+6. **Discount** future costs and outcomes at the rate your guideline requires.
+7. **Calculate incremental results**: incremental cost, incremental effect, ICER and net monetary benefit (Decision 3).
+8. **Characterise uncertainty**: deterministic (one-way, scenario) and probabilistic sensitivity analysis (PSA); CEAC; value of information.
+9. **Report** with the CHEERS 2022 checklist ([Husereau et al., 2022](https://doi.org/10.1136/bmj-2021-067975)).
+
+## C. Researcher's checklist
+
+- [ ] Decision problem, comparator and perspective stated
+- [ ] Time horizon long enough to capture all important differences in costs and outcomes
+- [ ] Costs: resources, unit costs, currency and price year reported
+- [ ] Outcomes: QALY source and value set reported
+- [ ] Discount rate stated and justified by the relevant guideline
+- [ ] Incremental results (not averages) reported; dominance checked when there are several options
+- [ ] Model structure justified and validated (face validity, verification, external validity)
+- [ ] PSA with distributions for every uncertain parameter; CEAC reported
+- [ ] CHEERS 2022 checklist completed
+
+## D. Decision-making framework
+
+**Decision 1: Which type of evaluation?** (Drummond et al., 2015)
+
+| Type | Outcome measure | Question | Use when |
+| --- | --- | --- | --- |
+| Cost-minimisation | None (outcomes shown to be equal) | Which is cheaper? | Rarely justified; equivalence must be proven |
+| Cost-effectiveness (CEA) | Natural unit (events avoided, life years) | Cost per unit of effect | One main outcome; same-disease comparisons |
+| Cost-utility (CUA) | QALYs (or DALYs averted) | Cost per QALY gained | Default for HTA; allows comparison across diseases |
+| Cost-benefit (CBA) | Money | Do benefits exceed costs? | Cross-sector decisions; willingness-to-pay studies |
+| Budget impact analysis | Total spending | Can we afford it? | Always alongside CEA for adoption decisions ([IV.3](iv-3-hta.qmd)) |
+
+**Decision 2: Trial-based or model-based?**
+
+|  | Trial-based | Model-based (decision tree, Markov, microsimulation) |
+| --- | --- | --- |
+| Strength | Individual-level data on costs and outcomes together | Long horizons; all relevant comparators; synthesises all evidence |
+| Weakness | Short follow-up; limited comparators; protocol-driven costs | Depends on structural and parameter assumptions |
+| Analysis | Regression (e.g. seemingly unrelated regression) and bootstrapping of incremental cost and effect | Cohort simulation; PSA by Monte Carlo |
+| Best when | Trial follow-up covers the main differences | Effects persist beyond the trial, or several data sources are needed |
+
+Markov models fit chronic diseases with repeated risks; decision trees fit short-term, one-off decisions; microsimulation fits when history matters (e.g. number of previous events) ([Siebert et al., 2012](https://doi.org/10.1016/j.jval.2012.06.014)). A three-state Markov model, used in Case Study 2, looks like this:
+
+![**Each year, the cohort moves between three health states.** Three-state Markov model · hypothetical parameters from Case Study 2.](../../images/fig-19-markov-model.png){fig-alt="Each year, the cohort moves between three health states" .lightbox}
+
+**Decision 3: How are results expressed and judged?**
+
+$$
+\text{ICER} = \frac{C_{\text{new}} - C_{\text{comparator}}}{E_{\text{new}} - E_{\text{comparator}}} = \frac{\Delta C}{\Delta E} \qquad \text{NMB} = \lambda \, \Delta E - \Delta C
+$$
+
+Here λ is the willingness-to-pay or cost-effectiveness threshold per QALY. An intervention is cost-effective when ICER < λ, which is the same as NMB > 0. Net monetary benefit is easier to average and to use in regression and value-of-information analysis. Where a result falls on the cost-effectiveness plane decides how it is read:
+
+![**Where a result falls on the cost-effectiveness plane decides how it is read.** Cost-effectiveness plane · 4 quadrants and the threshold line.](../../images/fig-20-ce-plane.png){fig-alt="Where a result falls on the cost-effectiveness plane decides how it is read" .lightbox}
+
+In a probabilistic analysis, each simulation is a point on this plane; the share of points in the shaded area at each λ gives the cost-effectiveness acceptability curve (CEAC).
+
+**Decision 4: Which discount rate and threshold?** Follow the guideline of the decision maker you are informing.
+
+| Setting | Discount rate (costs and outcomes) | Threshold guidance |
+| --- | --- | --- |
+| England (NICE) | 3.5% | £25,000–£35,000 per QALY for technology appraisals from April 2026 (previously £20,000–£30,000) ([NICE, 2025](https://www.nice.org.uk/news/articles/changes-to-nice-s-cost-effectiveness-thresholds-confirmed)) |
+| USA (Second Panel recommendations) | 3% | No official threshold; report results across a range ([Sanders et al., 2016](https://doi.org/10.1001/jama.2016.12195)) |
+| Low- and middle-income countries (iDSI reference case) | 3% | Thresholds should reflect local opportunity cost; 1–3 × GDP per capita is no longer recommended ([Wilkinson et al., 2016](https://doi.org/10.1016/j.jval.2016.04.015); [Bertram et al., 2016](https://doi.org/10.2471/BLT.15.164418)) |
+
+**Decision 5: How should uncertainty be shown?**
+
+| Uncertainty | Method | Output |
+| --- | --- | --- |
+| Parameter (one at a time) | Deterministic one-way sensitivity analysis | Tornado diagram |
+| Parameter (joint) | Probabilistic sensitivity analysis: beta for probabilities and utilities, gamma or log-normal for costs, log-normal for relative risks ([Briggs et al., 2012](https://doi.org/10.1016/j.jval.2012.04.014)) | Scatter on the CE plane; CEAC ([Fenwick et al., 2001](https://doi.org/10.1002/hec.635)) |
+| Structural | Scenario analyses with alternative model structures or assumptions | Results table by scenario |
+| Value of further research | Expected value of perfect (or sample) information, EVPI / EVSI | Expected value of removing uncertainty, per person and population |
+| Heterogeneity | Separate results by subgroup | Subgroup ICERs |
+
+## E. Practical examples
+
+**Trial-based CEA in Stata: incremental cost and QALYs with bootstrapping**
+
+```stata
+* Joint model of cost and QALYs (adjust QALYs for baseline utility)
+sureg (cost i.arm age_s* i.female) (qaly i.arm age_s* i.female utility0)
+
+* Bootstrap the joint distribution of incremental cost and effect
+bootstrap dC=_b[cost:1.arm] dQ=_b[qaly:1.arm], reps(1000) seed(2026) ///
+    saving("output/boot_ce", replace): ///
+    sureg (cost i.arm age_s* i.female) (qaly i.arm age_s* i.female utility0)
+
+use "output/boot_ce", clear
+generate nmb = 25000*dQ - dC            // threshold of 25,000 per QALY
+summarize nmb                            // mean NMB
+count if nmb > 0                         // share = probability cost-effective
+twoway scatter dC dQ, xline(0) yline(0)  // cost-effectiveness plane
+```
+
+Decision models are usually built in a spreadsheet, R (e.g. `heemod`, `dampack`) or dedicated software; Stata can run small cohort models with matrices and `simulate` for PSA. Case Study 2 shows a complete worked model with results.
+
+## F. Common mistakes
+
+| Mistake | Why it is problematic | Correct approach |
+| --- | --- | --- |
+| Average cost-effectiveness ratios instead of incremental | Hides the extra cost of the extra benefit | Always compare with the next-best alternative; rule out dominated options |
+| Time horizon too short | Misses long-term benefits or costs | Lifetime horizon for chronic disease, or justify a shorter one |
+| Log-transforming costs and reporting geometric means | Budgets need arithmetic means | GLM or two-part models ([Chapter 10](../part-iii/ch10-regression-advanced-methods.qmd), card 10.7) |
+| PSA with fixed parameters or wrong distributions | Understates uncertainty | Distribution for every uncertain parameter |
+| Applying a high-income threshold in another setting | Ignores local opportunity cost | Use local, opportunity-cost-based thresholds; show a CEAC across thresholds |
+| No price year or currency | Results not comparable | State both; convert with a stated method |
+
+## G. Deliverables
+
+- Decision problem statement and economic analysis plan (perspective, horizon, discounting, comparators)
+- Model diagram and parameter table with sources and distributions
+- Base-case incremental results, one-way and probabilistic sensitivity analyses, CEAC, EVPI
+- Budget impact analysis ([IV.3](iv-3-hta.qmd))
+- CHEERS 2022 checklist

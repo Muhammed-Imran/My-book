@@ -1,0 +1,153 @@
+---
+title: "Chapter 8. Data cleaning, preparation and exploratory data analysis"
+---
+
+## A. Objective
+
+Turn raw data into a documented, analysis-ready dataset, and understand its distributions, gaps and structure — without letting a look at exposure–outcome results shape the analysis plan.
+
+## B. Step-by-step workflow
+
+1. **Work from a copy.** Open the read-only raw file; all changes happen in a do-file that saves a new dataset.
+2. **Check structure**: number of rows and columns, unique identifiers, duplicates, one row per person or per visit as expected.
+3. **Check values**: ranges, impossible values, inconsistent combinations (e.g. male and pregnant), date order.
+4. **Recode missing-value codes** (e.g. −99, −88) to Stata missing values, keeping the reason where useful (.a refused, .b not applicable).
+5. **Create derived variables** (BMI, age groups, outcome flags, follow-up time) exactly as the variable dictionary defines them.
+6. **Label** variables and values.
+7. **Log every change** in a cleaning log (block E): what, why, how many records, who decided.
+8. **Describe missing data** by variable and by key groups; look at patterns ([Chapter 12](../part-iii/ch12-missing-data-outliers.qmd) decides what to do).
+9. **Explore distributions** of every analysis variable with plots (Decision 1).
+10. **Count the participant flow**: assessed, eligible, excluded (with reasons), included, analysed.
+11. **Produce Table 1** (characteristics by exposure or treatment group).
+12. **Finalise the SAP before looking at exposure–outcome relationships** (Chapters 9–10).
+
+## C. Researcher's checklist
+
+- [ ] Raw data unchanged; cleaning done only by script
+- [ ] Identifier is unique (`isid`); duplicates checked and resolved
+- [ ] Ranges and logic checked for every variable; problems logged
+- [ ] Missing-value codes converted to Stata missing values
+- [ ] Derived variables match the dictionary definitions exactly
+- [ ] All variables and values labelled
+- [ ] Cleaning log complete
+- [ ] Missingness described by variable and by exposure group
+- [ ] Every analysis variable plotted
+- [ ] Participant flow numbers ready for the flow diagram
+- [ ] Table 1 produced
+- [ ] SAP finalised and dated before outcome analyses
+
+## D. Decision-making framework
+
+**Decision 1: Which summary and plot for which variable?**
+
+| Variable type | Numerical summary | Plot | Stata |
+| --- | --- | --- | --- |
+| Continuous, symmetric | Mean (SD) | Histogram, density | `histogram age, normal` |
+| Continuous, skewed (costs, length of stay) | Median (IQR); also mean (SD) for costs | Histogram, box plot | `summarize cost, detail`; `graph box cost` |
+| Binary or nominal | n (%) | Bar chart | `tabulate region`; `graph bar` |
+| Ordinal | n (%), median | Bar chart in order | `tabulate educ` |
+| Count | Mean, variance, % zeros | Histogram of counts | `summarize visits, detail` |
+| Time-to-event | Median survival, events, person-time | Kaplan–Meier curve | `stset`; `sts graph` |
+| Two continuous | Correlation (with plot) | Scatter plot with smoother | `twoway (scatter y x) (lowess y x)` |
+| Over time | Rates by period | Line plot | `twoway line rate month` |
+| Clustered data | Cluster sizes, ICC | Box plot by cluster | `loneway y cluster` |
+
+**Decision 2: Mean or median? Transform or not?** For skewed data such as costs, the median describes a typical person, but the **mean** is what budgets and cost-effectiveness need (total cost = mean × number of people). So report both, and model costs on their original scale with a suitable model ([Chapter 10](../part-iii/ch10-regression-advanced-methods.qmd)), rather than log-transforming and reporting a geometric mean by accident. Choose any transformation for scientific reasons, not to pass a normality test.
+
+![**Costs are right-skewed: the mean ($1,978) is 65% above the median ($1,200).** Hypothetical data · 1,000 simulated people from a log-normal distribution.](../../images/fig-09-skewed-costs.png){fig-alt="Costs are right-skewed: the mean (US$1,978) is 65 per cent above the median (US$1,200)" .lightbox}
+
+A budget planner multiplying the median by the population would under-estimate total spending by about 40% in this example.
+
+**Decision 3: Is a strange value an error or real?**
+
+| Finding | Likely error | Likely real | Action |
+| --- | --- | --- | --- |
+| Age 210 years | Yes | — | Correct from source or set to missing; log it |
+| Hospital cost 40 times the median | Maybe | Often (ICU stays) | Verify in source; keep if real ([Chapter 12](../part-iii/ch12-missing-data-outliers.qmd)) |
+| BMI 9 kg/m² | Probably (unit or entry error) | Rarely | Check height and weight units |
+| Discharge before admission | Yes | — | Fix from source or set dates missing |
+| Count of 0 visits for 40% of people | No | Yes | Plan a model for excess zeros |
+
+**Decision 4: What goes in Table 1?** Show characteristics by exposure (observational) or treatment arm (trial): n (%) for categories, mean (SD) or median (IQR) for continuous variables, and the amount of missing data. In randomised trials, do not test baseline differences: any imbalance is due to chance ([Altman, 1985](https://doi.org/10.2307/2987510)). In observational studies, standardised mean differences (SMD) describe imbalance better than p-values; |SMD| > 0.1 is a common flag.
+
+**Decision 5: How much exploring is safe?** Explore freely: distributions, missingness, data structure, relationships among covariates. Do **not** examine exposure–outcome associations, or try different outcome definitions, before the SAP is final. Doing so turns confirmatory analysis into data dredging. For prediction models, never explore the held-out test set.
+
+## E. Practical examples
+
+**Stata cleaning do-file (pattern to copy)**
+
+```stata
+* 01_clean.do  — run from project folder
+version 17
+use "derived/survey_2024_raw.dta", clear
+datasignature confirm            // stop if raw data have changed
+
+* Structure
+isid person_id                    // stops if IDs are not unique
+duplicates report person_id
+
+* Missing-value codes
+mvdecode _all, mv(-99 = .a \ -88 = .b)   // .a refused, .b not applicable
+
+* Range and logic checks (assert stops the do-file if a check fails)
+assert inrange(age, 18, 110) if !missing(age)
+replace height_cm = . if !inrange(height_cm, 100, 230)   // logged as C-07
+assert discharge_date >= admit_date if !missing(discharge_date, admit_date)
+
+* Derived variables (as defined in the dictionary)
+generate bmi = weight_kg / (height_cm/100)^2
+label variable bmi "Body mass index (kg/m2)"
+
+* Missing data overview
+misstable summarize
+misstable patterns diabetes inc_q educ bmi, frequency
+
+save "derived/survey_2024_clean.dta", replace
+```
+
+**Table 1 in Stata 18 or later**
+
+```stata
+dtable age bmi i.female i.educ i.urban, by(inc_q) ///
+    nformat(%9.1f mean sd) export("output/table1.docx", replace)
+```
+
+In Stata 17, use `table` with the `collect` commands instead.
+
+**Cleaning log (template)**
+
+| ID | Date | Variable | Problem found | Records affected | Action taken | Decided by | Code line |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C-07 |  | `height_cm` | Values outside 100–230 cm |  | Set to missing; source checked where possible |  | `01_clean.do`, line 18 |
+
+**Field-specific checks**
+
+| Field | Checks that matter most |
+| --- | --- |
+| Epidemiology (survey) | Design variables complete; weights sum sensibly; subpopulation analysis with `svy, subpop()` rather than dropping rows |
+| Health economics | Zero costs real or missing? Price year consistent? Currency converted with the same year's rates? |
+| Clinical trial | Randomisation counts by arm; protocol deviations flagged; outcome assessed in the right window |
+| Health services (readmission) | Transfers merged into one stay; planned readmissions excluded; deaths in hospital removed from the at-risk group |
+| Machine learning | Time ordering preserved; no duplicates across train and test sets; no predictor recorded after the prediction moment |
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Cleaning by hand in a spreadsheet | Feels faster | Script every change; keep raw data read-only |
+| Deleting records with any missing value early | Simplicity | Keep them; decide missing-data handling in [Chapter 12](../part-iii/ch12-missing-data-outliers.qmd) |
+| Dropping “outliers” without checking | Looks tidier | Verify against source; real extreme values stay |
+| p-values in Table 1 of a trial | Habit | Describe; do not test baseline balance in RCTs |
+| Exploring exposure–outcome results before the SAP | Curiosity | Finalise and date the SAP first |
+| Dropping out-of-scope survey rows | Unaware of design | Use `subpop()` so standard errors stay correct |
+| Leaking test data into model building | Exploring the whole dataset | Split the data before exploration |
+
+## G. Deliverables before moving to Part III
+
+- Cleaning do-file and analysis-ready dataset (with data signature)
+- Cleaning log
+- Missing-data summary by variable and by exposure group
+- Exploratory plots for every analysis variable
+- Participant flow counts
+- Table 1
+- Final, dated Statistical Analysis Plan (template in the companion Workbook)

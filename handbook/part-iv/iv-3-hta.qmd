@@ -1,0 +1,95 @@
+---
+title: "IV.3 Health technology assessment (HTA)"
+---
+
+## A. Objective
+
+Bring together all the evidence a decision maker needs about a health technology — clinical benefit and harm, cost-effectiveness, affordability, and wider ethical, social and organisational effects — in a transparent form that supports a funding or coverage decision.
+
+## B. Step-by-step workflow
+
+1. **Scope the decision problem** with the decision maker: population, technology, comparators, outcomes, setting (PICO), perspective.
+2. **Assess relative clinical effectiveness and safety**: systematic review (PRISMA 2020); meta-analysis or network meta-analysis if several comparators; risk of bias; GRADE certainty.
+3. **Assess cost-effectiveness** with a model-based economic evaluation ([IV.1](iv-1-health-economics.qmd)).
+4. **Assess budget impact** over 1–5 years for the specific payer.
+5. **Consider other domains**: organisational impact, equity, ethics, patient perspectives, legal issues (e.g. the domains of the EUnetHTA HTA Core Model).
+6. **Involve stakeholders**: patients, clinicians, payers, manufacturers.
+7. **Appraise and deliberate**: committees weigh evidence, uncertainty and value judgements.
+8. **Recommend**, with conditions if needed (managed entry, data collection), and plan **reassessment**.
+
+## C. Researcher's checklist
+
+- [ ] Scope agreed with the decision maker, including all relevant comparators
+- [ ] Systematic review with risk of bias and GRADE certainty
+- [ ] Network meta-analysis assumptions (transitivity, consistency) checked if used
+- [ ] Economic evaluation follows the local reference case
+- [ ] Budget impact analysis for the actual payer and time frame
+- [ ] Equity and other domains considered explicitly
+- [ ] Key uncertainties and their consequences summarised for the committee
+
+## D. Decision-making framework
+
+**Decision 1: How do I synthesise clinical evidence?**
+
+| Situation | Method | Key assumption |
+| --- | --- | --- |
+| Several trials of the same comparison | Pairwise meta-analysis (random effects) | Studies estimate related effects; heterogeneity explored |
+| Several treatments, no head-to-head trials | Network meta-analysis or indirect comparison ([Salanti, 2012](https://doi.org/10.1002/jrsm.1037)) | Transitivity (comparable trials) and consistency (direct and indirect agree) |
+| Single-arm trial vs external control | Population-adjusted indirect comparison (MAIC, STC) or external control arm | Strong; all effect modifiers measured — high uncertainty |
+| Long-term outcomes beyond trials | Extrapolation (parametric survival, surrogate relationships) | Validated surrogates; plausible extrapolation |
+| Real-world evidence | Target trial emulation ([Chapter 11](../part-iii/ch11-confounding-causal-inference.qmd)) | No unmeasured confounding |
+
+**Decision 2: What goes into a budget impact analysis?** ([Sullivan et al., 2014](https://doi.org/10.1016/j.jval.2013.08.2291))
+
+| Component | Content |
+| --- | --- |
+| Eligible population | Size and growth over the time horizon |
+| Uptake | Market share of the new technology each year |
+| Costs | Technology, administration, monitoring, adverse events, offsets from displaced care |
+| Time horizon | Usually 1–5 years; undiscounted |
+| Perspective | The budget holder (e.g. health ministry, insurer) |
+| Uncertainty | Scenario analyses on uptake, price, population |
+
+**Decision 3: Who decides, and with which rules?**
+
+| Body or framework | Setting | Notes (as of late 2026) |
+| --- | --- | --- |
+| NICE | England | Cost per QALY; standard threshold £25,000–£35,000 per QALY from April 2026; 3.5% discounting |
+| Canada's Drug Agency (CDA-AMC) | Canada | Formerly CADTH; operating as CDA-AMC since May 2024 |
+| EU HTA Regulation (2021/2282) | European Union | Joint clinical assessments since 12 January 2025 for new cancer medicines and advanced therapies; orphan medicines from 2028; all centrally authorised medicines from 2030; economic evaluation stays national ([EMA, 2025](https://www.ema.europa.eu/en/news/new-eu-rules-health-technology-assessments-become-effective)) |
+| PBAC | Australia | Pharmaceutical Benefits Advisory Committee; cost-effectiveness-based listing |
+| iDSI reference case and national HTA units | Low- and middle-income countries | Methods aligned to local opportunity cost; growing number of national HTA agencies |
+
+**Decision 4: How certain is the evidence?** Use GRADE for each critical outcome ([Guyatt et al., 2008](https://doi.org/10.1136/bmj.39489.470347.AD)): start high for randomised trials and low for observational studies, then rate down for risk of bias, inconsistency, indirectness, imprecision and publication bias, or up for large effects, dose–response and plausible residual confounding that would reduce the effect.
+
+## E. Practical examples
+
+**Outline of an HTA report (example: community health worker programme for hypertension)**
+
+| Section | Content |
+| --- | --- |
+| Decision problem | Adults with hypertension in primary care; CHW-led programme vs usual care; health-system perspective |
+| Clinical effectiveness | Systematic review of randomised trials of CHW-led blood pressure control; pooled change in systolic BP; GRADE certainty |
+| Cost-effectiveness | Markov model (Case Study 2) with PSA and EVPI |
+| Budget impact | 5-year cost of scaling to all districts, with uptake scenarios |
+| Equity | Effects in rural and low-income groups; access barriers |
+| Implementation | Workforce, training, supervision, supply chains |
+| Uncertainties | Durability of BP effect; translation of BP change to CVD events |
+
+## F. Common mistakes
+
+| Mistake | Why it is problematic | Correct approach |
+| --- | --- | --- |
+| Wrong or missing comparator | Overstates value | Compare with current practice and all relevant alternatives |
+| Naive indirect comparisons | Breaks randomisation | Anchored NMA or population-adjusted methods |
+| Cost-effectiveness without budget impact | Affordable decisions need both | Report both |
+| Ignoring equity | Average results can hide unequal effects | Distributional analysis or equity domain |
+| Presenting certainty as higher than evidence allows | Misleads committees | GRADE ratings and clear uncertainty summaries |
+
+## G. Deliverables
+
+- Scoping document (PICO, perspective, comparators)
+- Systematic review with GRADE evidence profile
+- Economic evaluation and budget impact analysis
+- Summary of other domains and stakeholder input
+- Key uncertainties and a proposed reassessment plan

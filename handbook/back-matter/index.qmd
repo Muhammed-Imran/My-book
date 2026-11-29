@@ -1,0 +1,15 @@
+---
+title: "Back matter"
+---
+
+The back matter pulls the handbook together into tools you can use at a glance: a final checklist, a methods table, a troubleshooting guide, a glossary and a short reading list. Each item points back to the chapter that explains it in full.
+
+
+
+## In this part
+
+- [Final quality-assurance checklist](qa-checklist.qmd)
+- [Statistical methods quick-reference table](methods-quick-reference.qmd)
+- [Common mistakes and troubleshooting](troubleshooting.qmd)
+- [Glossary](glossary.qmd)
+- [Curated bibliography](bibliography.qmd)

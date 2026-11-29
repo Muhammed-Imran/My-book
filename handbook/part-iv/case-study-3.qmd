@@ -1,0 +1,101 @@
+---
+title: "Case study 3 (healthcare outcomes): predicting 30-day hospital readmission"
+---
+
+> **All data and results in this case study are hypothetical.** Temporal-validation performance and net benefit were calculated from a simulated validation cohort of 6,100 discharges; other figures are invented to be consistent with it.
+
+## 1. Research question
+
+Among adults discharged alive from medical wards of three hospitals, can a model using information available **at discharge** predict unplanned readmission within 30 days well enough to target a transitional-care programme — and does it do better than the existing LACE index ([van Walraven et al., 2010](https://doi.org/10.1503/cmaj.091117))? Most published readmission models discriminate only modestly ([Kansagara et al., 2011](https://doi.org/10.1001/jama.2011.1515)).
+
+## 2. Performance targets (prediction aim — no null hypothesis)
+
+| Measure | Target at temporal validation |
+| --- | --- |
+| C-statistic | ≥ 0.70 and higher than LACE |
+| Calibration slope | 0.9 to 1.1 |
+| Calibration-in-the-large | Close to 0 |
+| Net benefit | Higher than LACE and “treat all” at thresholds of 10–30% |
+| Fairness | Similar calibration by sex and deprivation quintile |
+
+## 3. Study design
+
+Retrospective cohort from electronic health records: development 2021–2023, temporal validation 2024. Reporting: TRIPOD+AI; risk of bias self-assessed with PROBAST+AI.
+
+## 4. Population and sampling
+
+All adults (18+) discharged alive from medical wards. Exclusions: transfers to another acute hospital, discharges against medical advice. Outcome: unplanned readmission to any of the three hospitals within 30 days; planned readmissions are not counted. Deaths within 30 days without readmission are reported; a composite outcome (readmission or death) is a sensitivity analysis. Development: 18,400 discharges, 2,282 readmissions (12.4%). Validation: 6,100 discharges, one randomly chosen index admission per patient, 13.2% readmitted. The development sample comfortably exceeds the minimum given by `pmsampsize` for 20 parameters (run the command with your own inputs for the exact figure).
+
+## 5. Variable selection (prediction framework)
+
+Fourteen candidate predictors (20 parameters), chosen from the literature and clinicians and all available at discharge: age, sex, length of stay (spline), emergency admission, admissions in the previous 12 months, Charlson comorbidity category, heart failure, COPD, chronic kidney disease, discharge haemoglobin, discharge sodium, number of discharge medications, discharge destination. Area deprivation is **not** a predictor; it is used to check fairness. Post-discharge information (clinic visits, later labs) is excluded to prevent leakage.
+
+## 6. Data structure
+
+```csv
+adm_id,patient_id,disch_date,period,age,female,los,ed_adm,prior12,charlson_cat,hf,copd,ckd,hb,na,nmeds,dc_home,depriv_q,readmit30
+A0001,P3381,2022-03-14,dev,74,1,6,1,2,2,1,0,1,10.9,134,11,1,4,1
+A0002,P1207,2022-03-14,dev,58,0,2,1,0,0,0,0,0,13.8,139,4,1,2,0
+A0003,P5512,2024-05-02,val,81,1,9,1,3,3,1,1,0,9.7,131,14,0,5,0
+```
+
+## 7. Descriptive analysis (hypothetical, development cohort)
+
+Median age 67 years (IQR 54–78); 48% female; median length of stay 4 days (IQR 2–7); 22% with ≥ 2 admissions in the past year; 6% missing at least one discharge laboratory value (multiple imputation fitted in the development data and applied to validation).
+
+## 8. Choice of performance measures
+
+Discrimination (C-statistic), calibration (slope, calibration-in-the-large, smoothed calibration plot), overall accuracy (Brier score), clinical utility (net benefit across thresholds) and fairness (all measures by subgroup), with bootstrap 95% CIs ([Chapter 13](../part-iii/ch13-diagnostics-validation.qmd)).
+
+## 9. Model selection
+
+Primary model: **LASSO logistic regression** with 10-fold cross-validation for the penalty. Comparators: unpenalised logistic regression with splines, gradient boosting (Stata 19 `h2oml`), and the LACE index (recalibrated to the local outcome rate).
+
+## 10. Assumption checking and validation (hypothetical)
+
+| Check | Result |
+| --- | --- |
+| Internal validation (bootstrap, 200 resamples, all steps repeated) | Apparent C 0.75 → optimism-corrected 0.73; shrinkage factor 0.95 |
+| Temporal validation — LASSO | C 0.73; calibration slope 0.95; calibration-in-the-large −0.05 |
+| Temporal validation — gradient boosting | C 0.74; calibration slope 0.82 (predictions too extreme) |
+| Temporal validation — LACE | C 0.68 |
+| Fairness | C 0.71 in the most deprived and 0.74 in the least deprived quintile; calibration similar across sex and deprivation |
+
+## 11. Results interpretation
+
+![**Across 10–30% thresholds, the model adds more net benefit than LACE or treating all.** Simulated validation cohort · net benefit at thresholds 5–40%.](../../images/fig-24-cs3-decision-curve.png){fig-alt="Across 10–30 per cent thresholds, the model adds more net benefit than LACE or treating all" .lightbox}
+
+At a 20% risk threshold (accepting four unnecessary referrals per correctly identified readmission), the model flags 19% of discharges, captures 44% of readmissions, and 30% of flagged patients are readmitted. Its net benefit is 0.024 — equivalent to 2.4 correctly targeted readmissions per 100 discharges with no unnecessary referrals — compared with 0.015 for LACE. The LASSO model is preferred to gradient boosting: discrimination is almost identical but calibration is clearly better.
+
+## 12. Sensitivity analysis
+
+| Analysis | Purpose |
+| --- | --- |
+| Composite outcome: readmission or death within 30 days | Competing risk of death |
+| Complete-case analysis | Missing laboratory data |
+| Validation in the most recent 6 months only | Drift |
+| Intercept recalibration | Correct small calibration-in-the-large error before use |
+| Performance by hospital | Transportability across sites |
+
+## 13. Reporting and next steps
+
+Report following TRIPOD+AI, including the full model (coefficients and intercept, or code), the predictor definitions, the flow of patients, and all performance measures with CIs. Before deployment: run silently for 3 months, then evaluate impact on readmissions in a stepped-wedge trial across wards (reported with CONSORT-AI), with a monitoring plan for drift.
+
+**Stata analysis outline**
+
+```stata
+* Development (2021-2023)
+lasso logit readmit30 c.age i.female los_s* i.ed_adm prior12 i.charlson_cat ///
+    i.hf i.copd i.ckd c.hb c.na nmeds i.dc_home if period=="dev", ///
+    selection(cv, folds(10)) rseed(2026)
+lassocoef
+predict lp, xb penalized
+generate p = invlogit(lp)
+
+* Temporal validation (2024)
+roctab readmit30 p if period=="val"            // C-statistic
+logit readmit30 lp if period=="val"            // calibration slope
+logit readmit30 if period=="val", offset(lp)   // calibration-in-the-large
+pmcalplot p readmit30 if period=="val", ci     // calibration plot (user-written)
+dca readmit30 p p_lace if period=="val", xstop(0.4)   // decision curve (user-written)
+```

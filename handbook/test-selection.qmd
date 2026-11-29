@@ -1,0 +1,29 @@
+---
+title: "Quick-reference statistical test selection"
+---
+
+Pick the method in two steps: first the aim of the analysis, then the outcome type and data structure. Chapters 9–10 give full decision trees, assumptions and diagnostics for every method.
+
+**Step 1 — What is the main aim?**
+
+![**Your aim, not the shape of your data, decides the method first.** Quick test selection · step 1, the aim.](../images/fig-02-quick-test-aim.png){fig-alt="Your aim, not the shape of your data, decides the method first" .lightbox}
+
+Hypothesis testing asks *whether* an effect exists; estimation asks *how big* it is; prediction asks *who* will have the outcome; causal inference asks *what would change* if we intervened. A study can have more than one aim, but each aim needs its own analysis.
+
+**Step 2 — Match the outcome type to the data structure**
+
+| Outcome type | 2 independent groups | 3+ independent groups | Paired or repeated (same people) | Clustered or longitudinal | Regression with adjustment |
+| --- | --- | --- | --- | --- | --- |
+| Continuous, roughly symmetric | Independent t-test (Welch) | One-way ANOVA | Paired t-test; repeated-measures ANOVA | Linear mixed model or GEE | Linear regression |
+| Continuous, skewed or ordinal scale | Mann–Whitney U | Kruskal–Wallis | Wilcoxon signed-rank; Friedman | Mixed model on transformed scale, or GEE | Linear on log scale, GLM (gamma, log link), quantile regression |
+| Binary | Chi-square or Fisher's exact | Chi-square | McNemar; Cochran's Q | Mixed-effects logistic or GEE | Logistic regression; log-binomial or modified Poisson for risk ratios |
+| Nominal, 3+ categories | Chi-square | Chi-square | Stuart–Maxwell | Mixed multinomial | Multinomial logistic |
+| Ordinal (ordered categories) | Mann–Whitney U | Kruskal–Wallis | Wilcoxon signed-rank | Mixed ordinal model | Ordinal (proportional odds) logistic |
+| Count or rate | Poisson or negative binomial test | Poisson or negative binomial | Paired Poisson | Mixed Poisson / negative binomial, GEE | Poisson or negative binomial (with offset for rates) |
+| Time-to-event | Log-rank test | Log-rank test | Stratified log-rank | Frailty or shared-frailty models | Cox regression; parametric survival; competing risks |
+| Costs (skewed, many zeros) | Bootstrap t-test of means | Bootstrap ANOVA | Bootstrap paired difference | Mixed GLM | GLM (gamma, log link); two-part model |
+
+**Two rules that prevent most errors**
+
+- Do not choose between parametric and non-parametric tests by a normality test alone. Look at plots, think about sample size (the t-test is robust in large samples) and decide which quantity you want — a difference in means or in distributions.
+- Always report an effect size with its 95% confidence interval, not just a p-value ([Wasserstein and Lazar, 2016](https://doi.org/10.1080/00031305.2016.1154108)).

@@ -1,0 +1,54 @@
+---
+title: "7. Variable dictionary (Ch 6)"
+---
+
+One row per variable you will use, including identifiers, weights and derived variables. The first three rows are a hypothetical example from Case study 1; overwrite them.
+
+| Name | Label | Role | Type | Units or coding | Valid range | Source and timing | Missing codes | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| *diab* | *Type 2 diabetes* | *Outcome* | *Binary* | *0 = no, 1 = yes* | *0–1* | *Derived from hba1c, fpg, dx, med (exam day)* | *. if all inputs missing* | *Definition from ADA criteria* |
+| *incq* | *Household income quintile* | *Exposure* | *Ordinal* | *1 = lowest … 5 = highest* | *1–5* | *Household questionnaire* | *.a refused, .b don't know* | *Per adult equivalent* |
+| *age* | *Age in years* | *Confounder* | *Continuous* | *Years* | *30–79* | *Individual questionnaire* | *none expected* | *Model with restricted cubic spline* |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+
+**Role codes:** Outcome, Exposure, Confounder, Mediator, Effect modifier, Predictor (prediction studies), Instrument, Auxiliary (for imputation only), Design (ID, weight, strata, PSU), Descriptive only.
+
+**Derived variables** (every derived variable is built in code and checked against its inputs)
+
+| New variable | Built from | Rule | Do-file and line | Checked by and date |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+**Outcome and exposure definitions** (write them out in full; these are the sentences reviewers check)
+
+| Variable | Full definition | Validated against or reference | Known measurement error and its likely direction |
+| --- | --- | --- | --- |
+| Primary outcome |  |  |  |
+| Main exposure |  |  |  |
+
+**Stata: labels and value labels**
+
+```stata
+label variable diab "Type 2 diabetes"
+label define yesno 0 "No" 1 "Yes"
+label values diab yesno
+label define incq 1 "Lowest" 2 "Second" 3 "Middle" 4 "Fourth" 5 "Highest"
+label values incq incq
+mvdecode income, mv(-7 = .a \ -8 = .b)    // refused, don't know
+notes diab: Derived in 02_clean.do from hba1c, fpg, dx_diab, med_diab
+codebook diab incq age, compact
+```
+
+- [ ] Every analysis variable has a row, role and coding
+- [ ] Missing-value codes defined and converted to Stata extended missing values
+- [ ] Continuous variables kept continuous unless there is a strong reason (no arbitrary cut points)
+- [ ] Derived variables built in code and checked

@@ -1,0 +1,52 @@
+---
+title: "How to use this handbook"
+---
+
+Use this handbook as an operating manual, not a textbook: open the chapter for the stage you are in, work through its checklist, and do not move on until its deliverables exist.
+
+## What it covers
+
+The handbook follows the research lifecycle in 18 chapters, grouped into five parts. The back matter adds a final quality-assurance checklist, a methods quick-reference table, a troubleshooting guide, a glossary and a short reading list.
+
+| Part | Chapters | Open it when you are… |
+| --- | --- | --- |
+| I. Research foundations | 1 Research problem and questions · 2 Literature review and gaps · 3 Frameworks and hypotheses · 4 Study design | turning an idea into a fundable, answerable question |
+| II. Data and variables | 5 Population, sampling and sample size · 6 Variables and operationalisation · 7 Data collection and management · 8 Cleaning and exploratory analysis | planning data and preparing it for analysis |
+| III. Statistical analysis | 9 Statistical test selection · 10 Regression and advanced methods · 11 Confounding, bias and causal inference · 12 Missing data and outliers · 13 Assumptions, diagnostics and validation · 14 Sensitivity, subgroup and robustness analyses | choosing, running and checking the analysis |
+| IV. Advanced applications | Health economics, epidemiology, HTA, predictive analytics and three full case studies | applying methods to a real problem from start to finish |
+| V. Reporting and publication | 15 Interpreting results · 16 Discussion and limitations · 17 Writing and publication · 18 Reproducibility, transparency and ethics | writing up, submitting and archiving |
+
+## How every chapter is built
+
+Each chapter uses the same seven blocks, so you always know where to look.
+
+| Block | What it gives you |
+| --- | --- |
+| A. Objective | What this stage must achieve |
+| B. Workflow | The steps, in order |
+| C. Checklist | Boxes to tick before you move on |
+| D. Decisions | The choices you must make and how to make them |
+| E. Examples | Worked examples from epidemiology, health economics, clinical research, health services research and healthcare machine learning |
+| F. Common mistakes | What goes wrong, why, and how to prevent it |
+| G. Deliverables | The documents or outputs that must exist before the next stage |
+
+## Conventions
+
+- **Checkboxes** in this doc can be ticked. For a fresh copy per project, use the companion Research Project Workbook.
+- **Hypothetical** marks any invented number, dataset or result used to teach. None of these are published evidence.
+- **Stata** is used for code examples from Part II onward. Commands are shown for Stata 17 or later.
+- **References** are real and listed at the end of each part. Reporting guidelines are named where they apply.
+
+## Three ways to use it
+
+1. **Planning a study:** read Part I in order, then Chapters 5–7. Use the master checklist below as your project plan.
+2. **Analysing data:** start with the quick-reference flowchart and the methods quick-reference table (back matter), then go to Chapters 9–14. When something looks wrong, use the troubleshooting guide.
+3. **Writing up:** use Part V and the final quality-assurance checklist (back matter) before submission.
+
+## The three companion resources
+
+| Resource | Role |
+| --- | --- |
+| Research Handbook (this doc) | The reference: what to do, why and how |
+| [Research Project Workbook](../workbook/index.qmd) | The working file: fillable checklists, variable dictionary, DAG and SAP templates |
+| [Statistical Decision Guide](../decision-guide.qmd) | The quick visual guide for choosing a test or model |

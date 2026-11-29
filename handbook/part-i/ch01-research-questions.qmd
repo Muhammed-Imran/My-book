@@ -1,0 +1,91 @@
+---
+title: "Chapter 1. Identifying a research problem and developing research questions"
+---
+
+## A. Objective
+
+Turn a broad concern into one primary research question that is specific, answerable with available data, and clearly typed as descriptive, predictive or causal.
+
+## B. Step-by-step workflow
+
+1. **Write the problem statement.** Who is affected, what is happening, how big it is, and why it matters. One paragraph, with one or two numbers from a cited source.
+2. **Name the knowledge gap.** What is unknown, uncertain or contested? ([Chapter 2](ch02-literature-review.qmd) confirms this.)
+3. **Decide the question type.** Use the table in block D. This choice drives design, analysis and wording.
+4. **Structure the question.** Use PICO, PECO or another framework (block D).
+5. **Narrow the scope.** Fix the population, setting, time period and outcome definition.
+6. **Test the question.** Apply FINER and check data access.
+7. **Separate objectives.** One primary objective; a few secondary objectives; any exploratory aims labelled as exploratory.
+8. **Get feedback.** Share the one-page question with a methodologist, a content expert and, where possible, a patient or service user.
+
+## C. Researcher's checklist
+
+- [ ] Problem statement is one paragraph and cites its burden numbers
+- [ ] Question type is named (descriptive, association, predictive, causal)
+- [ ] Population, exposure or intervention, comparator, outcome and time frame are all defined
+- [ ] The outcome can be measured in the data I can access
+- [ ] The question passes all five FINER criteria
+- [ ] Only one primary objective exists
+- [ ] Exploratory aims are labelled as exploratory
+- [ ] Wording matches the question type (for example, no “effect of” in a purely descriptive study)
+
+## D. Decision-making framework
+
+**Decision 1: What type of question is this?** This is the most important early decision. Each type needs different designs, methods and wording ([Hernán, Hsu and Healy, 2019](https://doi.org/10.1080/09332480.2019.1579578); [Shmueli, 2010](https://doi.org/10.1214/10-STS330)).
+
+| Question type | Typical wording | Goal | Key output | Variable selection driven by |
+| --- | --- | --- | --- | --- |
+| Descriptive | “What is the prevalence of…?” “How does X vary by…?” | Summarise a population | Proportions, rates, means with 95% CI | The population and subgroups of interest |
+| Hypothesis test of difference | “Is X different between groups A and B?” | Decide whether a difference exists | Test statistic, p-value plus effect size and CI | The comparison of interest |
+| Association (estimation) | “Is X associated with Y, after accounting for Z?” | Measure the size of a relationship | Adjusted OR, RR, HR, β with 95% CI | Theory and literature |
+| Prediction | “Can we predict Y using X1…Xk?” | Forecast an outcome for individuals | Discrimination (C-statistic), calibration, net benefit | Predictive value and availability at prediction time |
+| Causal | “What is the effect of X on Y?” “What would happen if…?” | Estimate what would change under an intervention | Causal effect (risk difference, risk ratio) under stated assumptions | A causal model (DAG) |
+
+> Rule: decide the type first, then write the question. Do not use causal words (“effect”, “impact”, “leads to”) unless you plan a causal design and analysis. Do not hide a causal aim behind the word “association” — if the real goal is causal, say so and use causal methods ([Hernán, 2018](https://doi.org/10.2105/AJPH.2018.304337)).
+
+**Decision 2: Which structure fits?**
+
+| Framework | Elements | Best for |
+| --- | --- | --- |
+| PICO | Population, Intervention, Comparator, Outcome | Interventions, trials, effectiveness ([Richardson et al., 1995](https://pubmed.ncbi.nlm.nih.gov/7582737/)) |
+| PICOTS | PICO + Timing + Setting | Health technology assessment, systematic reviews |
+| PECO | Population, Exposure, Comparator, Outcome | Observational exposures, e.g. environment or socioeconomic status ([Morgan et al., 2018](https://doi.org/10.1016/j.envint.2018.07.015)) |
+| PIRD | Population, Index test, Reference standard, Diagnosis | Diagnostic accuracy |
+| PICOTS for prediction | Population, Index model, Comparator, Outcome, Timing, Setting | Prediction model studies (used with PROBAST) |
+| SPIDER | Sample, Phenomenon of Interest, Design, Evaluation, Research type | Qualitative and mixed methods ([Cooke et al., 2012](https://doi.org/10.1177/1049732312452938)) |
+
+**Decision 3: Is the question good enough?** Apply FINER ([Browner et al., 2022](https://www.wolterskluwer.com/en/solutions/ovid/designing-clinical-research-3464)).
+
+| Criterion | Test question | Red flag |
+| --- | --- | --- |
+| Feasible | Do I have enough participants, data, time, money and skills? | Sample size needs far more cases than the data hold |
+| Interesting | Will clinicians, policy makers or patients care about the answer? | Only the research team cares |
+| Novel | Does it confirm, refute or extend earlier findings? | A recent high-quality systematic review already answers it |
+| Ethical | Can it be done without undue risk, and will an ethics committee approve it? | Withholding known effective care |
+| Relevant | Will the answer change practice, policy or future research? | No decision depends on the answer |
+
+## E. Practical examples
+
+| Field | Weak question | Strong question | Type |
+| --- | --- | --- | --- |
+| Epidemiology | Does poverty cause diabetes? | Among adults aged 30–79 in a national household survey, is lower household income associated with higher prevalence of type 2 diabetes, after accounting for age, sex and urban–rural residence? | Association |
+| Health economics | Is the programme worth it? | In adults with hypertension in primary care, what is the incremental cost per QALY gained of a community health worker–led programme compared with usual care, over a 10-year horizon, from the health system perspective? | Causal (economic evaluation) |
+| Clinical | Do statins help older people? | In adults aged 75 or more without cardiovascular disease, does starting a statin reduce 5-year major cardiovascular events compared with not starting one? | Causal |
+| Health services | Why are readmissions high? | Among adults discharged alive from medical wards in three hospitals in 2023–2024, which factors available at discharge predict unplanned readmission within 30 days? | Prediction |
+| Machine learning | Can AI predict sepsis? | In adult ICU admissions, does a gradient-boosted model using the first 6 hours of routine data predict sepsis within 48 hours with better discrimination and calibration than qSOFA, under temporal validation? | Prediction |
+
+## F. Common mistakes
+
+| Mistake | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Question too broad (“factors affecting health”) | Fear of missing something | Fix one outcome, one population, one main exposure |
+| Mixing prediction and causation | Both use regression, so they seem the same | Name the question type before choosing variables |
+| Causal language for a cross-sectional association | Habit, or wish for impact | Match verbs to design: “associated with” for descriptive associations; “effect” only with causal design and assumptions |
+| Outcome not available in the data | Question written before checking data | Check the data dictionary before finalising the question |
+| Many primary outcomes | Wanting every result to count | One primary outcome; others secondary; correct for multiplicity if several are confirmatory |
+| Question changed after seeing results (HARKing) | Pressure for positive findings | Register or time-stamp the question and protocol ([Kerr, 1998](https://doi.org/10.1207/s15327957pspr0203_4)) |
+
+## G. Deliverables before moving to Chapter 2
+
+- One-page research question brief: problem statement, gap, question type, structured question (PICO/PECO), primary and secondary objectives
+- FINER assessment table
+- Confirmation of data access, or a data source plan

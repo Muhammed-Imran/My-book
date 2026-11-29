@@ -1,0 +1,107 @@
+---
+title: "Chapter 16. Discussion, limitations and implications"
+---
+
+## A. Objective
+
+Explain what the findings mean, how they fit with other evidence, how far they can be trusted and generalised, and what should happen next — using language no stronger than the design and analysis support.
+
+## B. Step-by-step workflow
+
+1. **State the principal finding** in one or two sentences, with its size and uncertainty.
+2. **Compare with earlier evidence**, including studies that disagree; explain likely reasons for differences (population, design, definitions, bias).
+3. **Discuss possible mechanisms** briefly, marked as interpretation, not finding.
+4. **Assess strengths and limitations** systematically: confounding, selection, information bias, missing data, precision, generalisability (Decision 2).
+5. **State the likely direction and size of each important bias**, and what you did about it.
+6. **Discuss generalisability (transportability)** to other populations and settings.
+7. **Draw implications** for practice, policy and research that match the strength of the evidence (Decision 4).
+8. **Write a conclusion** that answers the research question and nothing more.
+
+## C. Researcher's checklist
+
+- [ ] Principal finding stated first, with estimate and uncertainty
+- [ ] Findings compared with the most relevant studies, including contradictory ones
+- [ ] Each important limitation has a likely direction, size and mitigation
+- [ ] Generic limitations (“small sample”, “cross-sectional design”) explained in terms of their consequences
+- [ ] Causal language matches the design (Decision 3)
+- [ ] Generalisability discussed for named populations and settings
+- [ ] Implications are proportionate; research gaps are specific
+- [ ] Conclusion answers the question asked and repeats no new results
+
+## D. Decision-making framework
+
+**Decision 1: How should the discussion be structured?** A structured approach makes discussions clearer and less prone to over-claiming ([Docherty and Smith, 1999](https://doi.org/10.1136/bmj.318.7193.1224)).
+
+| Paragraph | Content |
+| --- | --- |
+| 1. Principal findings | What was found, with size and uncertainty |
+| 2. Comparison with other studies | Agreement and disagreement, and possible reasons |
+| 3. Strengths and limitations | Systematic, with direction and size of bias |
+| 4. Meaning and mechanisms | Possible explanations, clearly marked as interpretation |
+| 5. Implications | For clinicians, policy makers, researchers — proportionate to evidence |
+| 6. Unanswered questions | Specific next studies (design, population, outcome) |
+
+**Decision 2: How should a limitation be written?** Many papers list limitations without saying what they mean ([Ioannidis, 2007](https://doi.org/10.1016/j.jclinepi.2006.09.011)). Use four parts:
+
+| Part | Question to answer |
+| --- | --- |
+| What | What was the problem? |
+| So what | Which way would it bias the result, and by roughly how much? |
+| What we did | Design or analysis steps to reduce it (with sensitivity results) |
+| What remains | How much uncertainty is left, and how it affects the conclusion |
+
+**Decision 3: Which language fits the design?**
+
+| Design and analysis | Appropriate verbs | Avoid |
+| --- | --- | --- |
+| Randomised trial (well conducted) | reduced, increased, caused, prevented | — |
+| Observational study with explicit causal design and assumptions (target trial emulation, DiD, IV) | “we estimated that X reduced Y, under the assumptions of …” | Unqualified causal claims |
+| Observational association study | was associated with, was higher among | affects, leads to, drives, impact |
+| Cross-sectional study | was more prevalent among | risk, incidence, predicts future |
+| Prediction model | predicted, discriminated, was calibrated | identifies causes, explains |
+| Economic evaluation | was estimated to be cost-effective at λ, with probability p | “is cost-effective” without threshold or uncertainty |
+
+**Decision 4: How strong can the implications be?**
+
+| Strength of evidence | Appropriate implication |
+| --- | --- |
+| Consistent high-certainty evidence (e.g. several good trials) | Practice or policy recommendation |
+| One well-conducted study, moderate certainty | Consider in guidelines; confirm in other settings |
+| Observational association with plausible residual bias | Hypothesis for causal studies; target for monitoring |
+| Exploratory or post hoc finding | Hypothesis-generating only |
+| Prediction model validated in one setting | External validation and impact study before use |
+
+**Decision 5: Do the results apply elsewhere?** Generalisability depends on whether effect modifiers are distributed differently in the target population, not just on whether the sample was “representative” ([Lesko et al., 2017](https://doi.org/10.1097/EDE.0000000000000664)). Name the populations to which results are likely to apply, and those to which they may not.
+
+## E. Practical examples
+
+**Limitation paragraphs (from the case studies)**
+
+- **Case study 1 (cross-sectional):** *“Because income and diabetes were measured at the same time, diabetes may have reduced income rather than the reverse; this would exaggerate the association. Restricting to people diagnosed in the past two years (not shown) gave a similar estimate, but reverse causation cannot be excluded. Residual confounding by diet is also possible: the E-value of 2.19 indicates that a confounder would need to be strongly related to both income and diabetes to explain the finding fully.”*
+- **Case study 2 (model-based CEA):** *“The effect of the programme on cardiovascular events was extrapolated from its effect on blood pressure; if the true relative risk were 0.90 rather than 0.80, the ICER would rise to about $14,700 per QALY. This parameter dominated the value of further research.”*
+- **Case study 3 (prediction model):** *“Readmissions to hospitals outside the three study sites were not captured, so the outcome rate and the model's apparent accuracy may be underestimated; calibration-in-the-large should be checked before use in other settings.”*
+
+**Calibrating conclusions**
+
+| Over-claiming | Calibrated |
+| --- | --- |
+| “Poverty causes diabetes; income support will prevent it.” | “Lower income was associated with higher diabetes prevalence. Longitudinal and quasi-experimental studies are needed to test whether raising income reduces diabetes risk.” |
+| “The CHW programme should be scaled up nationally.” | “The programme is likely to be cost-effective only if decision makers value a QALY above about $7,000; a larger trial of its effect on cardiovascular events would reduce decision uncertainty.” |
+| “Our model identifies patients who will be readmitted.” | “Our model predicted readmission with moderate discrimination (C = 0.73) and good calibration in a later period; its effect on readmissions needs to be tested before routine use.” |
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Treating correlation as causation in the discussion | Misleads readers and decision makers | Causal verbs after an association analysis | Use design-appropriate language (Decision 3) |
+| Generic, unexplained limitations | Readers cannot judge the impact | “This study has limitations, including its cross-sectional design” | Four-part limitation statements |
+| Ignoring studies that disagree | Biased picture of the evidence | Only supportive references cited | Discuss contradictory evidence and reasons |
+| Recommending policy from one observational study | Over-reach | Strong recommendations with weak designs | Implications proportionate to evidence (Decision 4) |
+| New results in the discussion | Confuses readers | Numbers not in results section | All results in Results |
+| Conclusions that go beyond the question | Spin | Conclusion mentions outcomes not studied | Answer the stated question only |
+
+## G. Deliverables before moving to Chapter 17
+
+- Structured discussion draft (six paragraphs)
+- Limitations table: issue, direction, size, mitigation, residual impact
+- Conclusion of two or three sentences answering the research question

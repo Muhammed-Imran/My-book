@@ -1,0 +1,144 @@
+---
+title: "Chapter 12. Missing data and outlier management"
+---
+
+## A. Objective
+
+Understand why data are missing, choose a method whose assumptions fit that reason, and show how much the conclusions depend on those assumptions. Treat extreme values the same way: check, decide by rule, and test the decision.
+
+## B. Step-by-step workflow
+
+**Missing data**
+
+1. **Prevent it** at the design stage: short forms, required fields, retention plans, reasons recorded for every missing value.
+2. **Quantify it**: % missing per variable, % of participants with any missing value, by exposure group (`misstable summarize`, `misstable patterns`).
+3. **Explore predictors of missingness**: compare people with and without the value on observed characteristics (logistic regression of a missingness indicator).
+4. **Argue the likely mechanism** using the data, the data-collection process and subject knowledge (Decision 1). It cannot be proven from the data.
+5. **Choose the primary method** that fits the mechanism and the analysis (Decision 2).
+6. **If using multiple imputation, build the imputation model properly** (Decision 3).
+7. **Check the imputations**: compare distributions of observed and imputed values; check convergence.
+8. **Run MNAR sensitivity analyses** for the main result (e.g. delta adjustment).
+9. **Report** amounts, patterns, assumed mechanism, method and sensitivity results ([Lee et al., 2021](https://doi.org/10.1016/j.jclinepi.2021.01.008)).
+
+**Outliers**
+
+1. **Flag** unusual values by pre-set rules (Decision 4).
+2. **Check against the source**; correct errors.
+3. **Keep real values**; choose methods robust to them if needed.
+4. **Run the main analysis with and without** influential points as a sensitivity analysis.
+
+## C. Researcher's checklist
+
+- [ ] Missingness reported for every analysis variable and by exposure group
+- [ ] Predictors of missingness explored
+- [ ] Mechanism argued (MCAR, MAR, MNAR) with reasons
+- [ ] Primary method chosen to match the mechanism; complete-case analysis justified if used
+- [ ] Imputation model includes the outcome, all analysis variables and auxiliary variables
+- [ ] Number of imputations at least the % of incomplete cases
+- [ ] Imputed values checked against observed values
+- [ ] MNAR sensitivity analysis done for the primary outcome
+- [ ] No mean imputation, LOCF or missing-indicator method for confounders
+- [ ] Outlier rules set before analysis; errors corrected; real values kept
+- [ ] Results with and without influential observations compared
+
+## D. Decision-making framework
+
+**Decision 1: What is the likely missing-data mechanism?** The mechanism describes whether missingness depends on observed or unobserved values (Little and Rubin, 2019).
+
+![**What drives missingness decides the method.** Missing-data mechanisms · small DAGs with missingness indicator R.](../../images/fig-15-missing-mechanisms.png){fig-alt="What drives missingness decides the method" .lightbox}
+
+| Mechanism | Definition | Health example | Can the data tell? |
+| --- | --- | --- | --- |
+| MCAR — missing completely at random | Missingness unrelated to any data, observed or not | Blood samples lost in a courier accident | Partly: if missingness is related to observed variables, it is not MCAR |
+| MAR — missing at random | Missingness depends only on observed data | Older adults skip the income question; age is recorded | No: MAR cannot be verified, only made plausible |
+| MNAR — missing not at random | Missingness depends on the unobserved value itself, even after accounting for observed data | High earners refuse to report income; patients who feel worse skip quality-of-life forms | No: requires assumptions and sensitivity analysis |
+
+**Decision 2: Which method?**
+
+| Method | Valid when | Strengths | Limitations | Verdict |
+| --- | --- | --- | --- | --- |
+| Complete-case analysis | MCAR; also for regression coefficients when missingness does not depend on the outcome given the covariates, even if MNAR in covariates ([Hughes et al., 2019](https://doi.org/10.1093/ije/dyz032)) | Simple, transparent | Loses power; biased if missingness depends on the outcome | Acceptable primary or sensitivity analysis when justified |
+| Multiple imputation (MI) | MAR, with a correct imputation model | Uses all data; flexible; handles many variables ([Sterne et al., 2009](https://doi.org/10.1136/bmj.b2393)) | Needs care; results depend on the imputation model | Common primary method under MAR |
+| Likelihood-based (mixed models, FIML) | MAR, for outcomes in longitudinal data | No imputation needed | Covariate missingness still needs handling | Good for repeated outcomes |
+| Inverse-probability weighting | MAR, with a correct model for being observed | Natural for dropout and censoring | Unstable with extreme weights | Useful for monotone dropout |
+| Delta adjustment, pattern-mixture, selection models | MNAR under stated assumptions | Shows how conclusions change under departures from MAR | Assumptions cannot be tested | Sensitivity analysis |
+| Mean or single imputation | Never in general | — | Underestimates variance; biases associations | Avoid |
+| Last observation carried forward (LOCF) | Rarely, if ever | — | Assumes no change; biased in either direction | Avoid |
+| Missing-indicator method | Baseline covariates in randomised trials only ([Groenwold et al., 2012](https://doi.org/10.1503/cmaj.110977)) | Simple | Biased for confounders in observational studies | Avoid for observational confounders |
+
+**Decision 3: How do I build a good multiple imputation model?** ([White et al., 2011](https://doi.org/10.1002/sim.4067))
+
+| Rule | Why |
+| --- | --- |
+| Include the outcome in the imputation model | Leaving it out biases associations toward the null |
+| Include every variable in the analysis model, in the same form (splines, interactions, survey design variables) | The imputation model must be at least as rich as the analysis model |
+| Add auxiliary variables that predict missingness or the missing values | Makes MAR more plausible and improves precision |
+| Match the method to each variable (`regress`, `logit`, `ologit`, `mlogit`, `pmm`) | Respects variable type and range |
+| For survival outcomes, include the event indicator and the Nelson–Aalen cumulative hazard | Correct imputation with censored data |
+| Impute separately by arm in trials, or include arm and its interactions | Preserves treatment effects |
+| Use enough imputations: m ≥ % of incomplete cases (e.g. 30% incomplete → 30 imputations) | Stable estimates and SEs |
+| Combine with Rubin's rules (`mi estimate`) | Correct uncertainty |
+
+**Decision 4: What is an outlier, and what do I do with it?**
+
+| Check | Rule (set before analysis) | Action |
+| --- | --- | --- |
+| Impossible value | Outside physiological or logical limits | Correct from source or set to missing; log it ([Chapter 8](../part-ii/ch08-cleaning-exploration.qmd)) |
+| Univariate extreme | Beyond Q1 − 3×IQR or Q3 + 3×IQR, or | z |
+| Regression outlier | Studentised residual | r |
+| High leverage | Leverage > 2(k+1)/n | Check whether the point drives the result |
+| Influential observation | Cook's distance clearly larger than others (e.g. > 4/n as a flag), DFBETA | Sensitivity analysis with and without |
+| Real but extreme (costs, length of stay) | Expected in skewed data | Keep; use GLM, robust or quantile regression; do not trim the mean away |
+
+Winsorising or trimming changes the estimand (e.g. a trimmed mean is no longer the mean). If used, pre-specify it and report it as a sensitivity analysis.
+
+## E. Practical examples
+
+| Field | Missing-data situation | Likely mechanism | Recommended handling |
+| --- | --- | --- | --- |
+| Epidemiology (survey) | 18% missing household income | MAR given education, assets, region — but possibly MNAR for high earners | MI with auxiliary variables (assets, occupation) and survey design variables (`mi svyset`); delta-adjusted sensitivity analysis |
+| Health economics (trial) | 25% missing 12-month cost diaries | MAR given baseline costs and health status; possibly MNAR | MI by arm including baseline cost and EQ-5D; report complete-case as sensitivity |
+| Clinical trial | 12% dropout before the 6-month outcome | MAR given earlier measurements; MNAR possible | Mixed model for repeated measures or MI; tipping-point / delta analysis |
+| Health services (EHR) | Lab tests missing for many patients | MNAR-like: tests ordered because patients look unwell (“informative presence”) | Model missingness as information; sensitivity analyses; be cautious with MAR |
+| Machine learning | Missing predictors at prediction time | Depends on workflow | Imputation fitted on training data only; a missingness indicator may be a legitimate predictor if available at prediction time |
+
+**Stata: multiple imputation by chained equations**
+
+```stata
+misstable patterns diabetes inc_q educ bmi, frequency
+logit miss_inc age i.female i.urban i.educ i.diabetes   // predictors of missingness
+
+mi set mlong
+mi register imputed inc_q educ bmi
+mi register regular diabetes age_s* female urban assets_idx
+mi svyset psu [pweight = sampwt], strata(stratum)
+
+mi impute chained (ologit) inc_q educ (pmm, knn(10)) bmi ///
+    = i.diabetes age_s* i.female i.urban assets_idx, add(30) rseed(2026) augment
+
+mi estimate, or: svy: logistic diabetes i.inc_q age_s* i.female i.educ i.urban
+```
+
+**Delta-adjusted sensitivity analysis (MNAR):** after imputation, shift the imputed values of the key variable by a stated amount (for example, assume people with missing income are one quintile richer than predicted), re-estimate, and report how the result changes over a range of shifts. The point at which the conclusion changes is the “tipping point”.
+
+**Outliers in costs (hypothetical):** 12 patients (1%) had annual costs above $80,000, all verified ICU stays. Kept in the primary GLM analysis; a sensitivity analysis excluding them changed the ratio of mean costs from 1.32 to 1.27.
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Ignoring missing-data mechanisms | Bias of unknown size and direction | “Missing values were excluded” with no reasoning | Argue the mechanism; choose method; sensitivity analysis |
+| Assuming MI always fixes missing data | MI is only valid under MAR with a good imputation model | Imputation model omits the outcome or auxiliaries | Follow the MI rules; consider complete-case where valid |
+| Mean imputation or LOCF | Wrong variances and biased estimates | Single imputed dataset | MI, likelihood methods or IPW |
+| Missing-indicator for confounders | Residual confounding | Dummy for “missing” in observational models | MI or complete-case |
+| Too few imputations | Unstable results | m = 5 with 40% incomplete | m ≥ % incomplete |
+| Deleting outliers without checking | Removes real, important information | Fewer observations than raw data without a log | Verify; keep real values; robust methods; sensitivity analysis |
+| Inappropriate transformations to tame outliers | Changes the estimand | Log or trimmed results reported as means | Choose models that keep the scale of interest |
+
+## G. Deliverables before moving to Chapter 13
+
+- Missing-data table (by variable and exposure group) and pattern summary
+- Written argument for the assumed mechanism
+- Imputation model specification and Stata code, with diagnostics
+- MNAR sensitivity analysis plan or results
+- Outlier log with decisions, and with/without sensitivity results

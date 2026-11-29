@@ -1,0 +1,61 @@
+---
+title: "12. Ethics, registration, deviations and data sharing (Ch 18)"
+---
+
+**Ethics**
+
+| Item | Entry |
+| --- | --- |
+| Ethics committee |  |
+| Application submitted (date) |  |
+| Approval number and date (or exemption letter) |  |
+| Consent approach (written, verbal, waiver) and justification |  |
+| Vulnerable groups involved and safeguards |  |
+| Privacy measures (de-identification, secure storage, access) |  |
+| Amendments submitted (dates, reasons) |  |
+
+**Registration**
+
+| Item | Entry |
+| --- | --- |
+| Registry (ClinicalTrials.gov, WHO primary registry, PROSPERO, OSF) |  |
+| Registration ID |  |
+| Date registered |  |
+| Registered before enrolment or data access? |  |
+| Protocol and SAP public location |  |
+
+**Deviation log** (any change from the protocol or SAP, recorded when it happens)
+
+| Date | Planned (protocol or SAP section) | What changed | Reason | Before or after seeing outcome data? | Effect on results | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
+
+**Data and code sharing**
+
+| Item | Entry |
+| --- | --- |
+| Sharing route (open repository, controlled access, apply to data owner) |  |
+| Repository and DOI for code |  |
+| Repository and DOI for data, or access instructions |  |
+| What is shared (data, codebook, code, synthetic data) |  |
+| Licence |  |
+
+Data-sharing statement (draft):
+
+> *De-identified data are available \[openly at DOI / on request to the data access committee at … / from … under licence\]. Analysis code is available at \[DOI\].*
+
+**Declarations**
+
+| Item | Entry |
+| --- | --- |
+| Funding statement (role of the funder) |  |
+| Conflicts of interest (ICMJE forms collected for all authors?) |  |
+| Author contributions (CRediT) |  |
+| Use of AI tools (what, for which tasks, how checked) |  |
+
+- [ ] Approval in place before data collection or access
+- [ ] Registered before enrolment (trials) or before analysis (observational)
+- [ ] Deviation log up to date and reported in the paper
+- [ ] Code (and data or access route) deposited with a DOI

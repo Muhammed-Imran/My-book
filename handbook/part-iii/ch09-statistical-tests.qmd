@@ -1,0 +1,235 @@
+---
+title: "Chapter 9. Selecting appropriate statistical tests"
+---
+
+## A. Objective
+
+Match each analysis to the kind of question being asked, the type of outcome and the structure of the data, and report the size of the effect with its uncertainty — not just whether p < 0.05.
+
+## B. Step-by-step workflow
+
+1. **Restate the aim and its type**: hypothesis test, estimation, prediction or causal inference (Decision 1).
+2. **Name the outcome type**: continuous, ordinal, binary, nominal, count, time-to-event.
+3. **Count the groups** and decide whether observations are **independent or paired** (Decision 4).
+4. **Check for clustering or repeated measures.** If present, simple tests are wrong — go to [Chapter 10](ch10-regression-advanced-methods.qmd) (mixed models, GEE).
+5. **Decide which quantity you want to compare**: mean, proportion, median, whole distribution or a ratio (Decision 3).
+6. **Choose the test and its effect size together** (Decision 7). A test without an effect size is incomplete.
+7. **Plan the assumption checks** using plots, not only formal tests.
+8. **Plan for multiple comparisons** if there are several primary outcomes, groups or time points (Decision 6).
+9. **Write all of this into the SAP** before analysing outcomes.
+10. **Report** the effect size, its 95% CI and the exact p-value.
+
+## C. Researcher's checklist
+
+- [ ] Analysis type (test, estimate, predict, causal) is stated for every aim
+- [ ] Outcome type and number of groups are identified
+- [ ] Independence vs pairing is decided; clustering is handled
+- [ ] The quantity compared (mean, proportion, distribution) is chosen for a scientific reason
+- [ ] Test choice does not rest on a normality test alone
+- [ ] An effect size with 95% CI is planned for every test
+- [ ] Multiple comparison strategy is written in the SAP
+- [ ] Assumption checks are planned with plots
+- [ ] Stata commands are listed in the SAP
+
+## D. Decision-making framework
+
+**Decision 1: What kind of analysis is this?** These four are often confused. They use similar software but answer different questions and are judged by different standards ([Shmueli, 2010](https://doi.org/10.1214/10-STS330); [Hernán, Hsu and Healy, 2019](https://doi.org/10.1080/09332480.2019.1579578)).
+
+|  | Hypothesis testing | Estimation | Prediction | Causal inference |
+| --- | --- | --- | --- | --- |
+| Question | Is there an effect or difference? | How big is it, and how certain are we? | What will happen to this individual? | What would happen if we intervened? |
+| Main output | p-value against a null hypothesis | Effect size with 95% CI | Predicted risk or value | Causal effect under stated assumptions |
+| Judged by | Type I and II error rates | Precision and bias | Discrimination, calibration, clinical utility on new data | Validity of assumptions (exchangeability, positivity, consistency) |
+| Variables chosen by | The comparison | Theory, DAG | Predictive value, availability at prediction time | DAG |
+| Coefficients | Tested | Interpreted | Usually not interpreted | Only the exposure effect is interpreted |
+| Typical error | “p > 0.05 so no effect” | Reporting only p | Judging only on training data | Causal claims without a causal design |
+
+In health research, estimation should be the default. A p-value alone says nothing about size or importance ([Wasserstein and Lazar, 2016](https://doi.org/10.1080/00031305.2016.1154108)).
+
+**Decision 2: Which descriptive statistics?**
+
+| Data | Centre | Spread | Also report |
+| --- | --- | --- | --- |
+| Continuous, symmetric | Mean | SD | Range if useful |
+| Continuous, skewed | Median (and mean for costs) | IQR (and SD for costs) | % at zero if many zeros |
+| Binary, nominal | Proportion | 95% CI for key proportions | Denominator |
+| Ordinal | Median or proportion in each level | IQR | Full distribution |
+| Rates | Events per person-time | 95% CI | Total person-time |
+| Survey data | Weighted mean or proportion | Design-based SE or CI | Unweighted n |
+
+SD describes spread in the data; the standard error (SE) describes the precision of an estimate. Do not use SE to describe data.
+
+**Decision 3: Parametric or non-parametric?** The usual rule — “test for normality, then pick” — is poor practice. In large samples, normality tests flag trivial departures; in small samples, they miss important ones. The t-test compares means and is robust to non-normality in moderate to large samples because of the central limit theorem ([Lumley et al., 2002](https://doi.org/10.1146/annurev.publhealth.23.100901.140546); [Fagerland, 2012](https://doi.org/10.1186/1471-2288-12-78)). Use Welch's version by default; it does not assume equal variances ([Delacre et al., 2017](https://doi.org/10.5334/irsp.82)). Choose by the quantity you need:
+
+![**Choose by the quantity you need, not by a normality test.** Choosing a two-group comparison for a continuous outcome · 3 decisions, 4 options.](../../images/fig-10-two-group-choice.png){fig-alt="Choose by the quantity you need, not by a normality test" .lightbox}
+
+| Approach | What it compares | Strength | Limitation |
+| --- | --- | --- | --- |
+| Welch t-test, ANOVA | Means | Effect in original units; fits budgets and totals | Very heavy tails or tiny samples |
+| Bootstrap CI for mean difference | Means | No distribution assumption | Needs moderate n; not for tiny samples |
+| t-test on log values | Geometric means (ratio) | Good for multiplicative data (biomarkers) | Not the arithmetic mean; wrong for costs |
+| Mann–Whitney, Kruskal–Wallis | Whether one group tends to have larger values, P(X > Y) | Robust to outliers; works for ordinal data | Not a test of medians unless shapes are equal; harder to interpret |
+| Quantile regression | Medians or other percentiles | Direct median difference with adjustment | Less familiar; needs larger samples |
+
+**Decision 4: Independent or paired?** Observations are **paired** when each value in one group is linked to one in the other: before and after in the same person, matched case–control pairs, crossover trials, two eyes of one person. Paired tests use the within-pair difference and are usually more powerful. With more than two time points, or many measurements per person, use mixed models or GEE ([Chapter 10](ch10-regression-advanced-methods.qmd)).
+
+**Decision 5: Which correlation or agreement measure?**
+
+| Measure | Data | Use when | Caution |
+| --- | --- | --- | --- |
+| Pearson r | Two continuous | Linear relationship | Sensitive to outliers and non-linearity; always plot |
+| Spearman ρ | Ordinal or skewed continuous | Monotonic relationship | Measures rank association only |
+| Kendall τ | Ordinal, small samples, many ties | Robust rank association | Values smaller than Spearman's |
+| Point-biserial | Binary and continuous | Same as Pearson with 0/1 | Equivalent to a t-test |
+| Phi, Cramér's V | Two categorical | Strength of association in tables | Not directional |
+| Intraclass correlation (ICC) | Repeated ratings | Reliability between raters or occasions | Choose the right ICC form |
+| Cohen's kappa | Categorical ratings | Agreement beyond chance | Depends on prevalence |
+| Bland–Altman limits of agreement | Two measurement methods | Do two methods agree? | Correlation is **not** agreement ([Bland and Altman, 1986](<https://doi.org/10.1016/S0140-6736(86)90837-8>)) |
+
+A correlation coefficient never replaces a plot. The four datasets below are a well-known teaching example ([Anscombe, 1973](https://doi.org/10.1080/00031305.1973.10478966)).
+
+![**Same correlation (r = 0.82), four different patterns: always plot first.** Anscombe FJ, Am Stat 1973 · published teaching dataset, 4 sets of 11 points.](../../images/fig-11-anscombe.png){fig-alt="Same correlation (r = 0.82), four different patterns: always plot first" .lightbox}
+
+**Decision 6: Do I need to correct for multiple testing?**
+
+| Situation | Correction needed? | Method |
+| --- | --- | --- |
+| One pre-specified primary outcome | No | — |
+| Several co-primary outcomes; claim success if any is significant | Yes | Holm (more powerful than Bonferroni) ([Holm, 1979](https://www.jstor.org/stable/4615733)) |
+| All pairwise comparisons after ANOVA | Yes | Tukey or Holm |
+| Many exploratory tests (e.g. biomarker screening) | Control false discovery rate | Benjamini–Hochberg ([Benjamini and Hochberg, 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)) |
+| Secondary outcomes labelled exploratory | Usually no, if clearly labelled | Report all results, not just significant ones |
+| Subgroups | Limit and pre-specify; test interaction | [Chapter 14](ch14-sensitivity-robustness.qmd) |
+
+**Decision 7: Which effect size goes with which test?** ([Lakens, 2013](https://doi.org/10.3389/fpsyg.2013.00863))
+
+| Test | Effect size to report |
+| --- | --- |
+| t-test, ANOVA | Mean difference (units) with 95% CI; standardised: Cohen's d or Hedges' g; η² or ω² for ANOVA |
+| Mann–Whitney, Wilcoxon | Hodges–Lehmann shift with CI; probability of superiority P(X > Y) or rank-biserial r |
+| Chi-square (2×2) | Risk difference, risk ratio or odds ratio with 95% CI |
+| Chi-square (larger tables) | Cramér's V; or proportions by group with CIs |
+| McNemar | Difference in paired proportions with CI; matched odds ratio |
+| Correlation | r or ρ with 95% CI |
+| Log-rank | Hazard ratio (from Cox) and difference in survival at a fixed time |
+
+## E. Method cards and worked examples
+
+Each card follows the same nine points. All numbers in the worked examples are **hypothetical** and chosen to be internally consistent; they are not published findings.
+
+### 9.1 Independent-samples t-test (Welch)
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Compare the **mean** of a continuous outcome between two independent groups |
+| Outcome | Continuous (or a score treated as continuous) |
+| Designs | RCTs with two arms; cross-sectional or cohort comparisons (unadjusted) |
+| Key assumptions | Independent observations; the sampling distribution of the mean difference is approximately normal (true for moderate n unless tails are extreme); Welch does **not** need equal variances |
+| Diagnostics | Histograms or Q–Q plots by group; look for extreme outliers and heavy skew in small samples |
+| Interpretation | “Mean difference = … units (95% CI …)”. The CI shows the range of plausible true differences |
+| If assumptions fail | Bootstrap CI for the mean difference; GLM for skewed outcomes such as costs ([Chapter 10](ch10-regression-advanced-methods.qmd)); rank test if the distribution, not the mean, is the target |
+| Common mistakes | Using Student's (equal-variance) t-test by default; choosing a rank test only because a normality test was significant; reporting only p |
+| Worked example (hypothetical) | Trial of a pharmacist-led programme; 64 per arm. Systolic BP change: mean difference −5.2 mmHg (95% CI −8.7 to −1.7), p = 0.004. Stata: `ttest sbp_change, by(arm) unequal` then `esize twosample sbp_change, by(arm)` |
+
+### 9.2 Mann–Whitney U test (Wilcoxon rank-sum)
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Compare two independent groups when the outcome is ordinal, or when you want to know whether values in one group tend to be larger |
+| Outcome | Ordinal or continuous |
+| Designs | Two-group comparisons in trials or observational studies |
+| Key assumptions | Independent observations; tests P(X > Y) = 0.5. It is a test of medians **only** if both distributions have the same shape |
+| Diagnostics | Plot both distributions; check whether shapes differ |
+| Interpretation | Report the probability of superiority, P(X > Y), or the Hodges–Lehmann shift with CI, plus medians and IQRs for description |
+| If assumptions fail | If shapes differ and you need medians, use quantile regression |
+| Common mistakes | Writing “medians differed significantly”; using it for costs where the mean is what matters |
+| Worked example (hypothetical) | Length of stay, new pathway vs usual care: median 4 vs 5 days; P(X > Y) = 0.40, i.e. a 40% chance a random new-pathway patient stays longer than a random usual-care patient; p = 0.02. Stata: `ranksum los, by(pathway) porder`; Hodges–Lehmann shift with the user-written `cendif` (SSC package `somersd`) |
+
+### 9.3 Paired t-test and Wilcoxon signed-rank test
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Two measurements on the same units (before–after, matched pairs, crossover) |
+| Outcome | Continuous (paired t) or ordinal / skewed differences (signed-rank) |
+| Designs | Pre–post studies, crossover trials, matched designs |
+| Key assumptions | Pairs are independent of each other; paired t: differences roughly normal (or n moderate); signed-rank: differences roughly symmetric |
+| Diagnostics | Histogram of the **differences**, not of each time point |
+| Interpretation | Mean (or pseudo-median) within-pair change with 95% CI |
+| If assumptions fail | Bootstrap the mean difference; for more than two time points use mixed models ([Chapter 10](ch10-regression-advanced-methods.qmd)) |
+| Common mistakes | Analysing paired data with an independent test; claiming a pre–post change was caused by the intervention without a control group |
+| Worked example (hypothetical) | 40 adults in a diabetes education programme. HbA1c change: −0.4 percentage points (95% CI −0.6 to −0.2), p < 0.001. Without a control group, regression to the mean and secular trends could explain part of it. Stata: `ttest hba1c_post == hba1c_pre`; `signrank hba1c_post = hba1c_pre` |
+
+### 9.4 One-way ANOVA and Kruskal–Wallis test
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Compare three or more independent groups |
+| Outcome | Continuous (ANOVA) or ordinal / skewed (Kruskal–Wallis) |
+| Designs | Multi-arm trials; comparisons across sites or categories |
+| Key assumptions | ANOVA: independence, approximately normal residuals, equal variances (use robust or Welch-type alternatives if unequal); Kruskal–Wallis: independence, similar shapes for a location interpretation |
+| Diagnostics | Box plots by group; residual plots; group SDs |
+| Interpretation | The overall test says only that groups differ somewhere; report pre-specified contrasts or adjusted pairwise differences with CIs |
+| If assumptions fail | Regression with robust SEs (`regress y i.group, vce(robust)`); Kruskal–Wallis for ordinal outcomes |
+| Common mistakes | Running all pairwise t-tests without correction; stopping at the overall p-value |
+| Worked example (hypothetical) | Waiting time to specialist appointment across three clinics; overall F-test p = 0.01; Clinic C vs A: +6.1 days (Tukey-adjusted 95% CI 1.2 to 11.0). Stata: `oneway wait clinic, tabulate`; `pwmean wait, over(clinic) mcompare(tukey) effects`; `kwallis wait, by(clinic)` |
+
+### 9.5 Chi-square test and Fisher's exact test
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Association between two categorical variables (independent groups) |
+| Outcome | Binary or nominal |
+| Designs | Cross-sectional, cohort, trial (unadjusted), case-control (with OR) |
+| Key assumptions | Independent observations; chi-square needs adequate expected counts (a common guide: all expected counts ≥ 5 in 2×2 tables); otherwise Fisher's exact test |
+| Diagnostics | Check expected counts (`expected` option) |
+| Interpretation | Report proportions by group plus risk difference and risk ratio (cohort, trial) or odds ratio (case-control), with 95% CI |
+| If assumptions fail | Fisher's exact test; for ordered categories, a trend test or ordinal model |
+| Common mistakes | Reporting only χ² and p; applying it to paired data (use McNemar); ignoring confounding |
+| Worked example (hypothetical) | 30-day readmission: 90/500 (18%) in Hospital A vs 60/500 (12%) in Hospital B. Risk difference 6.0 percentage points (95% CI 1.6 to 10.4); risk ratio 1.50 (95% CI 1.11 to 2.03); p = 0.008. Stata: `tabulate readmit hosp, chi2 exact expected`; `cs readmit hospA` |
+
+### 9.6 McNemar test
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Paired binary outcomes (same people measured twice; matched pairs) |
+| Outcome | Binary |
+| Designs | Pre–post, matched case-control, comparing two diagnostic tests on the same patients |
+| Key assumptions | Pairs independent of each other; only discordant pairs carry information |
+| Diagnostics | Count discordant pairs; use the exact version when they are few |
+| Interpretation | Difference in paired proportions with CI; matched odds ratio = b / c |
+| If assumptions fail | Exact McNemar test; conditional logistic regression for adjustment |
+| Common mistakes | Using chi-square for paired data |
+| Worked example (hypothetical) | 200 clinic records audited before and after training; 25 records changed from incorrect to correct and 10 from correct to incorrect. McNemar χ² = 6.43, p = 0.011; net improvement 7.5 percentage points. Stata: `mcc after before` (or `symmetry after before`) |
+
+### 9.7 Correlation and agreement
+
+| Point | Guidance |
+| --- | --- |
+| When to use | Describe the strength of a relationship (correlation) or whether two methods give the same values (agreement) |
+| Outcome | Two continuous or ordinal variables |
+| Designs | Cross-sectional; method comparison; reliability studies |
+| Key assumptions | Pearson: linear relationship, no influential outliers; Spearman: monotonic relationship |
+| Diagnostics | Scatter plot with smoother, always; for agreement, a Bland–Altman plot |
+| Interpretation | r with 95% CI; r² = proportion of variance shared. Agreement: mean difference and 95% limits of agreement, judged against a clinically acceptable difference |
+| If assumptions fail | Spearman or Kendall; transform; model the relationship with regression and splines |
+| Common mistakes | Using r to show two methods agree; correlating a part with its whole; causal language |
+| Worked example (hypothetical) | BMI and systolic BP in 500 adults: Pearson r = 0.32 (95% CI 0.24 to 0.40). Home vs clinic BP: mean difference −3 mmHg, 95% limits of agreement −15 to +9 mmHg — too wide for clinical interchange. Stata: `pwcorr bmi sbp, sig obs`; `spearman bmi sbp`; CI for r with user-written `corrci` (SSC) |
+
+## F. Common mistakes
+
+| Mistake | Why it is a problem | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Choosing a test only from a normality test | Normality tests are over-sensitive in large n and under-powered in small n | SAP says “if Shapiro–Wilk p < 0.05, use Mann–Whitney” | Choose by the quantity of interest and sample size; inspect plots |
+| “p > 0.05 so no difference” | Absence of evidence is not evidence of absence | Conclusions with no CI | Report the CI; discuss whether it excludes important effects |
+| Ignoring pairing or clustering | Wrong standard errors and p-values | Repeated IDs or cluster IDs in data | Paired tests, mixed models or GEE |
+| Many uncorrected comparisons | Inflated false positives | Long tables of p-values | Pre-specify; use Holm, Tukey or FDR |
+| Testing baseline balance in an RCT | Imbalance is random by design | p-values in Table 1 | Describe; adjust for pre-specified prognostic covariates |
+| Correlation as agreement | High r can coexist with large systematic differences | Method comparison reported as r | Bland–Altman limits of agreement |
+| Significance without effect size | Size and importance unknown | Only “p < 0.05” in results | Effect size + 95% CI + exact p |
+
+## G. Deliverables before moving to Chapter 10
+
+- For every aim: analysis type, outcome type, data structure, chosen test and effect size, written in the SAP
+- Multiple-testing strategy
+- Planned plots for assumption checks
+- Stata commands listed for each planned test

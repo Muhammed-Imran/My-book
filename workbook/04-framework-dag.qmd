@@ -1,0 +1,65 @@
+---
+title: "4. Framework, hypotheses and DAG (Ch 3)"
+---
+
+**Conceptual or theoretical framework**
+
+| Prompt | Your answer |
+| --- | --- |
+| Framework used (name and reference) |  |
+| Why it fits this question |  |
+| Which constructs from the framework map to which variables |  |
+
+**Hypotheses** (skip for purely descriptive or predictive aims; write the expected size, not just the direction)
+
+| No. | Research hypothesis | H0 | H1 | Expected effect size and source | Primary or secondary |
+| --- | --- | --- | --- | --- | --- |
+| 1 |  |  |  |  |  |
+| 2 |  |  |  |  |  |
+| 3 |  |  |  |  |  |
+
+## DAG worksheet
+
+Use the template below as a starting point. Copy the roles into your own drawing tool; for most DAGs, draw it in [DAGitty](https://www.dagitty.net) and paste the picture or code here.
+
+![**DAG template: adjust for confounders, never for mediators or colliders.** Example labels are hypothetical; replace them with your own variables.](../images/wb-dag-template.png){fig-alt="DAG template with six roles: confounders, unmeasured, exposure, outcome, mediator, collider" .lightbox}
+
+The template shows the six roles a variable can play. Most real DAGs have several confounders and may have no mediator or collider: delete what you do not need, and add boxes in your own copy.
+
+**Step 1. List every variable and its role**
+
+| Variable | Role (E, O, C, M, K, U, effect modifier, other) | Measured? | Time it is measured (before or after exposure) | Source or reason for the role |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+**Step 2. List every arrow** (an arrow means “directly causes”; leaving an arrow out is a strong claim)
+
+| From | To | Evidence or reasoning |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+
+**Step 3. Find the backdoor paths and the adjustment set**
+
+| Backdoor path (E ← … → O) | Open or blocked? | Blocked by adjusting for |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+
+| Decision | Entry |
+| --- | --- |
+| Minimal sufficient adjustment set |  |
+| Variables deliberately **not** adjusted for (mediators, colliders, instruments) and why |  |
+| Unmeasured confounders and planned sensitivity analysis ([Ch 14](../handbook/part-iii/ch14-sensitivity-robustness.qmd)) |  |
+| DAG agreed by (names) and date |  |
+
+- [ ] Framework named and mapped to variables
+- [ ] Hypotheses state an expected effect size
+- [ ] DAG drawn, every arrow justified, adjustment set written down and dated

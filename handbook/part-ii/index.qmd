@@ -1,0 +1,15 @@
+---
+title: "Part II — Data and variables"
+---
+
+Part II turns the design into data: who you study, how many, what you measure, how you collect and store it, and how you check it before analysis. Errors made here cannot be fixed by statistics later.
+
+
+
+## In this part
+
+- [Chapter 5. Defining the study population, sampling strategy and sample size](ch05-population-sampling.qmd)
+- [Chapter 6. Identifying, defining and operationalising variables](ch06-variables.qmd)
+- [Chapter 7. Developing a data collection and data management plan](ch07-data-collection-management.qmd)
+- [Chapter 8. Data cleaning, preparation and exploratory data analysis](ch08-cleaning-exploration.qmd)
+- [References: Part II](references-part-ii.qmd)

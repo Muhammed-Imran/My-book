@@ -1,0 +1,41 @@
+---
+title: "References: Part IV"
+---
+
+Numbering continues from Part III. Textbooks already listed (e.g. Drummond et al., ref. 4) are not repeated.
+
+## Health economics and HTA
+
+129. Briggs A, Claxton K, Sculpher M. *Decision Modelling for Health Economic Evaluation*. Oxford: Oxford University Press; 2006.
+130. Gray AM, Clarke PM, Wolstenholme JL, Wordsworth S. *Applied Methods of Cost-effectiveness Analysis in Health Care*. Oxford: Oxford University Press; 2011.
+131. Glick HA, Doshi JA, Sonnad SS, Polsky D. *Economic Evaluation in Clinical Trials*. 2nd ed. Oxford: Oxford University Press; 2014.
+132. Siebert U, Alagoz O, Bayoumi AM, et al. State-transition modeling: a report of the ISPOR-SMDM Modeling Good Research Practices Task Force–3. *Value Health*. 2012;15(6):812–820. [doi:10.1016/j.jval.2012.06.014](https://doi.org/10.1016/j.jval.2012.06.014)
+133. Briggs AH, Weinstein MC, Fenwick EAL, et al. Model parameter estimation and uncertainty: a report of the ISPOR-SMDM Modeling Good Research Practices Task Force–6. *Value Health*. 2012;15(6):835–842. [doi:10.1016/j.jval.2012.04.014](https://doi.org/10.1016/j.jval.2012.04.014)
+134. Fenwick E, Claxton K, Sculpher M. Representing uncertainty: the role of cost-effectiveness acceptability curves. *Health Econ*. 2001;10(8):779–787. [doi:10.1002/hec.635](https://doi.org/10.1002/hec.635)
+135. Sanders GD, Neumann PJ, Basu A, et al. Recommendations for conduct, methodological practices, and reporting of cost-effectiveness analyses: Second Panel on Cost-Effectiveness in Health and Medicine. *JAMA*. 2016;316(10):1093–1103. [doi:10.1001/jama.2016.12195](https://doi.org/10.1001/jama.2016.12195)
+136. Wilkinson T, Sculpher MJ, Claxton K, et al. The International Decision Support Initiative reference case for economic evaluation: an aid to thought. *Value Health*. 2016;19(8):921–928. [doi:10.1016/j.jval.2016.04.015](https://doi.org/10.1016/j.jval.2016.04.015)
+137. Bertram MY, Lauer JA, De Joncheere K, et al. Cost-effectiveness thresholds: pros and cons. *Bull World Health Organ*. 2016;94(12):925–930. [doi:10.2471/BLT.15.164418](https://doi.org/10.2471/BLT.15.164418)
+138. National Institute for Health and Care Excellence. Changes to NICE's cost-effectiveness thresholds confirmed. NICE news; 2025. [nice.org.uk](https://www.nice.org.uk/news/articles/changes-to-nice-s-cost-effectiveness-thresholds-confirmed)
+139. Sullivan SD, Mauskopf JA, Augustovski F, et al. Budget impact analysis — principles of good practice: report of the ISPOR 2012 Budget Impact Analysis Good Practice II Task Force. *Value Health*. 2014;17(1):5–14. [doi:10.1016/j.jval.2013.08.2291](https://doi.org/10.1016/j.jval.2013.08.2291)
+140. Salanti G. Indirect and mixed-treatment comparison, network, or multiple-treatments meta-analysis: many names, many benefits, many concerns for the next generation evidence synthesis tool. *Res Synth Methods*. 2012;3(2):80–97. [doi:10.1002/jrsm.1037](https://doi.org/10.1002/jrsm.1037)
+141. European Medicines Agency. New EU rules for health technology assessments become effective. EMA news; 2025. [ema.europa.eu](https://www.ema.europa.eu/en/news/new-eu-rules-health-technology-assessments-become-effective)
+
+## Epidemiological measures
+
+142. Rockhill B, Newman B, Weinberg C. Use and misuse of population attributable fractions. *Am J Public Health*. 1998;88(1):15–19. [doi:10.2105/AJPH.88.1.15](https://doi.org/10.2105/AJPH.88.1.15)
+143. Ahmad OB, Boschi-Pinto C, Lopez AD, Murray CJL, Lozano R, Inoue M. *Age Standardization of Rates: A New WHO Standard*. GPE Discussion Paper Series No. 31. Geneva: World Health Organization; 2001.
+
+## Predictive analytics and AI
+
+144. Vickers AJ, Van Calster B, Steyerberg EW. Net benefit approaches to the evaluation of prediction models, molecular markers, and diagnostic tests. *BMJ*. 2016;352:i6. [doi:10.1136/bmj.i6](https://doi.org/10.1136/bmj.i6)
+145. Finlayson SG, Subbaswamy A, Singh K, et al. The clinician and dataset shift in artificial intelligence. *N Engl J Med*. 2021;385(3):283–286. [doi:10.1056/NEJMc2104626](https://doi.org/10.1056/NEJMc2104626)
+146. Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. *Science*. 2019;366(6464):447–453. [doi:10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
+147. Vasey B, Nagendran M, Campbell B, et al. Reporting guideline for the early stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI. *BMJ*. 2022;377:e070904. [doi:10.1136/bmj-2022-070904](https://doi.org/10.1136/bmj-2022-070904)
+148. Cruz Rivera S, Liu X, Chan AW, et al. Guidelines for clinical trial protocols for interventions involving artificial intelligence: the SPIRIT-AI extension. *Nat Med*. 2020;26(9):1351–1363. [doi:10.1038/s41591-020-1037-7](https://doi.org/10.1038/s41591-020-1037-7)
+149. Liu X, Cruz Rivera S, Moher D, Calvert MJ, Denniston AK. Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension. *Nat Med*. 2020;26(9):1364–1374. [doi:10.1038/s41591-020-1034-x](https://doi.org/10.1038/s41591-020-1034-x)
+
+## Case-study background
+
+150. Agardh E, Allebeck P, Hallqvist J, Moradi T, Sidorchuk A. Type 2 diabetes incidence and socio-economic position: a systematic review and meta-analysis. *Int J Epidemiol*. 2011;40(3):804–818. [doi:10.1093/ije/dyr029](https://doi.org/10.1093/ije/dyr029)
+151. van Walraven C, Dhalla IA, Bell C, et al. Derivation and validation of an index to predict early death or unplanned readmission after discharge from hospital to the community. *CMAJ*. 2010;182(6):551–557. [doi:10.1503/cmaj.091117](https://doi.org/10.1503/cmaj.091117)
+152. Kansagara D, Englander H, Salanitro A, et al. Risk prediction models for hospital readmission: a systematic review. *JAMA*. 2011;306(15):1688–1698. [doi:10.1001/jama.2011.1515](https://doi.org/10.1001/jama.2011.1515)

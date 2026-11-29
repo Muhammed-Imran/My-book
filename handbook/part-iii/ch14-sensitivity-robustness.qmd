@@ -1,0 +1,151 @@
+---
+title: "Chapter 14. Sensitivity, subgroup and robustness analyses"
+---
+
+## A. Objective
+
+Show how much the main result depends on the assumptions and choices behind it, and whether the effect differs between groups — using analyses chosen in advance, not after seeing which ones look good.
+
+## B. Step-by-step workflow
+
+1. **List the key assumptions** of the primary analysis (from Chapters 11–13).
+2. **Plan one sensitivity analysis per important assumption** (Decision 2) and write them in the SAP.
+3. **Plan a quantitative analysis of unmeasured confounding** for any causal claim from observational data (Decision 3).
+4. **Pre-specify a small number of subgroups**, each with a reason and an expected direction (Decision 4).
+5. **Test effect modification with interaction terms**, not by comparing p-values between subgroups.
+6. **Consider a robustness (specification) analysis** where many analytic choices are reasonable (Decision 5).
+7. **Run all planned analyses and report all of them**, including those that weaken the main result.
+8. **Interpret together**: does the conclusion change, and under which assumptions?
+
+## C. Researcher's checklist
+
+- [ ] Every sensitivity analysis is linked to a named assumption
+- [ ] Sensitivity analyses target the same estimand as the primary analysis
+- [ ] Unmeasured confounding assessed (E-value, bias analysis or negative controls)
+- [ ] Subgroups pre-specified, few, with rationale and expected direction
+- [ ] Effect modification tested with an interaction term; additive and multiplicative scales considered
+- [ ] All planned analyses reported, labelled pre-specified or post hoc
+- [ ] Conclusion states how robust the result is, and to what
+
+## D. Decision-making framework
+
+**Decision 1: Which kind of extra analysis is this?**
+
+| Type | Question | Same estimand? | Example |
+| --- | --- | --- | --- |
+| Sensitivity analysis | Does the result hold if an assumption is changed? | Yes | MNAR delta adjustment; alternative confounder set |
+| Supplementary analysis | What else can we learn? | No | Per-protocol effect alongside intention-to-treat |
+| Subgroup / effect modification | Does the effect differ between groups? | Conditional versions | Effect in men vs women |
+| Robustness (specification) analysis | Does the result survive all reasonable analytic choices? | Yes | Multiverse of definitions and models |
+
+**Decision 2: Which sensitivity analyses?**
+
+| Assumption at risk | Sensitivity analysis |
+| --- | --- |
+| No unmeasured confounding | E-value; quantitative bias analysis; negative control outcome or exposure; active comparator |
+| Missing data are MAR | Complete-case analysis; delta adjustment / tipping point ([Chapter 12](ch12-missing-data-outliers.qmd)) |
+| Exposure definition | Alternative definitions, doses, lag periods (e.g. 1-year lag for reverse causation) |
+| Outcome definition | Stricter or broader case definitions; validated code lists only |
+| Model specification | Splines vs linear terms; alternative link or family; additional confounders |
+| Selection and censoring | Inverse-probability-of-censoring weights; restrict to complete follow-up |
+| Competing risks | Fine–Gray or cumulative incidence vs cause-specific analysis |
+| Influential observations | Exclude influential points; robust regression |
+| Measurement error | Bias analysis with plausible sensitivity and specificity; regression calibration |
+| Clustering | Mixed model vs GEE vs cluster-robust SEs |
+
+**Decision 3: How strong would unmeasured confounding have to be?** The E-value is the minimum strength of association, on the risk-ratio scale, that an unmeasured confounder would need with both exposure and outcome to fully explain away the observed effect ([VanderWeele and Ding, 2017](https://doi.org/10.7326/M16-2607)). For a risk ratio RR > 1 (invert RR < 1 first):
+
+$$
+E\text{-value} = RR + \sqrt{RR \times (RR - 1)}
+$$
+
+Compute it for the point estimate and for the confidence limit closest to 1. Worked examples (from hypothetical results earlier in this handbook):
+
+| Result | E-value (estimate) | E-value (CI limit) | Reading |
+| --- | --- | --- | --- |
+| Statins, HR 0.82 (95% CI 0.72 to 0.94), outcome rare | 1.74 | 1.32 | A confounder associated with both statin use and events by a risk ratio of 1.74 each could explain away the effect; 1.32 could move the CI to include 1. Healthy-user effects of this size are plausible, so the result is fragile |
+| Exposure RR 1.40 (95% CI 1.10 to 1.78) | 2.15 | 1.43 | Moderately robust if known confounders are weaker than RR ≈ 2 |
+
+An E-value is a summary, not proof. Compare it with the strength of measured confounders, and prefer a full quantitative bias analysis when bias parameters can be estimated from validation studies or the literature ([Lash et al., 2014](https://doi.org/10.1093/ije/dyu149)).
+
+**Decision 4: How should subgroup analyses be done?**
+
+| Rule | Why |
+| --- | --- |
+| Pre-specify few subgroups with a biological or policy rationale | Many subgroups guarantee false positives |
+| State the expected direction in advance | Makes a confirmed difference more credible |
+| Test the interaction (effect modification), not separate p-values | “Significant in men, not in women” is not evidence of a difference |
+| Report effects in every subgroup with CIs, in a forest plot | Shows the full picture |
+| Consider both additive (risk difference, RERI) and multiplicative (ratio) scales | Public health relevance is often additive ([Knol and VanderWeele, 2012](https://doi.org/10.1093/ije/dyr218)) |
+| Judge credibility with structured criteria | E.g. ICEMAN ([Schandelmaier et al., 2020](https://doi.org/10.1503/cmaj.200077)) |
+| Label post hoc subgroups as hypothesis-generating | Avoids over-claiming |
+
+![**“Significant” in men but not in women, yet the interaction p = 0.42.** Hypothetical results · interaction p-values computed from the subgroup CIs.](../../images/fig-18-subgroup-forest.png){fig-alt="“Significant” in men but not in women, yet the interaction p = 0.42" .lightbox}
+
+The confidence interval in women crosses 1 and the one in men does not, but the interaction test shows no evidence that the effect differs. The correct reading is a single effect of about HR 0.82 in all subgroups.
+
+**Decision 5: When is a robustness (multiverse) analysis useful?** When several analytic choices are all defensible — outcome definitions, covariate sets, exclusions, model forms — run every reasonable combination and show the distribution of estimates (a specification curve) ([Steegen et al., 2016](https://doi.org/10.1177/1745691616658637); [Simonsohn et al., 2020](https://doi.org/10.1038/s41562-020-0912-z)). Pre-specify the set of choices; report the primary analysis separately.
+
+## E. Practical examples
+
+**Stata: E-values, interaction and bias analysis**
+
+```stata
+* E-value (user-written: ssc install evalue)
+evalue hr 0.82, lcl(0.72) ucl(0.94)         // rare outcome: HR treated as RR
+
+* Effect modification by sex in a Cox model
+stcox i.statin##i.female age_s* i.diab
+testparm i.statin#i.female                   // interaction test
+lincom 1.statin, eform                       // HR in men (reference)
+lincom 1.statin + 1.statin#1.female, eform   // HR in women
+
+* Additive interaction (RERI) for two binary exposures, logistic model
+logistic outcome i.smoke##i.asbestos age_s*
+nlcom exp(_b[1.smoke] + _b[1.asbestos] + _b[1.smoke#1.asbestos]) ///
+      - exp(_b[1.smoke]) - exp(_b[1.asbestos]) + 1   // RERI
+
+* Quantitative bias analysis for an unmeasured binary confounder or misclassification:
+* user-written episens (ssc install episens)
+```
+
+**Sensitivity analysis results table (template)**
+
+| Analysis | Assumption tested | Estimate (95% CI) | Change from primary | Pre-specified? |
+| --- | --- | --- | --- | --- |
+| Primary | — |  | — | Yes |
+| Complete-case | MAR |  |  | Yes |
+| Delta = −… | MNAR |  |  | Yes |
+| 1-year exposure lag | Reverse causation |  |  | Yes |
+| Negative control outcome | Unmeasured confounding |  |  | Yes |
+| E-value | Unmeasured confounding | — | — | Yes |
+
+**Field examples**
+
+| Field | Key sensitivity or subgroup analysis |
+| --- | --- |
+| Epidemiology | SES–diabetes: lag income by several years; restrict to people without pre-existing illness; E-value for unmeasured diet |
+| Health economics | Cost-effectiveness: deterministic one-way and probabilistic sensitivity analysis (Part IV); alternative cost models |
+| Clinical | Statins: negative control outcome (e.g. hip fracture, which statins should not prevent); per-protocol vs ITT; age ≥ 85 subgroup |
+| Health services | Readmission: exclude planned readmissions; treat death as competing risk; hospital-level clustering alternatives |
+| Machine learning | Performance across sites and over time; subgroups by sex and ethnicity; alternative outcome windows |
+
+## F. Common mistakes
+
+| Common mistake | Why it is problematic | How to identify it | Correct approach |
+| --- | --- | --- | --- |
+| Selecting models or analyses after seeing favourable results | Inflated false positives; untrustworthy findings | Analyses not in SAP; only supportive results shown | Pre-specify; report all; label post hoc |
+| P-hacking through many sensitivity or subgroup analyses | Some will be “significant” by chance | Dozens of subgroups; selective reporting | Few, justified analyses; interaction tests; report all |
+| Comparing p-values across subgroups | Difference in significance ≠ significant difference | “Effective in men (p = 0.01) but not women (p = 0.12)” | Interaction test and forest plot |
+| Sensitivity analyses that change the estimand | Not a test of robustness | Per-protocol reported as “sensitivity” for ITT | Label as supplementary |
+| Ignoring unmeasured confounding | Over-confident causal claims | No E-value or bias analysis | Quantitative sensitivity analysis |
+| Reporting only multiplicative interaction | Misses public-health relevant differences | No absolute risks by subgroup | Report both scales |
+
+## G. Deliverables before moving to Part IV
+
+- Sensitivity analysis plan in the SAP, linked to assumptions
+- Results table of all sensitivity analyses
+- E-values or quantitative bias analysis for causal claims
+- Forest plot of pre-specified subgroups with interaction tests
+- Robustness (specification) results where relevant
+- A short written judgement of how robust the main result is

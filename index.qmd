@@ -1,0 +1,49 @@
+---
+title: "Researcher's Field Handbook"
+pagetitle: "Researcher's Field Handbook"
+page-layout: full
+toc: false
+title-block-banner: false
+---
+
+```{=html}
+<div class="hero">
+  <p class="lead">A free, practical companion for health researchers, from the first research question to publication.</p>
+  <p>Every stage comes with a checklist, the decisions you must make, worked examples with Stata code, common mistakes and the deliverables to produce before you move on.</p>
+</div>
+<div class="cards">
+  <a class="card-link" href="handbook/index.html">
+    <h3>Handbook</h3>
+    <p>The reference guide: 18 chapters in five parts, three end-to-end case studies, a methods quick-reference, a troubleshooting guide, a glossary and a reading list.</p>
+    <p><strong>Read the handbook &rarr;</strong></p>
+  </a>
+  <a class="card-link" href="decision-guide.html">
+    <h3>Statistical Decision Guide</h3>
+    <p>Answer two to four questions about your aim, outcome and data. Get the method, its effect measure, what to check first and the Stata code.</p>
+    <p><strong>Choose a method &rarr;</strong></p>
+  </a>
+  <a class="card-link" href="workbook/index.html">
+    <h3>Research Project Workbook</h3>
+    <p>Fillable templates for your own study: research question, DAG, variable dictionary, statistical analysis plan, logs and sign-off sheets.</p>
+    <p><strong>Open the workbook &rarr;</strong></p>
+  </a>
+</div>
+```
+
+## Who it is for
+
+Students, early-career researchers and analysts in epidemiology, health economics, clinical research, health services research and healthcare data science. It assumes basic statistics and uses Stata 17 or later for code examples.
+
+## How to use it
+
+| When you are… | Start with |
+| --- | --- |
+| Planning a study | [Part I](handbook/part-i/index.qmd), then Chapters 5–7, with the [workbook](workbook/index.qmd) open beside you |
+| Choosing an analysis | The [Decision Guide](decision-guide.qmd) and [Part III](handbook/part-iii/index.qmd) |
+| Stuck on a strange result | The [troubleshooting guide](handbook/back-matter/troubleshooting.qmd) |
+| Writing up | [Part V](handbook/part-v/index.qmd) and the [final quality-assurance checklist](handbook/back-matter/qa-checklist.qmd) |
+
+::: {.callout-note}
+## Use with care
+This handbook supports, but does not replace, advice from a statistician or methodologist. All numbers in worked examples are hypothetical or simulated and are labelled as such. References are real and were checked at the time of writing; reporting guidelines and decision thresholds change, so check the current versions.
+:::

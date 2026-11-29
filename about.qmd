@@ -1,0 +1,38 @@
+---
+title: "About"
+---
+
+The Researcher's Field Handbook is an open educational resource for health researchers. It has three parts that work together:
+
+- the **Handbook**, a reference guide organised by the stages of a research project;
+- the **Statistical Decision Guide**, an interactive tool for choosing a statistical method;
+- the **Research Project Workbook**, fillable templates for your own study.
+
+## Principles
+
+- **Practical first.** Every chapter ends with deliverables you can check.
+- **Honest examples.** Invented numbers are always labelled hypothetical or simulated.
+- **Real references only.** Every citation is to a published, verifiable source.
+- **Methodological correctness over simplicity.** Where a simple rule is wrong, the handbook says so.
+
+## Editors and reviewers
+
+Edited by Imran. Reviewers will be listed here.
+
+## How to cite
+
+> Imran (ed.). *Researcher's Field Handbook*. Version 1.0. 2026. Available at: <https://muhammed-imran.github.io/My-book/>
+
+A DOI will be added for each release.
+
+## Licence
+
+The text, figures and templates are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may share and adapt them for any purpose if you give credit. The website code and the Decision Guide code are licensed under the [MIT licence](https://opensource.org/license/mit).
+
+## Disclaimer
+
+This resource is for education. It does not replace advice from a qualified statistician, methodologist or ethics committee. Stata code is provided as a starting point: test it on your own data and check options against Stata's help files, especially for user-written commands (marked †).
+
+## Contributing
+
+Found an error, a broken link or an outdated guideline? Use **Report an issue** on any page, or suggest an edit with **Edit this page**. All changes are reviewed by the editors before they are published.

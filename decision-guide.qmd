@@ -1,0 +1,29 @@
+---
+title: "Statistical Decision Guide"
+page-layout: full
+toc: false
+---
+
+Answer the questions to reach a method, or browse the full table below the questions. Each method sheet gives the effect measure, what to check first, Stata code you can copy, what to use if it does not fit, the most common mistake and the handbook chapter.
+
+[Open the guide in its own page](decision-guide/app.html){.btn .btn-outline-primary .btn-sm target="_blank"}
+
+<iframe id="guide" class="guide-frame" src="decision-guide/app.html" title="Statistical Decision Guide: interactive method chooser"></iframe>
+
+```{=html}
+<script>
+(function () {
+  var f = document.getElementById("guide");
+  function fit() { try { var d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + "px"; } catch (e) {} }
+  f.addEventListener("load", function () {
+    fit();
+    try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+  });
+})();
+</script>
+```
+
+::: {.callout-tip}
+## How to cite a method choice
+The guide helps you choose; the justification belongs in your statistical analysis plan. Use the [SAP template](workbook/09-analysis-plan.qmd) to record the method and why it fits your aim, outcome and data.
+:::

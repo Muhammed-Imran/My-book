@@ -1,0 +1,11 @@
+---
+title: "Downloads"
+---
+
+| File | What it is | Format |
+| --- | --- | --- |
+| [Research Project Workbook](downloads/Research-Project-Workbook.docx) | All 14 workbook sections as one fillable document. Make one copy per project. | Word (.docx) |
+| [Workbook tables](downloads/Research-Project-Workbook-tables.xlsx) | Variable dictionary, derived variables, search record, evidence table, participant flow, cleaning log, deviation log, reporting tracker and reviewer responses, with drop-down lists. | Excel (.xlsx) |
+| [Researcher's Field Handbook](downloads/Researchers-Field-Handbook.docx) | The full handbook in one document, with diagrams, for offline reading or printing. | Word (.docx) |
+
+The website is always the most up-to-date version. Downloads are rebuilt with each release.

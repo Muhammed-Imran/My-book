@@ -1,0 +1,149 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+  - decision-guide/app.html
+  - downloads/*
+website:
+  title: Researcher's Field Handbook
+  description: A free, practical guide to health research from question to publication, with a statistical decision guide and fillable workbook.
+  site-url: https://muhammed-imran.github.io/My-book/
+  repo-url: https://github.com/Muhammed-Imran/My-book
+  repo-branch: main
+  repo-actions:
+  - edit
+  - issue
+  page-navigation: true
+  back-to-top-navigation: true
+  bread-crumbs: true
+  search:
+    location: navbar
+    type: overlay
+  open-graph: true
+  navbar:
+    left:
+    - text: Handbook
+      href: handbook/index.qmd
+    - text: Decision Guide
+      href: decision-guide.qmd
+    - text: Workbook
+      href: workbook/index.qmd
+    - text: Downloads
+      href: downloads.qmd
+    - text: About
+      href: about.qmd
+    right:
+    - icon: github
+      href: https://github.com/Muhammed-Imran/My-book
+      aria-label: GitHub
+  sidebar:
+  - id: handbook
+    title: Handbook
+    style: docked
+    collapse-level: 1
+    contents:
+    - section: Start here
+      contents:
+      - handbook/index.qmd
+      - handbook/roadmap.qmd
+      - handbook/master-checklist.qmd
+      - handbook/test-selection.qmd
+    - section: 'Part I: Research foundations'
+      contents:
+      - handbook/part-i/index.qmd
+      - handbook/part-i/ch01-research-questions.qmd
+      - handbook/part-i/ch02-literature-review.qmd
+      - handbook/part-i/ch03-frameworks-hypotheses.qmd
+      - handbook/part-i/ch04-study-design.qmd
+      - handbook/part-i/references-front-matter-and-part-i.qmd
+    - section: 'Part II: Data and variables'
+      contents:
+      - handbook/part-ii/index.qmd
+      - handbook/part-ii/ch05-population-sampling.qmd
+      - handbook/part-ii/ch06-variables.qmd
+      - handbook/part-ii/ch07-data-collection-management.qmd
+      - handbook/part-ii/ch08-cleaning-exploration.qmd
+      - handbook/part-ii/references-part-ii.qmd
+    - section: 'Part III: Statistical analysis'
+      contents:
+      - handbook/part-iii/index.qmd
+      - handbook/part-iii/ch09-statistical-tests.qmd
+      - handbook/part-iii/ch10-regression-advanced-methods.qmd
+      - handbook/part-iii/references-part-iii-chapters-9-10.qmd
+      - handbook/part-iii/ch11-confounding-causal-inference.qmd
+      - handbook/part-iii/ch12-missing-data-outliers.qmd
+      - handbook/part-iii/ch13-diagnostics-validation.qmd
+      - handbook/part-iii/ch14-sensitivity-robustness.qmd
+      - handbook/part-iii/references-part-iii-chapters-11-14.qmd
+    - section: 'Part IV: Advanced research applications'
+      contents:
+      - handbook/part-iv/index.qmd
+      - handbook/part-iv/iv-1-health-economics.qmd
+      - handbook/part-iv/iv-2-epidemiological-measures.qmd
+      - handbook/part-iv/iv-3-hta.qmd
+      - handbook/part-iv/iv-4-predictive-analytics.qmd
+      - handbook/part-iv/case-study-1.qmd
+      - handbook/part-iv/case-study-2.qmd
+      - handbook/part-iv/case-study-3.qmd
+      - handbook/part-iv/references-part-iv.qmd
+    - section: 'Part V: Reporting and publication'
+      contents:
+      - handbook/part-v/index.qmd
+      - handbook/part-v/ch15-interpreting-results.qmd
+      - handbook/part-v/ch16-discussion-limitations.qmd
+      - handbook/part-v/ch17-writing-reporting.qmd
+      - handbook/part-v/ch18-reproducibility-ethics.qmd
+      - handbook/part-v/references-part-v.qmd
+    - section: Back matter
+      contents:
+      - handbook/back-matter/index.qmd
+      - handbook/back-matter/qa-checklist.qmd
+      - handbook/back-matter/methods-quick-reference.qmd
+      - handbook/back-matter/troubleshooting.qmd
+      - handbook/back-matter/glossary.qmd
+      - handbook/back-matter/bibliography.qmd
+  - id: workbook
+    title: Workbook
+    style: docked
+    contents:
+    - workbook/index.qmd
+    - workbook/01-project-card.qmd
+    - workbook/02-research-question.qmd
+    - workbook/03-literature-log.qmd
+    - workbook/04-framework-dag.qmd
+    - workbook/05-design-target-trial.qmd
+    - workbook/06-sampling-sample-size.qmd
+    - workbook/07-variable-dictionary.qmd
+    - workbook/08-data-management-cleaning.qmd
+    - workbook/09-analysis-plan.qmd
+    - workbook/10-results-shells.qmd
+    - workbook/11-manuscript-reporting.qmd
+    - workbook/12-ethics-registration.qmd
+    - workbook/13-qa-sign-off.qmd
+    - workbook/14-stata-skeleton.qmd
+  page-footer:
+    left: Text licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code [MIT](https://opensource.org/license/mit)
+    right: '[How to cite](/about.qmd#how-to-cite) · [Report a problem](https://github.com/Muhammed-Imran/My-book/issues)'
+format:
+  html:
+    theme:
+      light:
+      - cosmo
+      - theme.scss
+      dark:
+      - darkly
+      - theme.scss
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    toc-title: On this page
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    lightbox: true
+    fig-align: center
+    smooth-scroll: true
+    link-external-newwindow: true
+    anchor-sections: true
+    lang: en-GB
+    include-after-body: table-wrap.html

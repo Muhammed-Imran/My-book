@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this resource, please cite it as below."
+title: "Researcher's Field Handbook"
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-01"
+authors:
+  - name: "Imran"
+license: CC-BY-4.0
+url: "https://muhammed-imran.github.io/My-book/"
+repository-code: "https://github.com/Muhammed-Imran/My-book"
+keywords:
+  - research methods
+  - epidemiology
+  - health economics
+  - biostatistics
+  - Stata
+  - reporting guidelines
